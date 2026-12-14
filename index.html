@@ -37,20 +37,21 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #ldCount{font:700 11px var(--font-mono);letter-spacing:.1em;color:#0e2ac5;font-variant-numeric:tabular-nums}
 
 /* header */
-header{position:fixed;top:0;left:0;right:0;z-index:30;height:80px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;pointer-events:auto;opacity:0;transform:translateY(-16px);transition:opacity .8s var(--ease),transform .8s var(--ease),height .5s var(--ease),background .5s,box-shadow .5s,border-color .5s;background:rgba(255,255,255,.28);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.45)}
+header{position:fixed;top:0;left:0;right:0;z-index:30;height:80px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;pointer-events:auto;opacity:0;transform:translateY(-16px);transition:opacity .8s var(--ease),transform .8s var(--ease),height .5s var(--ease),background .5s,box-shadow .5s,border-color .5s;background:rgba(255,255,255,.28);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.45)}
 header.scrolled{height:68px;pointer-events:auto;background:rgba(255,255,255,.6);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border-bottom-color:rgba(255,255,255,.75);box-shadow:0 10px 30px -18px rgba(14,42,197,.35)}
 body.in header{opacity:1;transform:none}
 header>*{pointer-events:auto}
 .mark{display:inline-flex;align-items:center;font:900 18px var(--font-display);letter-spacing:.25em;color:var(--ink);text-decoration:none;white-space:nowrap}
-.mark .o{position:relative;display:inline-grid;place-items:center;width:1.08em;height:1.08em;margin:0 .22em 0 -.02em;border-radius:50%;background:var(--orb);color:#fff;font:800 .52em/1 var(--font-raleway);letter-spacing:0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3),0 3px 8px -2px rgba(14,42,197,.6);animation:coin 7s ease-in-out infinite}
+.mark .o{position:relative;display:inline-grid;place-items:center;width:.84em;height:.84em;margin:0 .24em 0 0;border-radius:50%;background:var(--orb);color:#fff;letter-spacing:0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3),0 3px 8px -2px rgba(14,42,197,.6);animation:coin 7s ease-in-out infinite}
+.mark .o b{font:800 .44em/1 var(--font-raleway)}
 .mark .o::after{content:"";position:absolute;inset:2px;border-radius:50%;border:1px dashed rgba(255,255,255,.55)}
 @keyframes coin{0%,82%{transform:rotateY(0)}91%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
 header nav{display:none;gap:48px;font:500 14px var(--font-raleway)}
 header nav a{text-decoration:none;transition:opacity .3s}header nav a:hover{opacity:.6}
 .hr{display:flex;gap:10px;align-items:center}
-.gbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.2);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.7),0 8px 30px rgba(0,0,0,.04);transition:background .3s}
+.gbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.7),0 8px 30px rgba(0,0,0,.04);transition:background .3s}
 .gbtn:hover{background:rgba(255,255,255,.3)}
-.pill{display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 20px;border-radius:99px;background:rgba(255,255,255,.12);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.1);border-top-color:rgba(255,255,255,.9);border-bottom-color:rgba(255,255,255,.85);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.7),0 8px 30px rgba(0,0,0,.04);font:500 13px var(--font-raleway);text-decoration:none;color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 20px;border-radius:99px;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);border-top-color:rgba(255,255,255,.9);border-bottom-color:rgba(255,255,255,.85);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.7),0 8px 30px rgba(0,0,0,.04);font:500 13px var(--font-raleway);text-decoration:none;color:var(--ink)}
 .orb{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--orb);color:#fff;transition:transform .3s}
 .pill:hover .orb{transform:scale(1.05)}
 @media(min-width:768px){header{height:96px;padding:0 48px}header.scrolled{height:72px}.mark{font-size:20px}header nav{display:flex}.gbtn{width:44px;height:44px}.pill{padding-left:24px;font-size:14px}.hr{gap:12px}}
@@ -88,7 +89,7 @@ body.in .rise{opacity:1;transform:none}
 @media(min-width:900px){.heroRow{flex-direction:row;align-items:flex-end}.h1{font-size:clamp(64px,7vw,96px);line-height:1;white-space:nowrap}.eyebrow{font-size:14px;margin-bottom:24px}.cue{display:inline-flex}}
 
 /* glass panels */
-.glass{border-radius:1.6rem;background:rgba(255,255,255,.34);backdrop-filter:blur(24px) saturate(1.2);-webkit-backdrop-filter:blur(24px) saturate(1.2);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.8),0 20px 50px -18px rgba(14,42,197,.25);position:relative}
+.glass{border-radius:1.6rem;background:rgba(255,255,255,.34);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.8),0 20px 50px -18px rgba(14,42,197,.25);position:relative}
 .glass::before{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent)}
 #auth{width:100%;max-width:380px;padding:22px}
 .tabs{display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(255,255,255,.45);margin-bottom:16px}
@@ -126,7 +127,7 @@ body.in .rise{opacity:1;transform:none}
 .stats{display:flex;flex-direction:column;gap:14px;margin-top:36px;max-width:30rem}
 .stat{border-radius:1.4rem;padding:1px;background:linear-gradient(to bottom,rgba(255,255,255,.8),rgba(255,255,255,.3),rgba(255,255,255,.1));box-shadow:0 14px 40px -12px rgba(14,42,197,.18);transition:transform .4s var(--ease)}
 .stat:hover{transform:translateY(-2px)}
-.stat>div{border-radius:1.35rem;background:rgba(255,255,255,.25);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:18px 24px;position:relative}
+.stat>div{border-radius:1.35rem;background:rgba(255,255,255,.25);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:18px 24px;position:relative}
 .stat>div::before{content:"";position:absolute;left:10%;right:10%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent)}
 .sh{display:flex;align-items:center;gap:10px;font:10px var(--font-mono);color:#a3a3a3;text-transform:uppercase;letter-spacing:.15em}
 .sh i{margin-left:auto;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5175ff,#0e2ac5);box-shadow:0 0 8px rgba(47,105,255,.6)}
@@ -269,7 +270,7 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
 /* drawer */
 #scrim{position:fixed;inset:0;z-index:40;background:rgba(10,10,10,.2);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .4s}
 #scrim.on{opacity:1;pointer-events:auto}
-#drawer{position:fixed;top:0;right:0;bottom:0;z-index:50;width:100%;max-width:420px;background:rgba(255,255,255,.95);backdrop-filter:blur(24px);border-left:1px solid #f5f5f5;padding:32px;overflow:auto;transform:translateX(100%);transition:transform .7s cubic-bezier(.22,1.2,.36,1)}
+#drawer{position:fixed;top:0;right:0;bottom:0;z-index:50;width:100%;max-width:420px;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-left:1px solid #f5f5f5;padding:32px;overflow:auto;transform:translateX(100%);transition:transform .7s cubic-bezier(.22,1.2,.36,1)}
 #drawer.on{transform:none}
 .dh{display:flex;justify-content:space-between;align-items:center}
 .dh b{display:flex;align-items:center;gap:10px;font:900 14px var(--font-display);letter-spacing:.2em;text-transform:uppercase}
@@ -289,7 +290,7 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
 /* modal + dialog */
 .modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:rgba(10,10,20,.35);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s}
 .modal.on{opacity:1;pointer-events:auto}
-.mcard{width:100%;max-width:440px;padding:28px;text-align:center;background:rgba(255,255,255,.82);transform:translateY(24px) scale(.97);transition:transform .6s var(--ease)}
+.mcard{width:100%;max-width:440px;max-height:calc(100svh - 40px);overflow:auto;padding:28px;text-align:center;background:rgba(255,255,255,.82);transform:translateY(24px) scale(.97);transition:transform .6s var(--ease)}
 .modal.on .mcard{transform:none}
 #bigChip{width:200px;height:200px;margin:-8px auto 0;display:block}
 .mcard h3{font:600 28px/1.1 var(--font-raleway);margin:4px 0 6px;color:var(--ink)}
@@ -333,7 +334,7 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
 </div>
 
 <header>
-  <a class="mark" href="#top" data-go="s1" aria-label="Day Won">DAY W<span class="o" aria-hidden="true">1</span>N</a>
+  <a class="mark" href="#top" data-go="s1" aria-label="Day Won">DAY W<span class="o" aria-hidden="true"><b>1</b></span>N</a>
   <nav>
     <a href="#story" data-go="s2">Your story</a>
     <a href="#plan" data-go="s3">Your plan</a>
@@ -431,7 +432,7 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
       <div class="fcols" id="fcols"></div>
     </div>
     <div class="fbar">
-      <p><span class="mark" aria-label="Day Won">DAY W<span class="o" aria-hidden="true">1</span>N</span><span class="dot"></span>© 2026 Day Won. Not medical advice. Your plan never leaves this browser.</p>
+      <p><span class="mark" aria-label="Day Won">DAY W<span class="o" aria-hidden="true"><b>1</b></span>N</span><span class="dot"></span>© 2026 Day Won. Not medical advice. Your plan never leaves this browser.</p>
     </div>
   </div>
 </footer>
@@ -480,6 +481,7 @@ const IC = {
   lock:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
   copy:'<svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
   trash:'<svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+  bell:'<svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
   edit:'<svg class="i" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
 };
 
@@ -660,9 +662,11 @@ function renderAuth(){
       <div class="kpis"><div><b>${st.chips}</b><span>Chips</span></div><div><b>${st.streak}</b><span>Streak</span></div><div><b>${st.money}</b><span>Kept</span></div></div>
       <div class="row2">
         <button class="ghost dark" data-go="${S.profile?'s3':'s2'}">${S.profile?'Open my plan':'Start my plan'}</button>
+        ${S.profile ? `<button class="ghost" id="remind1">${IC.bell}Reminder</button>` : ''}
         ${S.guest ? `<button class="ghost" id="toCreate">Save with an account</button>` : `<button class="ghost" id="lockBtn">${IC.lock}Lock</button>`}
       </div></div>`;
     el.querySelector('#lockBtn')?.addEventListener('click', lock);
+    el.querySelector('#remind1')?.addEventListener('click', reminderDlg);
     el.querySelector('#toCreate')?.addEventListener('click', () => { S.guest = false; authMode='create'; renderAuth(); });
     return;
   }
@@ -1066,11 +1070,12 @@ function renderChips(){
   if (!S.profile && !S.user) { r.innerHTML = ''; return; }
   const shareHtml = st.chips ? `<div class="share" style="width:100%;border:0">${shareRow()}</div>` : '';
   r.innerHTML = `${S.profile?`<button class="ghost" id="cpPlan">${IC.copy}Copy plan as text</button><button class="ghost" data-go="s2">${IC.edit}Edit answers</button>`:''}
-    ${S.user?`<button class="ghost" id="cpBackup">${IC.copy}Copy backup code</button><button class="ghost" id="restore">Restore from code</button><button class="ghost" id="lock2">${IC.lock}Lock</button><button class="ghost warn" id="wipe">${IC.trash}Delete my data</button>`:''}${shareHtml}`;
+    <button class="ghost" id="remind">${IC.bell}Daily reminder</button>${S.user?`<button class="ghost" id="cpBackup">${IC.copy}Copy backup code</button><button class="ghost" id="restore">Restore from code</button><button class="ghost" id="lock2">${IC.lock}Lock</button><button class="ghost warn" id="wipe">${IC.trash}Delete my data</button>`:''}${shareHtml}`;
   bindShare(r, () => st.chips);
   r.querySelector('#cpPlan')?.addEventListener('click', () => copyText(planText()));
   r.querySelector('#cpBackup')?.addEventListener('click', () => { const raw = store.get(S.user); if (!raw) return toast('Nothing saved yet'); copyText('GRD1.' + btoa(JSON.stringify({id:S.user, rec:JSON.parse(raw)}))); });
   r.querySelector('#restore')?.addEventListener('click', restoreDlg);
+  r.querySelector('#remind')?.addEventListener('click', reminderDlg);
   r.querySelector('#lock2')?.addEventListener('click', lock);
   r.querySelector('#wipe')?.addEventListener('click', () => dialog(`<h3>Delete everything?</h3><p>This erases your account, answers, notes and chips from this browser. It can't be undone.</p><div class="row2"><button class="ghost warn" data-y>${IC.trash}Delete</button><button class="ghost" data-n>Keep it</button></div>`, c => {
     c.querySelector('[data-y]').onclick = () => { store.del(S.user); closeDlg(); lock(); toast('Deleted'); }; c.querySelector('[data-n]').onclick = closeDlg; }));
@@ -1078,6 +1083,40 @@ function renderChips(){
 function planText(){
   const p = S.profile; return `My ${plan.length}-day plan${p.nick?' ('+p.nick+')':''}\n\n` + plan.map((d,i)=>`Day ${i+1}, ${fmtDate(d.date)}: ${d.step}\n   Support: ${d.sup}${d.url?' '+d.url:''}`).join('\n') +
     `\n\nSafety\n` + safetyRows(p).map(r=>`- ${r[0]}: ${r[1]}`).join('\n') + `\n\nNumbers\n` + numberRows(p).map(x=>`- ${x.n}${x.p?': '+x.p:''}${x.u?' '+x.u:''}`).join('\n');
+}
+function reminderDlg(){
+  const site = location.protocol.startsWith('http') ? location.origin + location.pathname : '';
+  dialog(`<h3>Daily reminder</h3>
+    <p>Pick a time. The reminder only says "Daily check-in", so nobody glancing at your phone learns more.</p>
+    <div class="two"><label class="f"><span>Time</span><input id="rmT" type="time" value="20:00"></label><label class="f"><span>Reminder title</span><input id="rmN" value="Daily check-in" maxlength="40"></label></div>
+    <div class="row2"><a class="ghost dark" id="rmG" target="_blank" rel="noopener">Google Calendar</a><button class="ghost" id="rmI">Apple or Outlook (.ics)</button></div>
+    <p class="fine">Calendar reminders stay on your phone. Nothing is sent to us.</p>
+    <div class="share"><span>Or get an email (optional)</span>
+      <label class="f"><span>Email address</span><input id="rmE" type="email" autocomplete="email" placeholder="you@example.com"></label>
+      <button class="ghost dark" id="rmS">Email me once a day</button>
+      <p class="fine">Your email is stored on our server only to send this reminder, apart from your plan, which never leaves this browser. We send a confirmation link first, and every email has an unsubscribe link.</p>
+      <p class="msg" id="rmM"></p></div>
+    <button class="link" data-x>Close</button>`, c => {
+    const t = () => c.querySelector('#rmT').value || '20:00', n = () => c.querySelector('#rmN').value.trim() || 'Daily check-in';
+    const stamp = () => { const [h,m] = t().split(':'); const d = new Date(); d.setHours(+h,+m,0,0); if (d < new Date()) d.setDate(d.getDate()+1); return d; };
+    const f = d => `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+    const gl = () => { const d = stamp(), e = new Date(d.getTime() + 10*60000);
+      c.querySelector('#rmG').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(n()) + '&dates=' + f(d) + '/' + f(e) + '&recur=' + encodeURIComponent('RRULE:FREQ=DAILY') + '&details=' + encodeURIComponent(site ? 'Open: ' + site : 'Mark today\'s chip.'); };
+    gl(); c.querySelector('#rmT').oninput = gl; c.querySelector('#rmN').oninput = gl;
+    c.querySelector('#rmI').onclick = () => { const d = stamp(), e = new Date(d.getTime() + 10*60000), tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Day Won//Reminder//EN','BEGIN:VEVENT','UID:' + Date.now() + '@daywon','DTSTAMP:' + new Date().toISOString().replace(/[-:]/g,'').slice(0,15) + 'Z',
+        `DTSTART;TZID=${tz}:${f(d)}`,`DTEND;TZID=${tz}:${f(e)}`,'RRULE:FREQ=DAILY','SUMMARY:' + n(), site ? 'URL:' + site : '', 'DESCRIPTION:' + (site ? 'Open ' + site : "Mark today's chip."),
+        'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:' + n(),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+      try { const u = URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); const a = document.createElement('a'); a.href = u; a.download = 'daily-check-in.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),5000); toast('Open the file to add it to your calendar'); } catch { toast("This browser blocked the file. Use Google Calendar instead."); } };
+    c.querySelector('#rmS').onclick = async () => { const m = c.querySelector('#rmM'), em = c.querySelector('#rmE').value.trim(); m.className = 'msg';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return m.textContent = 'Enter a valid email address.';
+      m.className = 'msg ok'; m.textContent = 'Sending…';
+      try { const r = await fetch('/api/subscribe', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email:em})}); const j = await r.json().catch(()=>({}));
+        if (!r.ok) throw new Error(j.error || 'Email reminders are not set up on this site yet.');
+        m.textContent = 'Check your inbox and tap the confirmation link to start your reminders.';
+      } catch (e) { m.className = 'msg'; m.textContent = e.message && !/fetch|Load failed|NetworkError/i.test(e.message) ? e.message : 'Email reminders are not set up on this site yet.'; } };
+    c.querySelector('[data-x]').onclick = closeDlg;
+  });
 }
 function restoreDlg(){
   dialog(`<h3>Restore from a backup code</h3><p>Paste the code you copied earlier. You'll need the password it was made with.</p><textarea id="rc" placeholder="GRD1…"></textarea><label class="f" style="margin-top:10px"><span>Password</span><input id="rp" type="password"></label><p class="msg" id="rm"></p><div class="row2"><button class="ghost dark" data-y>Restore</button><button class="ghost" data-n>Cancel</button></div>`, c => {
@@ -1241,6 +1280,8 @@ const getDynamicColors = (baseColor) => {
 };
 
 /* ============ single chip viewer (hero slogan + earned modal) ============ */
+const chipGeometry = (r, h, seg) => { const g = new THREE.CylinderGeometry(r, r, h, seg); g.rotateX(Math.PI/2); g.rotateZ(Math.PI/2); return g; };
+const backOf = tex => { const t = tex.clone(); t.center.set(.5,.5); t.rotation = Math.PI; t.needsUpdate = true; return t; };
 function chipViewer(canvas){
   const r = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
   r.setPixelRatio(Math.min(devicePixelRatio,2)); r.setSize(canvas.clientWidth, canvas.clientHeight, false);
@@ -1249,37 +1290,34 @@ function chipViewer(canvas){
   const hemi = new THREE.HemisphereLight(0xffffff, 0x2f69ff, 1.6); sc.add(hemi);
   const k = new THREE.DirectionalLight(0xffffff,1.6); k.position.set(-4,6,6); sc.add(k);
   const rim = new THREE.DirectionalLight(0xffffff,1.2); rim.position.set(5,3,-4); sc.add(rim);
-  const geo = new THREE.CylinderGeometry(1.3,1.3,.2,72); geo.rotateX(Math.PI/2);
+  const geo = chipGeometry(1.3,.2,72);
   const edge = edgeTexture(); edge.wrapS = THREE.RepeatWrapping; edge.repeat.set(2,1);
   const mk = map => new THREE.MeshPhysicalMaterial({map, bumpMap:map, bumpScale:2, roughness:.32, metalness:.25, clearcoat:.8, clearcoatRoughness:.15, emissiveIntensity:.08});
-  const em = mk(edge), fm = mk(null); const mesh = new THREE.Mesh(geo,[em,fm,fm]); sc.add(mesh);
+  const em = mk(edge), fm = mk(null), bm = mk(null); const mesh = new THREE.Mesh(geo,[em,fm,bm]); sc.add(mesh);
   let on = true, raf = 0; const clock = new THREE.Clock();
   const loop = () => { if (!on) return; raf = requestAnimationFrame(loop); const t = clock.getElapsedTime();
-    mesh.rotation.y = t*1.25; mesh.rotation.x = Math.sin(t*.7)*.18; mesh.position.y = Math.sin(t*1.4)*.12; r.render(sc,cam); };
+    mesh.rotation.y = t*1.1; mesh.rotation.x = Math.sin(t*.7)*.12; mesh.position.y = Math.sin(t*1.4)*.12; r.render(sc,cam); };
   loop();
   return {
-    set(label, sub, hex){ fm.map?.dispose(); const tx = chipTexture(label,sub); fm.map = tx; fm.bumpMap = tx; fm.needsUpdate = true;
-      const P = getDynamicColors(hex); [em,fm].forEach(m=>{ m.color.copy(P.medium); m.emissive.copy(P.medium); }); hemi.groundColor.copy(P.medium); },
+    set(label, sub, hex){ fm.map?.dispose(); bm.map?.dispose(); const tx = chipTexture(label,sub), bx = backOf(tx);
+      fm.map = fm.bumpMap = tx; bm.map = bm.bumpMap = bx; fm.needsUpdate = bm.needsUpdate = true;
+      const P = getDynamicColors(hex); [em,fm,bm].forEach(m=>{ m.color.copy(P.medium); m.emissive.copy(P.medium); }); hemi.groundColor.copy(P.medium); },
     run(v){ if (v && !on) { on = true; loop(); } else if (!v) { on = false; cancelAnimationFrame(raf); } },
   };
 }
 
-/* ============ main scene: falling chips ============ */
+/* ============ main scene: falling chips (instanced: a few draw calls for every chip) ============ */
 let scene = null;
 function createScene(ballColor, canvas, container, onReady){
   const sceneT = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, container.clientWidth/container.clientHeight, .1, 100);
   camera.position.set(0,0,11);
   const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.75)); renderer.setSize(container.clientWidth, container.clientHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5)); renderer.setSize(container.clientWidth, container.clientHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const hemiLight = new THREE.HemisphereLight(0xffffff, new THREE.Color(ballColor), 1.6); sceneT.add(hemiLight);
-  const keyLight = new THREE.DirectionalLight(0xffffff,1.4); keyLight.position.set(-6,10,8); keyLight.castShadow = true;
-  keyLight.shadow.mapSize.width = 2048; keyLight.shadow.mapSize.height = 2048; keyLight.shadow.camera.near = .5; keyLight.shadow.camera.far = 30;
-  keyLight.shadow.camera.left = -8; keyLight.shadow.camera.right = 8; keyLight.shadow.camera.top = 8; keyLight.shadow.camera.bottom = -8;
-  keyLight.shadow.bias = -.0003; keyLight.shadow.radius = 12; sceneT.add(keyLight);
+  const keyLight = new THREE.DirectionalLight(0xffffff,1.4); keyLight.position.set(-6,10,8); sceneT.add(keyLight);
   const rimLight = new THREE.DirectionalLight(0xffffff,1.25); rimLight.position.set(8,7,-8); sceneT.add(rimLight);
   const frontLight = new THREE.DirectionalLight(0xffffff,.4); frontLight.position.set(0,0,11); sceneT.add(frontLight);
   const sideBounceLight = new THREE.DirectionalLight(0xffffff,.3); sideBounceLight.position.set(-9,-2,4); sceneT.add(sideBounceLight);
@@ -1294,32 +1332,28 @@ function createScene(ballColor, canvas, container, onReady){
   const ROLES = ['pastel','light','medium','deep','glass'];
   const curPal = {pastel:new THREE.Color(),light:new THREE.Color(),medium:new THREE.Color(),deep:new THREE.Color(),glass:new THREE.Color()};
 
-  const chipGeo = new THREE.CylinderGeometry(1,1,.16,56); chipGeo.rotateX(Math.PI/2);
+  const chipGeo = chipGeometry(1,.16,40);
   const faces = [['24','HOURS'],['30','DAYS'],['90','DAYS'],['1','YEAR']].map(([a,b])=>chipTexture(a,b));
+  const backs = faces.map(backOf);
   const edgeTex = edgeTexture(); edgeTex.wrapS = THREE.RepeatWrapping; edgeTex.repeat.set(2,1);
-  const mkMat = (isGlass, color, map) => new THREE.MeshPhysicalMaterial(isGlass ? {
-      color, roughness:.08, metalness:0, clearcoat:1, clearcoatRoughness:.03, transmission:.9, ior:1.485, thickness:1.2,
-      specularColor:new THREE.Color('#ffffff'), specularIntensity:1, attenuationColor:palette.pastel, attenuationDistance:1,
-      emissive:color, emissiveIntensity:.12, transparent:true, map, bumpMap:map, bumpScale:1.5 } : {
-      color, roughness:.36, metalness:.18, clearcoat:.55, clearcoatRoughness:.25, emissive:color, emissiveIntensity:.08, transparent:true, map, bumpMap:map, bumpScale:2 });
+  const mk = map => new THREE.MeshStandardMaterial({map, bumpMap:map, bumpScale:2, roughness:.3, metalness:.22});
+  const edgeMat = mk(edgeTex);
+  const faceMats = faces.map(mk), backMats = backs.map(mk);
 
-  const balls = [];
+  const balls = [], counts = [0,0,0,0];
   for (let i=0;i<ballCount;i++){
     let radius; const rand = Math.random();
     if (rand < .3) radius = .27 + Math.random()*.12; else if (rand < .8) radius = .42 + Math.random()*.18; else radius = .66 + Math.random()*.21;
-    const mass = Math.pow(radius,3);
     const isGlass = Math.random() < .22; let role = 'medium';
     if (isGlass) role = 'glass'; else { const cr = Math.random(); role = cr < .25 ? 'pastel' : cr < .55 ? 'light' : cr < .85 ? 'medium' : 'deep'; }
-    const col = palette[role];
-    const face = mkMat(isGlass, col, faces[i % faces.length]), edge = mkMat(isGlass, col, edgeTex);
-    const group = new THREE.Group(); const mesh = new THREE.Mesh(chipGeo,[edge,face,face]);
-    mesh.scale.setScalar(radius); mesh.castShadow = true; mesh.receiveShadow = true; group.add(mesh); sceneT.add(group);
-    const sign = Math.random() < .5 ? -1 : 1;
-    balls.push({ id:i, radius, mass, position:new THREE.Vector3(), velocity:new THREE.Vector3(), meshGroup:group, sphere:mesh, mats:[edge,face], role, isGlass, visualScale:radius,
+    const sign = Math.random() < .5 ? -1 : 1, v = i % 4;
+    balls.push({ id:i, radius, mass:radius**3, role, v, slot:counts[v]++, position:new THREE.Vector3(), velocity:new THREE.Vector3(), visualScale:radius,
       shapeTarget:new THREE.Vector3(), fall:.0017 + Math.random()*.0016,
       axis:new THREE.Vector3(1,(Math.random()-.5)*.7,(Math.random()-.5)*.3).normalize(), flip:Math.random()*Math.PI*2, sign,
       baseFlip:(.025 + Math.random()*.04)*sign, flipVel:0, tilt:(Math.random()-.5)*.6, active:i < heroCount });
   }
+  const meshes = faceMats.map((fm,v) => { const m = new THREE.InstancedMesh(chipGeo, [edgeMat, fm, backMats[v]], counts[v]);
+    m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; for (let k=0;k<counts[v];k++) m.setColorAt(k, palette.medium); sceneT.add(m); return m; });
   const meanRadius = balls.reduce((s,b)=>s+b.radius,0)/balls.length; let shapeScale = 1;
 
   const inHeart = (x,y) => { const a = x*x + y*y - 1; return a*a*a - x*x*y*y*y <= 0; };
@@ -1331,15 +1365,15 @@ function createScene(ballColor, canvas, container, onReady){
   };
   assignHeartTargets();
 
-  const park = b => { b.active = false; b.meshGroup.visible = false; b.position.set(0, viewportHeight*4, 0); b.velocity.set(0,0,0); b.meshGroup.position.copy(b.position); };
-  const dropIn = (b, spread) => { b.active = true; b.meshGroup.visible = true; b.position.set((Math.random()-.5)*viewportWidth*.95, viewportHeight/2 + b.radius + .3 + Math.random()*spread, (Math.random()-.5)*3); b.velocity.set(0,-.015,0); b.meshGroup.position.copy(b.position); };
+  const park = b => { b.active = false; b.position.set(0, viewportHeight*4, 0); b.velocity.set(0,0,0); };
+  const dropIn = (b, spread) => { b.active = true; b.position.set((Math.random()-.5)*viewportWidth*.95, viewportHeight/2 + b.radius + .3 + Math.random()*spread, (Math.random()-.5)*3); b.velocity.set(0,-.015,0); };
   balls.forEach(b => { if (!b.active) park(b); });
-  const scatterTop = (withVel) => { for (const b of balls){ if (!b.active) continue;
+  const scatterTop = withVel => { for (const b of balls){ if (!b.active) continue;
     b.position.set((Math.random()-.5)*viewportWidth*.95, viewportHeight/2 + b.radius + .4 + Math.random()*viewportHeight*1.3, (Math.random()-.5)*3);
-    b.meshGroup.position.copy(b.position); b.velocity.set(0, withVel ? -(.03 + Math.random()*.05) : 0, 0); } };
+    b.velocity.set(0, withVel ? -(.03 + Math.random()*.05) : 0, 0); } };
   scatterTop(false);
 
-  const params = { rebound:-.3, mouseRepelForce:.05, mouseRepelRadius:4.4, damping:.91, bounciness:.02 };
+  const params = { rebound:-.3, mouseRepelForce:.05, mouseRepelRadius:4.4, bounciness:.02 };
   const mouseProjVec = new THREE.Vector3(), mouseWorld3D = new THREE.Vector3();
   const updateMouse3D = () => { mouseProjVec.set(mousePos.x, mousePos.y, .5); mouseProjVec.unproject(camera);
     const dir = mouseProjVec.sub(camera.position).normalize(); const distance = -camera.position.z/dir.z; mouseWorld3D.copy(camera.position).add(dir.multiplyScalar(distance)); };
@@ -1348,21 +1382,39 @@ function createScene(ballColor, canvas, container, onReady){
   const lerp = (a,b,t) => a + (b-a)*t;
   const easeOutCubic = t => 1 - Math.pow(1-t,3);
 
-  let animationFrameId = 0; const clock = new THREE.Clock(); let localStarted = control.started ? false : false, entranceStart = 0, reportedReady = false;
+  let animationFrameId = 0; const clock = new THREE.Clock(); let localStarted = false, entranceStart = 0, reportedReady = false, lastT = 0, lowRes = false, perfLast = 0, perfAcc = 0, perfN = 0;
   const diffVec = new THREE.Vector3(), collideDiff = new THREE.Vector3(), relVel = new THREE.Vector3(), prevMouseWorld = new THREE.Vector3();
-  const qFlip = new THREE.Quaternion(), qTilt = new THREE.Quaternion(), Y = new THREE.Vector3(0,1,0);
+  const qFlip = new THREE.Quaternion(), qTilt = new THREE.Quaternion(), Y = new THREE.Vector3(0,1,0), dummy = new THREE.Object3D(), zero = new THREE.Matrix4().makeScale(0,0,0);
   let mouseSpeed = 0;
+
+  const draw = (shapeF, flyF, time) => {
+    const camZ = camera.position.z;
+    for (const b of balls){
+      const m = meshes[b.v];
+      if (!b.active) { m.setMatrixAt(b.slot, zero); continue; }
+      const fade = flyF > .001 ? 1 - smoothstep(camZ-2.6, camZ-.3, b.position.z) : 1;
+      qFlip.setFromAxisAngle(b.axis, b.flip); qTilt.setFromAxisAngle(Y, b.tilt*(1-shapeF) + Math.sin(time*.3 + b.id)*.12*(1-shapeF));
+      dummy.quaternion.copy(qTilt).multiply(qFlip); dummy.position.copy(b.position); dummy.scale.setScalar(Math.max(.0001, b.visualScale*fade)); dummy.updateMatrix();
+      m.setMatrixAt(b.slot, dummy.matrix); m.setColorAt(b.slot, curPal[b.role]);
+    }
+    for (const m of meshes){ m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
+    renderer.render(sceneT,camera);
+  };
 
   const simulateAndRender = () => {
     animationFrameId = requestAnimationFrame(simulateAndRender);
     const time = clock.getElapsedTime(); updateMouse3D();
+    if (localStarted && !lowRes) { const d = time - perfLast; perfLast = time; if (d > 0 && d < 1) { perfAcc += d; perfN++; } if (perfN >= 90) { if (perfAcc/perfN > 1/40) { lowRes = true; renderer.setPixelRatio(1); renderer.setSize(container.clientWidth, container.clientHeight); } perfAcc = 0; perfN = 0; } }
     if (control.started && !localStarted) { localStarted = true; entranceStart = time; scatterTop(true); }
-    if (!localStarted) { renderer.render(sceneT,camera); if (!reportedReady) { reportedReady = true; onReady(); } return; }
     const progress = control.progress;
     const heroF = 1 - smoothstep(.30,.80,progress);
-    const dropRaw = smoothstep(.40,.95,progress);
     const flyF = smoothstep(2.7,3.45,progress);
     const shapeF = smoothstep(1.40,2.05,progress) * (1 - smoothstep(2.55,3.0,progress));
+    if (!localStarted) { for (const role of ROLES) curPal[role].copy(palHero[role]); draw(0,0,time); if (!reportedReady) { reportedReady = true; onReady(); } return; }
+    // skip work when scrolled into the footer and everything has flown away
+    if (progress > 3.9 && flyF >= 1) { if (time - lastT < .5) return; }
+    lastT = time;
+    const dropRaw = smoothstep(.40,.95,progress);
     const dropF = dropRaw * (1 - smoothstep(1.25,1.75,progress));
     const bLime = smoothstep(.55,1.05,progress), bPink = smoothstep(1.40,1.95,progress);
     for (const role of ROLES) curPal[role].copy(palHero[role]).lerp(palLime[role],bLime).lerp(palPink[role],bPink);
@@ -1371,7 +1423,6 @@ function createScene(ballColor, canvas, container, onReady){
     const isMouseInteracting = Math.abs(mousePos.x) < .99 || Math.abs(mousePos.y) < .99;
     mouseSpeed = isMouseInteracting ? mouseWorld3D.distanceTo(prevMouseWorld) : 0; if (mouseSpeed > 3) mouseSpeed = 3; prevMouseWorld.copy(mouseWorld3D);
     let damping = .91; damping = lerp(damping,.992,dropF); damping = lerp(damping,.90,shapeF); damping = lerp(damping,.985,flyF);
-    const camZ = camera.position.z;
     const floorY = -viewportHeight/2 + .05, topY = viewportHeight/2;
     const rain = heroF > .5;
 
@@ -1394,13 +1445,11 @@ function createScene(ballColor, canvas, container, onReady){
           diffVec.normalize(); diffVec.z *= .12; diffVec.normalize(); b.velocity.addScaledVector(diffVec,push); b.flipVel += push*.12*b.sign; }
       }
       b.velocity.multiplyScalar(damping); b.position.addScaledVector(b.velocity,1);
-      if (rain && b.position.y < floorY - b.radius - .4 && b.id >= heroCount && heroF > .9) { park(b); continue; }
-      if (rain && b.position.y < floorY - b.radius - .4) { b.position.set((Math.random()-.5)*viewportWidth*.95, topY + b.radius + .3 + Math.random()*1.6, (Math.random()-.5)*3); b.velocity.set(0,-.015,0); b.meshGroup.position.copy(b.position); }
-      const c = b.isGlass ? curPal.glass : curPal[b.role];
-      const op = flyF > .001 ? 1 - smoothstep(camZ-2.6, camZ-.3, b.position.z) : 1;
-      for (const m of b.mats) { m.color.copy(c); m.emissive.copy(c); m.opacity = op; }
-      const targetVis = b.radius * (1 - (1-shapeScale)*shapeF); b.visualScale += (targetVis-b.visualScale)*.12; b.sphere.scale.setScalar(b.visualScale);
-      // flipping
+      if (rain && b.position.y < floorY - b.radius - .4) {
+        if (b.id >= heroCount && heroF > .9) { park(b); continue; }
+        b.position.set((Math.random()-.5)*viewportWidth*.95, topY + b.radius + .3 + Math.random()*1.6, (Math.random()-.5)*3); b.velocity.set(0,-.015,0);
+      }
+      const targetVis = b.radius * (1 - (1-shapeScale)*shapeF); b.visualScale += (targetVis-b.visualScale)*.12;
       const spinTarget = b.baseFlip * (.25 + .75*heroF) * (1-shapeF) + flyF*.22*b.sign;
       b.flipVel += (spinTarget - b.flipVel) * .05 + Math.min(.004, b.velocity.length()*.02)*dropF*b.sign;
       b.flipVel = Math.max(-.2, Math.min(.2, b.flipVel));
@@ -1408,15 +1457,20 @@ function createScene(ballColor, canvas, container, onReady){
       b.flip += b.flipVel;
     }
 
-    const collideScale = .28 * (1 - .93*shapeF) * (1 - flyF) * (1 - .55*heroF);
     const act = balls.filter(b => b.active);
-    if (collideScale > .001) for (let step=0; step<4; step++){
-      for (let i=0;i<act.length;i++) for (let j=i+1;j<act.length;j++){
-        const b1 = act[i], b2 = act[j]; collideDiff.subVectors(b2.position,b1.position); const dist = collideDiff.length(); const minDist = b1.visualScale + b2.visualScale;
-        if (dist < minDist && dist > .001) { const overlap = minDist - dist; collideDiff.multiplyScalar(1/dist); const tm = b1.mass + b2.mass;
-          b1.position.addScaledVector(collideDiff, -overlap*(b2.mass/tm)*collideScale); b2.position.addScaledVector(collideDiff, overlap*(b1.mass/tm)*collideScale);
-          relVel.subVectors(b2.velocity,b1.velocity); const van = relVel.dot(collideDiff);
-          if (van < -.0001) { const imp = -(1+params.bounciness)*van/(1/b1.mass + 1/b2.mass); b1.velocity.addScaledVector(collideDiff,-imp/b1.mass); b2.velocity.addScaledVector(collideDiff,imp/b2.mass); } }
+    const collideScale = .28 * (1 - .93*shapeF) * (1 - flyF) * (1 - .55*heroF);
+    const steps = heroF > .5 ? 2 : 3;
+    if (collideScale > .001) for (let step=0; step<steps; step++){
+      for (let i=0;i<act.length;i++){ const b1 = act[i];
+        for (let j=i+1;j<act.length;j++){ const b2 = act[j];
+          const dx = b2.position.x-b1.position.x, dy = b2.position.y-b1.position.y, minDist = b1.visualScale + b2.visualScale;
+          if (dx > minDist || dx < -minDist || dy > minDist || dy < -minDist) continue;
+          collideDiff.subVectors(b2.position,b1.position); const dist = collideDiff.length();
+          if (dist < minDist && dist > .001) { const overlap = minDist - dist; collideDiff.multiplyScalar(1/dist); const tm = b1.mass + b2.mass;
+            b1.position.addScaledVector(collideDiff, -overlap*(b2.mass/tm)*collideScale); b2.position.addScaledVector(collideDiff, overlap*(b1.mass/tm)*collideScale);
+            relVel.subVectors(b2.velocity,b1.velocity); const van = relVel.dot(collideDiff);
+            if (van < -.0001) { const imp = -(1+params.bounciness)*van/(1/b1.mass + 1/b2.mass); b1.velocity.addScaledVector(collideDiff,-imp/b1.mass); b2.velocity.addScaledVector(collideDiff,imp/b2.mass); } }
+        }
       }
     }
 
@@ -1431,18 +1485,20 @@ function createScene(ballColor, canvas, container, onReady){
           if (dropF > .3) { b.velocity.x *= .86; b.velocity.z *= .86; b.flipVel *= .8; } }
       }
       if (zContain) { if (b.position.z < -zBound) { b.position.z = -zBound; b.velocity.z *= params.rebound; } else if (b.position.z > zBound) { b.position.z = zBound; b.velocity.z *= params.rebound; } }
-      qFlip.setFromAxisAngle(b.axis, b.flip); qTilt.setFromAxisAngle(Y, b.tilt*(1-shapeF) + Math.sin(time*.3 + b.id)*.12*(1-shapeF));
-      b.meshGroup.quaternion.copy(qTilt).multiply(qFlip); b.meshGroup.position.copy(b.position);
     }
-    renderer.render(sceneT,camera);
+    draw(shapeF, flyF, time);
     if (!reportedReady) { reportedReady = true; onReady(); }
   };
   simulateAndRender();
 
   const handleResize = () => { const w = container.clientWidth, h = container.clientHeight; camera.aspect = w/h; camera.updateProjectionMatrix(); renderer.setSize(w,h); updateFrustumBounds(); assignHeartTargets(); };
   const ro = new ResizeObserver(handleResize); ro.observe(container);
-  return { dispose(){ cancelAnimationFrame(animationFrameId); ro.disconnect(); balls.forEach(b=>b.mats.forEach(m=>m.dispose())); chipGeo.dispose(); faces.forEach(t=>t.dispose()); edgeTex.dispose(); renderer.dispose(); } };
+  const onVis = () => { if (document.hidden) cancelAnimationFrame(animationFrameId); else { cancelAnimationFrame(animationFrameId); simulateAndRender(); } };
+  document.addEventListener('visibilitychange', onVis);
+  return { dispose(){ cancelAnimationFrame(animationFrameId); ro.disconnect(); document.removeEventListener('visibilitychange', onVis);
+    meshes.forEach(m=>m.dispose()); [edgeMat,...faceMats,...backMats].forEach(m=>m.dispose()); chipGeo.dispose(); [...faces,...backs,edgeTex].forEach(t=>t.dispose()); renderer.dispose(); } };
 }
+
 function rebuildScene(){
   if (!scene) return;
   scene.dispose(); const old = $('#gl'); const c = document.createElement('canvas'); c.id = 'gl'; old.replaceWith(c);
@@ -1469,7 +1525,7 @@ let miniViewer = null;
 renderThemes(); renderAll(); applyBg(true); initGoogle();
 await Promise.race([Promise.all([document.fonts.load('700 100px Raleway'), document.fonts.load('700 32px "JetBrains Mono"')]), new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
 try { scene = createScene(theme().b, $('#gl'), $('#stage'), () => { ready = true; }); } catch (e) { ready = true; }
-try { miniViewer = chipViewer($('#miniChip')); miniViewer.set('24','HOURS',theme().b); } catch {}
+try { miniViewer = chipViewer($('#miniChip')); miniViewer.set('24','HOURS',theme().b); const miniObs = new IntersectionObserver(es => miniViewer.run(es[0].isIntersecting)); miniObs.observe($('#miniChip')); } catch {}
 setTimeout(() => { ready = true; }, 6000);
 }
 </script>
