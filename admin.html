@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Day Won admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@900&family=JetBrains+Mono:wght@400;700&family=Raleway:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0a0a0a;--blue:#0e2ac5}
+*{box-sizing:border-box}
+html{background:#dfe6ff}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at center,#fff 0%,#ecefff 35%,#c2d1ff 100%) fixed;font:500 15px/1.5 Raleway,sans-serif;color:#1a1a1a;padding:40px 20px}
+main{max-width:560px;margin:0 auto}
+.mark{font:900 18px "Space Grotesk",sans-serif;letter-spacing:.25em;display:flex;align-items:center;gap:0}
+.o{display:inline-grid;place-items:center;width:.84em;height:.84em;margin:0 .24em 0 0;border-radius:50%;background:radial-gradient(circle at 50% 30%,#5175ff,#0e2ac5 55%,#020b40);color:#fff;letter-spacing:0}
+.o b{font:800 .44em/1 Raleway}
+h1{font:600 30px/1.1 Raleway;margin:28px 0 6px}
+.sub{color:#525252;margin:0 0 24px}
+.card{background:rgba(255,255,255,.55);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);border-radius:22px;padding:22px;margin-bottom:16px;box-shadow:0 20px 50px -20px rgba(14,42,197,.25)}
+label{display:block;margin:0 0 18px}
+label>span{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+label>span output{font:700 14px "JetBrains Mono",monospace;color:var(--blue)}
+small{display:block;color:#737373;font-size:13px;margin-top:4px}
+input[type=range]{width:100%;accent-color:#0e2ac5;height:28px}
+input[type=password]{width:100%;min-height:46px;border-radius:14px;border:1px solid #dfe3f5;padding:10px 14px;font-size:16px}
+.tog{display:flex;align-items:center;gap:12px;font-weight:700;margin-bottom:14px;min-height:40px}
+.tog input{width:22px;height:22px;accent-color:#0e2ac5}
+button{min-height:46px;border:0;border-radius:99px;padding:0 22px;background:var(--ink);color:#fff;font:600 14px Raleway;cursor:pointer}
+button.ghost{background:#fff;color:var(--ink);border:1px solid #dfe3f5}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{font-weight:600;margin:12px 0 0;min-height:1.5em}
+.msg.err{color:#b42318}.msg.ok{color:var(--blue)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats div{background:#fff;border-radius:14px;padding:12px 14px}
+.stats b{display:block;font:600 26px Raleway}
+.stats span{font:10px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#737373}
+a{color:var(--blue);font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="mark">DAY W<span class="o"><b>1</b></span>N</div>
+  <h1>Admin</h1>
+  <p class="sub">Chip settings for everyone who visits. Changes show up within about a minute.</p>
+
+  <form class="card" id="login">
+    <label><span>Admin password</span><input type="password" id="pw" autocomplete="current-password" required></label>
+    <button>Sign in</button>
+    <p class="msg err" id="lmsg"></p>
+  </form>
+
+  <section id="panel" hidden>
+    <form class="card" id="form">
+      <div class="tog"><input type="checkbox" id="enabled"><span>Show floating chips</span></div>
+      <label><span>Chips for visitors <output id="o1"></output></span><input type="range" id="visitorChips" min="0" max="11" step="1"><small>Out of the 11 milestone chips: 1 day, 24 hours, 30, 60 and 90 days, 6 and 9 months, 1, 2, 5 and 10+ years.</small></label>
+      <label><span>Most chips for signed-in people <output id="o2"></output></span><input type="range" id="userMaxChips" min="0" max="30" step="1"><small>They start with one chip and get one more for each sober day, up to this number. A slip resets it.</small></label>
+      <label><span>Chip size <output id="o3"></output></span><input type="range" id="chipSize" min="0.5" max="1.5" step="0.05"></label>
+      <label><span>Falling speed <output id="o4"></output></span><input type="range" id="fallSpeed" min="0.3" max="2" step="0.05"></label>
+      <div class="tog"><input type="checkbox" id="hideWhileTyping"><span>Hide chips while people type or answer questions</span></div>
+      <div class="row"><button>Save</button><button type="button" class="ghost" id="reset">Back to defaults</button><a href="/" target="_blank" rel="noopener">View site ↗</a></div>
+      <p class="msg" id="smsg"></p>
+    </form>
+    <div class="card">
+      <strong>Email reminders</strong>
+      <div class="stats" style="margin-top:12px"><div><b id="sc">0</b><span>Confirmed</span></div><div><b id="sp">0</b><span>Waiting to confirm</span></div></div>
+    </div>
+  </section>
+</main>
+<script>
+{
+const $ = s => document.querySelector(s);
+const DEFAULTS = { enabled:true, visitorChips:11, userMaxChips:30, chipSize:1, fallSpeed:1, hideWhileTyping:true };
+const fields = ['visitorChips','userMaxChips','chipSize','fallSpeed'], outs = {visitorChips:'o1',userMaxChips:'o2',chipSize:'o3',fallSpeed:'o4'};
+let password = '';
+const api = async body => { const r = await fetch('/api/admin', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({password, ...body})});
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Something went wrong.'); return j; };
+const show = () => fields.forEach(f => { const v = +$('#'+f).value; $('#'+outs[f]).textContent = f === 'chipSize' || f === 'fallSpeed' ? v.toFixed(2) + '×' : v; });
+const fill = s => { fields.forEach(f => $('#'+f).value = s[f]); $('#enabled').checked = s.enabled; $('#hideWhileTyping').checked = s.hideWhileTyping; show(); };
+fields.forEach(f => $('#'+f).addEventListener('input', show));
+$('#login').onsubmit = async e => { e.preventDefault(); password = $('#pw').value; $('#lmsg').textContent = '';
+  try { const j = await api({action:'get'}); fill(j.settings); $('#sc').textContent = j.stats.confirmed; $('#sp').textContent = j.stats.pending; $('#login').hidden = true; $('#panel').hidden = false; }
+  catch (err) { $('#lmsg').textContent = /fetch|Load failed|NetworkError/i.test(err.message) ? 'The admin service is not reachable. It only works on your Vercel site.' : err.message; } };
+$('#form').onsubmit = async e => { e.preventDefault(); const m = $('#smsg'); m.className = 'msg'; m.textContent = 'Saving…';
+  const settings = {enabled:$('#enabled').checked, hideWhileTyping:$('#hideWhileTyping').checked}; fields.forEach(f => settings[f] = +$('#'+f).value);
+  try { const j = await api({action:'save', settings}); fill(j.settings); m.className = 'msg ok'; m.textContent = 'Saved. Visitors see it within about a minute.'; }
+  catch (err) { m.className = 'msg err'; m.textContent = err.message; } };
+$('#reset').onclick = () => { fill(DEFAULTS); $('#smsg').textContent = 'Defaults loaded. Press Save to keep them.'; };
+}
+</script>
+</body>
+</html>

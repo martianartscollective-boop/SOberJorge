@@ -22,7 +22,8 @@ a{color:inherit}
 svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 #bg{position:fixed;inset:0;z-index:-10;background:radial-gradient(circle at center,#fff 0%,#ecefff 35%,#c2d1ff 100%);transition:background 1.2s cubic-bezier(.65,0,.35,1)}
-#stage{position:fixed;inset:0;z-index:0;pointer-events:none}
+#stage{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity .6s ease}
+#stage.calm,#stage.off{opacity:0}
 #stage canvas{width:100%;height:100%;display:block;pointer-events:none}
 
 /* loader */
@@ -410,7 +411,7 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
   <div class="wrap live">
     <div class="label reveal">[ 04 — Your chips ]</div>
     <h2 class="h2 reveal" data-d=".12">And then,<br>weightless.</h2>
-    <p class="p reveal" data-d=".24">Every sober day lands in your case as a chip. Slips don't take chips away: tell someone, mark it honestly and earn the next one.</p>
+    <p class="p reveal" data-d=".24">Every sober day lands in your case as a chip and joins the ones floating behind this page. A slip starts the count over, and your plan starts over with it.</p>
     <div class="big reveal" data-d=".3" id="big"></div>
     <div class="case reveal" data-d=".35" id="case"></div>
     <div class="dataRow reveal" data-d=".4" id="dataRow"></div>
@@ -471,6 +472,10 @@ import * as THREE from 'three';
 {
 /* ============ constants & data ============ */
 const GOOGLE_CLIENT_ID = ''; // set this when hosting on your own domain to enable Google sign-in
+// Chip settings. The admin page (/admin.html) overrides these for everyone; edit them here to change the built-in defaults.
+const DEFAULTS = { enabled:true, visitorChips:11, userMaxChips:30, chipSize:1, fallSpeed:1, hideWhileTyping:true };
+let CFG = {...DEFAULTS};
+const CHIP_FACES = [['1','DAY'],['24','HOURS'],['30','DAYS'],['60','DAYS'],['90','DAYS'],['6','MONTHS'],['9','MONTHS'],['1','YEAR'],['2','YEARS'],['5','YEARS'],['10+','YEARS']];
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -620,7 +625,7 @@ const today = () => ymd(new Date());
 const fmtDate = (s,o={weekday:'short',month:'short',day:'numeric'}) => parse(s).toLocaleDateString('en-US',o);
 
 /* ============ state & storage ============ */
-const S = { user:null, key:null, salt:null, guest:false, profile:null, log:{}, theme:'roseGold' };
+const S = { user:null, key:null, salt:null, guest:false, profile:null, log:{}, history:[], theme:'roseGold' };
 const store = {
   get(k){ try { return localStorage.getItem(k); } catch { return null; } },
   set(k,v){ try { localStorage.setItem(k,v); return true; } catch { return false; } },
@@ -636,7 +641,7 @@ const seal = async obj => { const iv = crypto.getRandomValues(new Uint8Array(12)
 const unseal = async (key,rec) => JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(rec.iv)},key,unb64(rec.ct))));
 let saveT = 0;
 const save = () => { if (!S.key || !S.user) return; clearTimeout(saveT); saveT = setTimeout(async () => {
-  const rec = await seal({profile:S.profile, log:S.log, theme:S.theme});
+  const rec = await seal({profile:S.profile, log:S.log, history:S.history, theme:S.theme});
   if (!store.set(S.user, JSON.stringify(rec))) toast('This browser blocked saving. Copy a backup code from the Chips section.');
 }, 300); };
 let themeSaved = store.get('grounded.theme'); if (THEMES.find(t=>t.id===themeSaved)) S.theme = themeSaved;
@@ -685,7 +690,7 @@ function renderAuth(){
     <p class="fine">Saved only in this browser, locked with your password. No email, no real name. If you forget the password, the plan can't be recovered.</p>
     <button class="link" id="guestBtn" type="button">Just look around without saving</button>`;
   el.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { authMode = b.dataset.m; renderAuth(); });
-  el.querySelector('#guestBtn').onclick = () => { S.guest = true; S.profile = null; S.log = {}; afterAuth(); };
+  el.querySelector('#guestBtn').onclick = () => { S.guest = true; S.profile = null; S.log = {}; S.history = []; afterAuth(); };
   el.querySelector('#gBtn')?.addEventListener('click', google);
   const gw = el.querySelector('#gWrap'); if (gw) try { window.google.accounts.id.renderButton(gw, {theme:'outline', size:'large', shape:'pill', text:'continue_with', width:Math.min(336, el.clientWidth - 44)}); } catch {}
   if (gPending) { const b = document.createElement('button'); b.type = 'button'; b.className = 'link'; b.textContent = 'Use a different account'; b.onclick = () => { gPending = null; renderAuth(); }; el.appendChild(b); }
@@ -701,13 +706,13 @@ function renderAuth(){
       const id = await userId(u); const raw = store.get(id);
       if (c) {
         if (raw) throw new Error('That username is already used on this device. Sign in instead.');
-        S.salt = crypto.getRandomValues(new Uint8Array(16)); S.key = await derive(p, S.salt); S.user = id; S.profile = null; S.log = {};
+        S.salt = crypto.getRandomValues(new Uint8Array(16)); S.key = await derive(p, S.salt); S.user = id; S.profile = null; S.log = {}; S.history = [];
         if (!store.set(id, JSON.stringify(await seal({profile:null,log:{},theme:S.theme})))) toast('This browser blocks saving. Your plan lasts until you close the page, unless you copy a backup code.');
       } else {
         if (!raw) throw new Error('No account with that username on this device.');
         const rec = JSON.parse(raw); const salt = unb64(rec.salt); const key = await derive(p, salt);
         let data; try { data = await unseal(key, rec); } catch { throw new Error('Wrong password.'); }
-        Object.assign(S, {user:id, key, salt, profile:data.profile, log:data.log||{}});
+        Object.assign(S, {user:id, key, salt, profile:data.profile, log:data.log||{}, history:data.history||[]});
         if (data.theme && data.theme !== S.theme) setTheme(data.theme, false);
       }
       S.guest = false; gPending = null; afterAuth();
@@ -731,7 +736,7 @@ async function onGoogle(r){
   } catch { toast('Google sign-in failed. Use a private username instead.'); }
 }
 function afterAuth(){ renderAll(); go(S.profile ? 's3' : 's2'); }
-function lock(){ Object.assign(S,{user:null,key:null,salt:null,guest:false,profile:null,log:{}}); authMode='signin'; renderAll(); }
+function lock(){ Object.assign(S,{user:null,key:null,salt:null,guest:false,profile:null,log:{},history:[]}); authMode='signin'; renderAll(); }
 
 /* quick exit */
 const quickExit = () => { lock(); $('#cover').classList.add('on'); document.title = 'Reading list'; closeModal(); closeDlg(); };
@@ -1044,10 +1049,23 @@ function renderDay(){
   c.querySelector('#dNotes').oninput = e => upd('notes', e.target.value);
   c.querySelectorAll('#dSeg button').forEach(b => b.onclick = () => {
     const was = S.log[i]?.status, v = was === b.dataset.s ? '' : b.dataset.s;
-    upd('status', v); renderPlan(); renderChips(); renderAuth();
+    if (v === 'told' || v === 'slip') return startOver(i, v);
+    upd('status', v); renderPlan(); renderChips(); renderAuth(); syncChips();
     if (v === 'sober' && was !== 'sober') earn(i+1);
-    else if (v === 'told') toast('Telling someone is the hard part. Tomorrow is a new chip.');
-    else if (v === 'slip') toast('Mark it honestly, tell someone today, and go for the next chip.');
+  });
+}
+function startOver(i, v){
+  const snap = JSON.stringify({profile:S.profile, log:S.log, history:S.history});
+  const p = S.profile, slipDate = addDays(p.start, i), newStart = addDays(slipDate, 1);
+  const log = {...S.log, [i]:{...(S.log[i]||{}), status:v}};
+  S.history = [...(S.history||[]), {start:p.start, end:slipDate, chips:stats().chips, status:v, log}];
+  const moved = {}; Object.entries(log).forEach(([k,val]) => { const ni = diff(newStart, addDays(p.start, +k)); if (ni >= 0) moved[ni] = val; });
+  S.profile = {...p, start:newStart}; S.log = moved; renderPlan.first = undefined; save(); renderAll();
+  dialog(`<h3>Starting over is part of it.</h3>
+    <p>${v === 'told' ? 'You told someone, and that matters.' : 'Tell someone today. It makes the next try stronger.'} Your chips reset, and your plan restarts on ${esc(fmtDate(newStart,{weekday:'long',month:'long',day:'numeric'}))} as Day 1, with the dates and risky days worked out again.</p>
+    <div class="row2"><button class="ghost dark" data-ok>Start over</button><button class="ghost" data-undo>Undo, I tapped by mistake</button></div>`, c => {
+    c.querySelector('[data-ok]').onclick = closeDlg;
+    c.querySelector('[data-undo]').onclick = () => { const o = JSON.parse(snap); Object.assign(S, o); renderPlan.first = undefined; save(); renderAll(); closeDlg(); };
   });
 }
 function renderTab(){
@@ -1065,7 +1083,8 @@ function renderChips(){
   const st = stats(), next = [1,7,14,21,30,60,90,180,365].find(m=>m>st.chips) || 365;
   $('#big').innerHTML = [[st.chips,'Chips earned'],[st.streak,'Day streak'],[S.profile?Math.min(Math.max(st.dayNo,0),st.len):0,'Day of '+st.len],[st.money,'Money kept']]
     .map(([b,s])=>`<div class="glass"><b>${esc(b)}</b><span>${s}</span></div>`).join('');
-  $('#case').innerHTML = st.earned.length ? st.earned.map((d,i)=>`<i style="animation-delay:${i*.05}s" title="Day ${d}">${d}</i>`).join('') : `<em>${S.profile ? `Your first chip is one sober day away. Next milestone: ${next} ${next===1?'day':'days'}.` : 'Your chips will collect here.'}</em>`;
+  const tries = (S.history||[]).length;
+  $('#case').innerHTML = (tries ? `<em style="width:100%">Try ${tries+1}. Best run so far: ${Math.max(st.chips, ...S.history.map(h=>h.chips||0))} ${Math.max(st.chips, ...S.history.map(h=>h.chips||0))===1?'day':'days'}.</em>` : '') + (st.earned.length ? st.earned.map((d,i)=>`<i style="animation-delay:${i*.05}s" title="Day ${d}">${d}</i>`).join('') : `<em>${S.profile ? `Your first chip is one sober day away. Next milestone: ${next} ${next===1?'day':'days'}.` : 'Your chips will collect here.'}</em>`);
   const r = $('#dataRow');
   if (!S.profile && !S.user) { r.innerHTML = ''; return; }
   const shareHtml = st.chips ? `<div class="share" style="width:100%;border:0">${shareRow()}</div>` : '';
@@ -1124,7 +1143,7 @@ function restoreDlg(){
     c.querySelector('[data-y]').onclick = async () => { const m = c.querySelector('#rm');
       try { const o = JSON.parse(atob(c.querySelector('#rc').value.trim().replace(/^GRD1\./,''))); const salt = unb64(o.rec.salt); const key = await derive(c.querySelector('#rp').value, salt);
         let data; try { data = await unseal(key,o.rec); } catch { throw new Error('Wrong password for this code.'); }
-        store.set(o.id, JSON.stringify(o.rec)); Object.assign(S,{user:o.id,key,salt,profile:data.profile,log:data.log||{},guest:false}); closeDlg(); renderAll(); toast('Restored');
+        store.set(o.id, JSON.stringify(o.rec)); Object.assign(S,{user:o.id,key,salt,profile:data.profile,log:data.log||{},history:data.history||[],guest:false}); closeDlg(); renderAll(); toast('Restored');
       } catch (e) { m.textContent = e.message.startsWith('Wrong') ? e.message : "That code doesn't look right."; } };
   });
 }
@@ -1213,7 +1232,29 @@ $('#openDrawer').onclick = openDrawer; $('#closeDrawer').onclick = closeDrawer; 
 $('#resetTheme').onclick = () => setTheme('roseGold');
 
 /* ============ render all ============ */
-function renderAll(){ renderAuth(); renderQuiz(); renderPlan(); renderChips(); renderFooter(); observeReveals(); }
+function renderAll(){ renderAuth(); renderQuiz(); renderPlan(); renderChips(); renderFooter(); observeReveals(); syncChips(); calmCheck(); }
+
+/* which chips float: visitors see the milestone set; signed-in people see a starter chip plus one per sober day */
+function chipSpecs(){
+  if (S.user) {
+    const max = CFG.userMaxChips; if (max <= 0) return [];
+    const att = (S.history||[]).length, earned = stats().chips;
+    const days = Math.min(earned, max - 1), first = earned - days + 1;
+    return [{key:`u${att}-start`, label:'24', sub:'HOURS'}, ...Array.from({length:days}, (_,k) => { const d = first + k; return {key:`u${att}-${d}`, label:String(d), sub:d===1?'DAY':'DAYS'}; })];
+  }
+  return CHIP_FACES.slice(0, Math.max(0, Math.min(11, CFG.visitorChips))).map(([l,u],i) => ({key:'m'+i, label:l, sub:u}));
+}
+function syncChips(){ try { scene?.setChips(chipSpecs()); } catch {} $('#stage').classList.toggle('off', !CFG.enabled); }
+
+/* hide the chips while someone is typing or filling in the questions */
+let quizInView = false;
+function calmCheck(){
+  const a = document.activeElement, typing = !!(a && a.matches?.('input,textarea,select') && !a.closest('#drawer'));
+  const calm = CFG.hideWhileTyping && (typing || (quizInView && !!$('#qForm')));
+  control.calm = calm; $('#stage').classList.toggle('calm', calm);
+}
+addEventListener('focusin', () => setTimeout(calmCheck)); addEventListener('focusout', () => setTimeout(calmCheck));
+new IntersectionObserver(es => { quizInView = es[0].isIntersecting; calmCheck(); }, {threshold:.35}).observe($('#quiz'));
 
 /* ============ navigation & smooth scroll ============ */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1235,7 +1276,7 @@ const revObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersec
 function observeReveals(){ $$('.reveal:not(.on)').forEach(el => revObs.observe(el)); }
 
 /* ============ scroll → progress & background ============ */
-const control = { progress:0, started:false };
+const control = { progress:0, started:false, calm:false };
 const mousePos = { x:99, y:99, isDown:false };
 addEventListener('pointermove', e => { mousePos.x = (e.clientX/innerWidth)*2-1; mousePos.y = -(e.clientY/innerHeight)*2+1; });
 addEventListener('mousedown', () => mousePos.isDown = true);
@@ -1306,16 +1347,15 @@ function chipViewer(canvas){
   };
 }
 
-/* ============ main scene: falling chips (instanced: a few draw calls for every chip) ============ */
+/* ============ main scene: floating chips ============ */
 let scene = null;
 function createScene(ballColor, canvas, container, onReady){
   const sceneT = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, container.clientWidth/container.clientHeight, .1, 100);
   camera.position.set(0,0,11);
   const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5)); renderer.setSize(container.clientWidth, container.clientHeight);
+  let dpr = Math.min(devicePixelRatio,1.5); renderer.setPixelRatio(dpr); renderer.setSize(container.clientWidth, container.clientHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
-
   const hemiLight = new THREE.HemisphereLight(0xffffff, new THREE.Color(ballColor), 1.6); sceneT.add(hemiLight);
   const keyLight = new THREE.DirectionalLight(0xffffff,1.4); keyLight.position.set(-6,10,8); sceneT.add(keyLight);
   const rimLight = new THREE.DirectionalLight(0xffffff,1.25); rimLight.position.set(8,7,-8); sceneT.add(rimLight);
@@ -1325,184 +1365,168 @@ function createScene(ballColor, canvas, container, onReady){
   let viewportWidth = 10, viewportHeight = 6;
   const updateFrustumBounds = () => { const fovRad = THREE.MathUtils.degToRad(camera.fov); viewportHeight = 2*Math.tan(fovRad/2)*camera.position.z; viewportWidth = viewportHeight*(container.clientWidth/container.clientHeight); };
   updateFrustumBounds();
-  const isMobile = innerWidth < 768; const ballCount = isMobile ? 54 : 96; const heroCount = Math.ceil(ballCount/3);
+  const isMobile = () => innerWidth < 768;
 
   const palette = getDynamicColors(ballColor);
   const palHero = palette, palLime = getDynamicColors('#E1FC03'), palPink = getDynamicColors('#FFC5C2');
   const ROLES = ['pastel','light','medium','deep','glass'];
   const curPal = {pastel:new THREE.Color(),light:new THREE.Color(),medium:new THREE.Color(),deep:new THREE.Color(),glass:new THREE.Color()};
+  for (const r of ROLES) curPal[r].copy(palHero[r]);
+  const ROLE_CYCLE = ['medium','light','deep','glass','pastel','medium','light','deep','glass','medium','light'];
 
-  const chipGeo = chipGeometry(1,.16,40);
-  const faces = [['24','HOURS'],['30','DAYS'],['90','DAYS'],['1','YEAR']].map(([a,b])=>chipTexture(a,b));
-  const backs = faces.map(backOf);
+  const geo = chipGeometry(1,.16,48);
   const edgeTex = edgeTexture(); edgeTex.wrapS = THREE.RepeatWrapping; edgeTex.repeat.set(2,1);
-  const mk = map => new THREE.MeshStandardMaterial({map, bumpMap:map, bumpScale:2, roughness:.3, metalness:.22});
-  const edgeMat = mk(edgeTex);
-  const faceMats = faces.map(mk), backMats = backs.map(mk);
+  const texCache = new Map();
+  const tex = (l,s) => { const k = l + '|' + s; if (!texCache.has(k)) { const f = chipTexture(l,s); texCache.set(k,{f, b:backOf(f)}); } return texCache.get(k); };
+  const mk = map => new THREE.MeshStandardMaterial({map, bumpMap:map, bumpScale:2, roughness:.3, metalness:.22, transparent:true});
 
-  const balls = [], counts = [0,0,0,0];
-  for (let i=0;i<ballCount;i++){
-    let radius; const rand = Math.random();
-    if (rand < .3) radius = .27 + Math.random()*.12; else if (rand < .8) radius = .42 + Math.random()*.18; else radius = .66 + Math.random()*.21;
-    const isGlass = Math.random() < .22; let role = 'medium';
-    if (isGlass) role = 'glass'; else { const cr = Math.random(); role = cr < .25 ? 'pastel' : cr < .55 ? 'light' : cr < .85 ? 'medium' : 'deep'; }
-    const sign = Math.random() < .5 ? -1 : 1, v = i % 4;
-    balls.push({ id:i, radius, mass:radius**3, role, v, slot:counts[v]++, position:new THREE.Vector3(), velocity:new THREE.Vector3(), visualScale:radius,
-      shapeTarget:new THREE.Vector3(), fall:.0017 + Math.random()*.0016,
+  const balls = []; let shapeR = 1, started = false;
+  const spawnTop = (b, spread) => { b.position.set((Math.random()-.5)*viewportWidth*.9, viewportHeight/2 + b.radius + .3 + Math.random()*spread, (Math.random()-.5)*2.5); b.velocity.set(0,-.02,0); };
+  function addChip(spec, i, count){
+    const t = tex(spec.label, spec.sub);
+    const mats = [mk(edgeTex), mk(t.f), mk(t.b)];
+    const mesh = new THREE.Mesh(geo, mats); mesh.visible = false; sceneT.add(mesh);
+    const crowd = count <= 11 ? 1 : Math.max(.62, 1 - (count-11)*.02);
+    const radius = (.48 + Math.random()*.3) * crowd * CFG.chipSize * (isMobile() ? .8 : 1);
+    const sign = Math.random() < .5 ? -1 : 1;
+    const b = { key:spec.key, mesh, mats, radius, mass:radius**3, role:ROLE_CYCLE[i % ROLE_CYCLE.length], id:balls.length + Math.random()*100,
+      position:new THREE.Vector3(), velocity:new THREE.Vector3(), visualScale:.001, grow:0, leaving:false,
+      shapeTarget:new THREE.Vector3(), fall:(.0016 + Math.random()*.0012) * CFG.fallSpeed,
       axis:new THREE.Vector3(1,(Math.random()-.5)*.7,(Math.random()-.5)*.3).normalize(), flip:Math.random()*Math.PI*2, sign,
-      baseFlip:(.025 + Math.random()*.04)*sign, flipVel:0, tilt:(Math.random()-.5)*.6, active:i < heroCount });
+      baseFlip:(.02 + Math.random()*.03)*sign, flipVel:0, tilt:(Math.random()-.5)*.6, stagger:Math.random() };
+    spawnTop(b, started ? viewportHeight*.6 : viewportHeight*1.2);
+    balls.push(b);
   }
-  const meshes = faceMats.map((fm,v) => { const m = new THREE.InstancedMesh(chipGeo, [edgeMat, fm, backMats[v]], counts[v]);
-    m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; for (let k=0;k<counts[v];k++) m.setColorAt(k, palette.medium); sceneT.add(m); return m; });
-  const meanRadius = balls.reduce((s,b)=>s+b.radius,0)/balls.length; let shapeScale = 1;
+  const removeChip = b => { sceneT.remove(b.mesh); b.mats.forEach(m=>m.dispose()); balls.splice(balls.indexOf(b),1); };
 
-  const inHeart = (x,y) => { const a = x*x + y*y - 1; return a*a*a - x*x*y*y*y <= 0; };
-  const assignHeartTargets = () => {
-    const S2 = Math.min(viewportWidth*.30, viewportHeight*.27), baseCY = -viewportHeight*.03;
-    shapeScale = Math.max(.3, Math.min(1, (S2*.45/2.3)/meanRadius));
-    for (const b of balls){ let x=0,y=0,tries=0; do { x = (Math.random()*2-1)*1.25; y = Math.random()*2.55-1.4; tries++; } while(!inHeart(x,y) && tries<60);
-      b.shapeTarget.set(x*S2, (y+.12)*S2 + baseCY, (Math.random()-.5)*.35); }
+  // heart outline: one chip per point, evenly spaced along the curve
+  const assignShapeTargets = () => {
+    const live = balls.filter(b=>!b.leaving), N = live.length; if (!N) return;
+    const S2 = Math.min(viewportWidth*.26, viewportHeight*.3), cy = -viewportHeight*.02;
+    const pts = []; const M = 400;
+    for (let k=0;k<M;k++){ const t = k/M*Math.PI*2; pts.push([16*Math.sin(t)**3/17, (13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t))/17 + .15]); }
+    const cum = [0]; for (let k=1;k<=M;k++){ const a = pts[k-1], c = pts[k%M]; cum.push(cum[k-1] + Math.hypot(c[0]-a[0], c[1]-a[1])); }
+    const total = cum[M];
+    if (N <= 2) { live.forEach((b,j)=>b.shapeTarget.set((j-(N-1)/2)*S2*.5, cy, 0)); shapeR = S2*.35; return; }
+    live.forEach((b,j) => { const target = j/N*total; let k = 0; while (cum[k+1] < target) k++; const p = pts[k];
+      b.shapeTarget.set(p[0]*S2, p[1]*S2 + cy, (Math.random()-.5)*.2); });
+    shapeR = Math.max(.12, total*S2/N*.5);
   };
-  assignHeartTargets();
+  function setChips(specs){
+    const keys = new Set(specs.map(s=>s.key));
+    balls.forEach(b => { if (!keys.has(b.key)) b.leaving = true; });
+    specs.forEach((s,i) => { if (!balls.find(b=>b.key===s.key && !b.leaving)) addChip(s, i, specs.length); });
+    assignShapeTargets();
+  }
 
-  const park = b => { b.active = false; b.position.set(0, viewportHeight*4, 0); b.velocity.set(0,0,0); };
-  const dropIn = (b, spread) => { b.active = true; b.position.set((Math.random()-.5)*viewportWidth*.95, viewportHeight/2 + b.radius + .3 + Math.random()*spread, (Math.random()-.5)*3); b.velocity.set(0,-.015,0); };
-  balls.forEach(b => { if (!b.active) park(b); });
-  const scatterTop = withVel => { for (const b of balls){ if (!b.active) continue;
-    b.position.set((Math.random()-.5)*viewportWidth*.95, viewportHeight/2 + b.radius + .4 + Math.random()*viewportHeight*1.3, (Math.random()-.5)*3);
-    b.velocity.set(0, withVel ? -(.03 + Math.random()*.05) : 0, 0); } };
-  scatterTop(false);
-
-  const params = { rebound:-.3, mouseRepelForce:.05, mouseRepelRadius:4.4, bounciness:.02 };
   const mouseProjVec = new THREE.Vector3(), mouseWorld3D = new THREE.Vector3();
   const updateMouse3D = () => { mouseProjVec.set(mousePos.x, mousePos.y, .5); mouseProjVec.unproject(camera);
     const dir = mouseProjVec.sub(camera.position).normalize(); const distance = -camera.position.z/dir.z; mouseWorld3D.copy(camera.position).add(dir.multiplyScalar(distance)); };
   const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
   const smoothstep = (a,b,x) => { const t = clamp01((x-a)/(b-a)); return t*t*(3-2*t); };
   const lerp = (a,b,t) => a + (b-a)*t;
-  const easeOutCubic = t => 1 - Math.pow(1-t,3);
-
-  let animationFrameId = 0; const clock = new THREE.Clock(); let localStarted = false, entranceStart = 0, reportedReady = false, lastT = 0, lowRes = false, perfLast = 0, perfAcc = 0, perfN = 0;
   const diffVec = new THREE.Vector3(), collideDiff = new THREE.Vector3(), relVel = new THREE.Vector3(), prevMouseWorld = new THREE.Vector3();
-  const qFlip = new THREE.Quaternion(), qTilt = new THREE.Quaternion(), Y = new THREE.Vector3(0,1,0), dummy = new THREE.Object3D(), zero = new THREE.Matrix4().makeScale(0,0,0);
-  let mouseSpeed = 0;
-
-  const draw = (shapeF, flyF, time) => {
-    const camZ = camera.position.z;
-    for (const b of balls){
-      const m = meshes[b.v];
-      if (!b.active) { m.setMatrixAt(b.slot, zero); continue; }
-      const fade = flyF > .001 ? 1 - smoothstep(camZ-2.6, camZ-.3, b.position.z) : 1;
-      qFlip.setFromAxisAngle(b.axis, b.flip); qTilt.setFromAxisAngle(Y, b.tilt*(1-shapeF) + Math.sin(time*.3 + b.id)*.12*(1-shapeF));
-      dummy.quaternion.copy(qTilt).multiply(qFlip); dummy.position.copy(b.position); dummy.scale.setScalar(Math.max(.0001, b.visualScale*fade)); dummy.updateMatrix();
-      m.setMatrixAt(b.slot, dummy.matrix); m.setColorAt(b.slot, curPal[b.role]);
-    }
-    for (const m of meshes){ m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
-    renderer.render(sceneT,camera);
-  };
+  const qFlip = new THREE.Quaternion(), qTilt = new THREE.Quaternion(), Y = new THREE.Vector3(0,1,0);
+  let animationFrameId = 0, reportedReady = false, perfLast = 0, perfAcc = 0, perfN = 0, lowRes = false, hiddenFor = 0, lastTime = 0;
+  const clock = new THREE.Clock();
 
   const simulateAndRender = () => {
     animationFrameId = requestAnimationFrame(simulateAndRender);
-    const time = clock.getElapsedTime(); updateMouse3D();
-    if (localStarted && !lowRes) { const d = time - perfLast; perfLast = time; if (d > 0 && d < 1) { perfAcc += d; perfN++; } if (perfN >= 90) { if (perfAcc/perfN > 1/40) { lowRes = true; renderer.setPixelRatio(1); renderer.setSize(container.clientWidth, container.clientHeight); } perfAcc = 0; perfN = 0; } }
-    if (control.started && !localStarted) { localStarted = true; entranceStart = time; scatterTop(true); }
+    const time = clock.getElapsedTime(), dt = Math.min(.1, time - lastTime); lastTime = time;
+    if (control.calm || !CFG.enabled) { hiddenFor += dt; if (hiddenFor > .7) return; } else hiddenFor = 0;
+    if (!lowRes && started) { perfAcc += dt; perfN++; if (perfN >= 90) { if (perfAcc/perfN > 1/40) { lowRes = true; renderer.setPixelRatio(1); renderer.setSize(container.clientWidth, container.clientHeight); } perfAcc = 0; perfN = 0; } }
+    updateMouse3D();
+    if (control.started && !started) { started = true; balls.forEach(b => b.velocity.set(0, -(.03 + Math.random()*.04), 0)); }
+
     const progress = control.progress;
     const heroF = 1 - smoothstep(.30,.80,progress);
-    const flyF = smoothstep(2.7,3.45,progress);
+    const dropF = smoothstep(.40,.95,progress) * (1 - smoothstep(1.25,1.75,progress));
     const shapeF = smoothstep(1.40,2.05,progress) * (1 - smoothstep(2.55,3.0,progress));
-    if (!localStarted) { for (const role of ROLES) curPal[role].copy(palHero[role]); draw(0,0,time); if (!reportedReady) { reportedReady = true; onReady(); } return; }
-    // skip work when scrolled into the footer and everything has flown away
-    if (progress > 3.9 && flyF >= 1) { if (time - lastT < .5) return; }
-    lastT = time;
-    const dropRaw = smoothstep(.40,.95,progress);
-    const dropF = dropRaw * (1 - smoothstep(1.25,1.75,progress));
+    const flyF = smoothstep(2.7,3.45,progress);
     const bLime = smoothstep(.55,1.05,progress), bPink = smoothstep(1.40,1.95,progress);
     for (const role of ROLES) curPal[role].copy(palHero[role]).lerp(palLime[role],bLime).lerp(palPink[role],bPink);
     hemiLight.groundColor.copy(curPal.medium);
-    const entranceT = easeOutCubic(clamp01((time-entranceStart)/2.2));
     const isMouseInteracting = Math.abs(mousePos.x) < .99 || Math.abs(mousePos.y) < .99;
-    mouseSpeed = isMouseInteracting ? mouseWorld3D.distanceTo(prevMouseWorld) : 0; if (mouseSpeed > 3) mouseSpeed = 3; prevMouseWorld.copy(mouseWorld3D);
-    let damping = .91; damping = lerp(damping,.992,dropF); damping = lerp(damping,.90,shapeF); damping = lerp(damping,.985,flyF);
-    const floorY = -viewportHeight/2 + .05, topY = viewportHeight/2;
+    const mouseSpeed = isMouseInteracting ? Math.min(3, mouseWorld3D.distanceTo(prevMouseWorld)) : 0; prevMouseWorld.copy(mouseWorld3D);
+    let damping = .91; damping = lerp(damping,.985,dropF); damping = lerp(damping,.88,shapeF);
+    const floorY = -viewportHeight/2 + .05, topY = viewportHeight/2, xBound = viewportWidth/2 - .2;
     const rain = heroF > .5;
 
-    if (heroF < .6) for (const b of balls) if (!b.active) dropIn(b, viewportHeight*.9);
-    for (const b of balls){
-      if (!b.active) continue;
-      if (heroF > .01) {
-        b.velocity.y -= b.fall * heroF * lerp(1.8,1,entranceT);
-        b.velocity.x += Math.sin(time*.8 + b.id*1.7) * .0009 * heroF;
-        b.velocity.z += Math.sin(time*.35 + b.id) * .0001 * heroF;
-      }
+    if (started) for (const b of [...balls]) {
+      if (b.leaving) { b.visualScale *= .86; if (b.visualScale < .01) removeChip(b); continue; }
+      if (heroF > .01) { b.velocity.y -= b.fall * heroF; b.velocity.x += Math.sin(time*.8 + b.id*1.7) * .0008 * heroF; }
+      if (!rain && heroF < .99 && dropF < .05 && shapeF < .05) { b.velocity.x += Math.sin(time*.4 + b.id) * .0005; b.velocity.y += Math.cos(time*.5 + b.id*1.3) * .0005; b.velocity.x -= b.position.x*.0006; b.velocity.y -= b.position.y*.0008; }
       if (dropF > .001) b.velocity.y -= .011 * dropF;
       if (shapeF > .001) { const k = .06*shapeF; b.velocity.x += (b.shapeTarget.x-b.position.x)*k; b.velocity.y += (b.shapeTarget.y-b.position.y)*k; b.velocity.z += (b.shapeTarget.z-b.position.z)*k; }
-      if (flyF > .001) { const stagger = (b.id*.6180339887)%1; const local = smoothstep(stagger*.55, stagger*.55+.45, flyF);
-        b.velocity.z += .05*local; b.velocity.x += b.position.x*.006*local; b.velocity.y += b.position.y*.006*local; }
-      if (isMouseInteracting) {
-        diffVec.subVectors(b.position, mouseWorld3D); const rawDist = diffVec.length(); const down = mousePos.isDown;
-        const R = down ? params.mouseRepelRadius*1.4 : params.mouseRepelRadius, F = down ? params.mouseRepelForce*1.7 : params.mouseRepelForce;
-        if (rawDist < R && rawDist > .0001) { const ratio = rawDist/R; const sf = 1 - ratio*ratio*(3-2*ratio); const push = sf*F*(1+mouseSpeed*3.2);
+      if (isMouseInteracting && flyF < .5) {
+        diffVec.subVectors(b.position, mouseWorld3D); const d = diffVec.length(), down = mousePos.isDown;
+        const R = down ? 4.4*1.4 : 4.4, F = down ? .05*1.7 : .05;
+        if (d < R && d > .0001) { const ratio = d/R, sf = 1 - ratio*ratio*(3-2*ratio), push = sf*F*(1+mouseSpeed*3.2);
           diffVec.normalize(); diffVec.z *= .12; diffVec.normalize(); b.velocity.addScaledVector(diffVec,push); b.flipVel += push*.12*b.sign; }
       }
-      b.velocity.multiplyScalar(damping); b.position.addScaledVector(b.velocity,1);
-      if (rain && b.position.y < floorY - b.radius - .4) {
-        if (b.id >= heroCount && heroF > .9) { park(b); continue; }
-        b.position.set((Math.random()-.5)*viewportWidth*.95, topY + b.radius + .3 + Math.random()*1.6, (Math.random()-.5)*3); b.velocity.set(0,-.015,0);
-      }
-      const targetVis = b.radius * (1 - (1-shapeScale)*shapeF); b.visualScale += (targetVis-b.visualScale)*.12;
-      const spinTarget = b.baseFlip * (.25 + .75*heroF) * (1-shapeF) + flyF*.22*b.sign;
-      b.flipVel += (spinTarget - b.flipVel) * .05 + Math.min(.004, b.velocity.length()*.02)*dropF*b.sign;
+      b.velocity.multiplyScalar(damping);
+      if (b.velocity.lengthSq() > 1) b.velocity.setLength(1);
+      b.position.addScaledVector(b.velocity,1);
+      if (rain && b.position.y < floorY - b.radius - .4) spawnTop(b, 1.5);
+      if (!Number.isFinite(b.position.x + b.position.y + b.position.z + b.velocity.x + b.velocity.y + b.velocity.z)) { spawnTop(b, 1); }
+      b.grow = Math.min(1, b.grow + .04);
+      const targetVis = Math.min(b.radius, lerp(b.radius, shapeR, shapeF));
+      b.visualScale += (targetVis*b.grow - b.visualScale)*.12;
+      const spinTarget = b.baseFlip * (.3 + .7*heroF) * (1-shapeF);
+      b.flipVel += (spinTarget - b.flipVel)*.05 + Math.min(.004, b.velocity.length()*.02)*dropF*b.sign;
       b.flipVel = Math.max(-.2, Math.min(.2, b.flipVel));
       if (shapeF > .01) { const near = Math.round(b.flip/Math.PI)*Math.PI; b.flip = lerp(b.flip, near, .08*shapeF); b.flipVel *= 1 - .2*shapeF; }
       b.flip += b.flipVel;
     }
 
-    const act = balls.filter(b => b.active);
-    const collideScale = .28 * (1 - .93*shapeF) * (1 - flyF) * (1 - .55*heroF);
-    const steps = heroF > .5 ? 2 : 3;
-    if (collideScale > .001) for (let step=0; step<steps; step++){
+    const act = balls.filter(b => !b.leaving);
+    const collideScale = .28 * (1 - .9*shapeF) * (1 - .5*heroF);
+    if (started && collideScale > .001) for (let step=0; step<3; step++)
       for (let i=0;i<act.length;i++){ const b1 = act[i];
         for (let j=i+1;j<act.length;j++){ const b2 = act[j];
-          const dx = b2.position.x-b1.position.x, dy = b2.position.y-b1.position.y, minDist = b1.visualScale + b2.visualScale;
-          if (dx > minDist || dx < -minDist || dy > minDist || dy < -minDist) continue;
-          collideDiff.subVectors(b2.position,b1.position); const dist = collideDiff.length();
+          collideDiff.subVectors(b2.position,b1.position); const dist = collideDiff.length(), minDist = b1.visualScale + b2.visualScale;
           if (dist < minDist && dist > .001) { const overlap = minDist - dist; collideDiff.multiplyScalar(1/dist); const tm = b1.mass + b2.mass;
             b1.position.addScaledVector(collideDiff, -overlap*(b2.mass/tm)*collideScale); b2.position.addScaledVector(collideDiff, overlap*(b1.mass/tm)*collideScale);
             relVel.subVectors(b2.velocity,b1.velocity); const van = relVel.dot(collideDiff);
-            if (van < -.0001) { const imp = -(1+params.bounciness)*van/(1/b1.mass + 1/b2.mass); b1.velocity.addScaledVector(collideDiff,-imp/b1.mass); b2.velocity.addScaledVector(collideDiff,imp/b2.mass); } }
-        }
-      }
-    }
+            if (van < -.0001) { const imp = -1.02*van/(1/b1.mass + 1/b2.mass); b1.velocity.addScaledVector(collideDiff,-imp/b1.mass); b2.velocity.addScaledVector(collideDiff,imp/b2.mass); } } } }
 
-    const xBound = viewportWidth/2 - .2, zBound = 2, restitution = .30 + .35*dropF;
-    const contain = flyF < .5, zContain = flyF < .02, floorOn = !rain;
-    for (const b of act){
+    const restitution = .30 + .35*dropF, camZ = camera.position.z;
+    for (const b of balls){
       const r = b.visualScale;
-      if (contain) {
-        if (b.position.x < -xBound - r) { b.position.x = -xBound - r; b.velocity.x *= params.rebound; }
-        else if (b.position.x > xBound + r) { b.position.x = xBound + r; b.velocity.x *= params.rebound; }
-        if (floorOn && b.position.y - r < floorY) { b.position.y = floorY + r; if (b.velocity.y < 0) b.velocity.y = -b.velocity.y*restitution;
-          if (dropF > .3) { b.velocity.x *= .86; b.velocity.z *= .86; b.flipVel *= .8; } }
+      if (started && !b.leaving) {
+        if (b.position.x < -xBound + r) { b.position.x = -xBound + r; b.velocity.x *= -.3; }
+        else if (b.position.x > xBound - r) { b.position.x = xBound - r; b.velocity.x *= -.3; }
+        if (!rain && b.position.y - r < floorY) { b.position.y = floorY + r; if (b.velocity.y < 0) b.velocity.y = -b.velocity.y*restitution; if (dropF > .3) { b.velocity.x *= .86; b.flipVel *= .8; } }
+        if (!rain && b.position.y + r > topY + 2) { b.position.y = topY + 2 - r; b.velocity.y *= -.3; }
+        if (b.position.z < -2) { b.position.z = -2; b.velocity.z *= -.3; } else if (b.position.z > 2) { b.position.z = 2; b.velocity.z *= -.3; }
       }
-      if (zContain) { if (b.position.z < -zBound) { b.position.z = -zBound; b.velocity.z *= params.rebound; } else if (b.position.z > zBound) { b.position.z = zBound; b.velocity.z *= params.rebound; } }
+      // release: a pure function of scroll, so scrolling back up always brings the chips back
+      const local = smoothstep(b.stagger*.5, b.stagger*.5 + .5, flyF);
+      const spread = 1 + local*1.4, z = b.position.z + local*local*15;
+      const op = 1 - smoothstep(camZ-2.6, camZ-.4, z);
+      b.mesh.visible = started && op > .01;
+      b.mesh.position.set(b.position.x*spread, b.position.y*spread, z);
+      qFlip.setFromAxisAngle(b.axis, b.flip + local*3); qTilt.setFromAxisAngle(Y, b.tilt*(1-shapeF) + Math.sin(time*.3 + b.id)*.12*(1-shapeF));
+      b.mesh.quaternion.copy(qTilt).multiply(qFlip); b.mesh.scale.setScalar(Math.max(.001, r));
+      const c = curPal[b.role]; b.mats.forEach(m => { m.color.copy(c); m.opacity = op; });
     }
-    draw(shapeF, flyF, time);
+    renderer.render(sceneT,camera);
     if (!reportedReady) { reportedReady = true; onReady(); }
   };
   simulateAndRender();
 
-  const handleResize = () => { const w = container.clientWidth, h = container.clientHeight; camera.aspect = w/h; camera.updateProjectionMatrix(); renderer.setSize(w,h); updateFrustumBounds(); assignHeartTargets(); };
+  const handleResize = () => { const w = container.clientWidth, h = container.clientHeight; camera.aspect = w/h; camera.updateProjectionMatrix(); renderer.setSize(w,h); updateFrustumBounds(); assignShapeTargets(); };
   const ro = new ResizeObserver(handleResize); ro.observe(container);
-  const onVis = () => { if (document.hidden) cancelAnimationFrame(animationFrameId); else { cancelAnimationFrame(animationFrameId); simulateAndRender(); } };
+  const onVis = () => { cancelAnimationFrame(animationFrameId); if (!document.hidden) { lastTime = clock.getElapsedTime(); simulateAndRender(); } };
   document.addEventListener('visibilitychange', onVis);
-  return { dispose(){ cancelAnimationFrame(animationFrameId); ro.disconnect(); document.removeEventListener('visibilitychange', onVis);
-    meshes.forEach(m=>m.dispose()); [edgeMat,...faceMats,...backMats].forEach(m=>m.dispose()); chipGeo.dispose(); [...faces,...backs,edgeTex].forEach(t=>t.dispose()); renderer.dispose(); } };
+  return { setChips, dispose(){ cancelAnimationFrame(animationFrameId); ro.disconnect(); document.removeEventListener('visibilitychange', onVis);
+    [...balls].forEach(removeChip); geo.dispose(); edgeTex.dispose(); texCache.forEach(t=>{ t.f.dispose(); t.b.dispose(); }); renderer.dispose(); } };
 }
 
 function rebuildScene(){
   if (!scene) return;
   scene.dispose(); const old = $('#gl'); const c = document.createElement('canvas'); c.id = 'gl'; old.replaceWith(c);
-  try { scene = createScene(theme().b, c, $('#stage'), () => {}); } catch { scene = null; }
+  try { scene = createScene(theme().b, c, $('#stage'), () => {}); syncChips(); } catch { scene = null; }
 }
 
 /* ============ loader ============ */
@@ -1524,7 +1548,8 @@ requestAnimationFrame(loaderTick);
 let miniViewer = null;
 renderThemes(); renderAll(); applyBg(true); initGoogle();
 await Promise.race([Promise.all([document.fonts.load('700 100px Raleway'), document.fonts.load('700 32px "JetBrains Mono"')]), new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
-try { scene = createScene(theme().b, $('#gl'), $('#stage'), () => { ready = true; }); } catch (e) { ready = true; }
+if (location.protocol.startsWith('http')) try { const r = await Promise.race([fetch('/api/settings').then(r => r.ok ? r.json() : null), new Promise(r=>setTimeout(()=>r(null),1500))]); if (r && typeof r === 'object') CFG = {...DEFAULTS, ...r}; } catch {}
+try { scene = createScene(theme().b, $('#gl'), $('#stage'), () => { ready = true; }); syncChips(); } catch (e) { ready = true; }
 try { miniViewer = chipViewer($('#miniChip')); miniViewer.set('24','HOURS',theme().b); const miniObs = new IntersectionObserver(es => miniViewer.run(es[0].isIntersecting)); miniObs.observe($('#miniChip')); } catch {}
 setTimeout(() => { ready = true; }, 6000);
 }

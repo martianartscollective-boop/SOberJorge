@@ -2,7 +2,24 @@
 const REDIS_URL = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
 const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
 
-export const configured = () => Boolean(REDIS_URL && REDIS_TOKEN && process.env.RESEND_API_KEY && process.env.REMINDER_FROM);
+export const redisReady = () => Boolean(REDIS_URL && REDIS_TOKEN);
+export const configured = () => Boolean(redisReady() && process.env.RESEND_API_KEY && process.env.REMINDER_FROM);
+
+// Site-wide chip settings, edited from /admin.html.
+export const DEFAULT_SETTINGS = { enabled: true, visitorChips: 11, userMaxChips: 30, chipSize: 1, fallSpeed: 1, hideWhileTyping: true };
+const num = (v, lo, hi, d) => { const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
+export const cleanSettings = (o = {}) => ({
+  enabled: o.enabled !== undefined ? Boolean(o.enabled) : DEFAULT_SETTINGS.enabled,
+  visitorChips: Math.round(num(o.visitorChips, 0, 11, DEFAULT_SETTINGS.visitorChips)),
+  userMaxChips: Math.round(num(o.userMaxChips, 0, 30, DEFAULT_SETTINGS.userMaxChips)),
+  chipSize: num(o.chipSize, 0.5, 1.5, DEFAULT_SETTINGS.chipSize),
+  fallSpeed: num(o.fallSpeed, 0.3, 2, DEFAULT_SETTINGS.fallSpeed),
+  hideWhileTyping: o.hideWhileTyping !== undefined ? Boolean(o.hideWhileTyping) : DEFAULT_SETTINGS.hideWhileTyping,
+});
+export async function readSettings() {
+  if (!redisReady()) return { ...DEFAULT_SETTINGS };
+  try { return cleanSettings(JSON.parse((await redis('GET', 'settings')) || '{}')); } catch { return { ...DEFAULT_SETTINGS }; }
+}
 
 export async function redis(...command) {
   const r = await fetch(REDIS_URL, {
