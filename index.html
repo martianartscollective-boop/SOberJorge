@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grounded</title>
+<meta name="claude:search" content="A private, single-page recovery planner. A person creates a local account, answers questions about where they live and what they are stepping away from, and gets a personalised 30-day sobriety plan with local resources. Each sober day earns a 3D sobriety chip, and falling chips fill the background. It resembles a sober-day tracker or habit tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Raleway:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<style>
+:root{color-scheme:light;--font-sans:"Inter",system-ui,sans-serif;--font-display:"Space Grotesk",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;--font-raleway:"Raleway",sans-serif;--blue:#0E2AC5;--ink:#0a0a0a;--ease:cubic-bezier(0.16,1,0.3,1);--orb:radial-gradient(circle at 50% 30%,#5175ff 0%,#0e2ac5 55%,#020b40 100%)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;padding:0;width:100%}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased;color:#1a1a1a;background:#f7fafc;font:16px/1.5 var(--font-sans)}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(14,42,197,.18);border-radius:99px}::-webkit-scrollbar-thumb:hover{background:rgba(14,42,197,.32)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+#bg{position:fixed;inset:0;z-index:-10;background:radial-gradient(circle at center,#fff 0%,#ecefff 35%,#c2d1ff 100%);transition:background 1.2s cubic-bezier(.65,0,.35,1)}
+#stage{position:fixed;inset:0;z-index:0;pointer-events:none}
+#stage canvas{width:100%;height:100%;display:block;pointer-events:none}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:radial-gradient(circle at 50% 42%,#fff 0%,#eef2ff 45%,#dbe4ff 100%);transition:opacity .55s cubic-bezier(.65,0,.35,1)}
+#loader.leaving{opacity:0;pointer-events:none}
+#loader>*{opacity:0;transform:translateY(18px);filter:blur(6px);animation:spring .9s cubic-bezier(.34,1.4,.64,1) forwards}
+#loader>*:nth-child(1){animation-delay:.1s}#loader>*:nth-child(2){animation-delay:.26s}#loader>*:nth-child(3){animation-delay:.42s}
+@keyframes spring{to{opacity:1;transform:none;filter:blur(0)}}
+#ldStatus{font:10px var(--font-mono);letter-spacing:.28em;text-transform:uppercase;color:#6b7bb5}
+#ldTrack{width:clamp(180px,32vw,280px);height:2px;background:rgba(14,42,197,.14);border-radius:99px;overflow:hidden}
+#ldFill{height:100%;width:0;background:linear-gradient(90deg,#5175ff,#0e2ac5);box-shadow:0 0 14px rgba(47,105,255,.55);border-radius:99px;transition:width .45s var(--ease)}
+#ldCount{font:700 11px var(--font-mono);letter-spacing:.1em;color:#0e2ac5;font-variant-numeric:tabular-nums}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:30;height:80px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;pointer-events:none;opacity:0;transform:translateY(-16px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+body.in header{opacity:1;transform:none}
+header>*{pointer-events:auto}
+.mark{font:900 18px var(--font-display);letter-spacing:.25em;color:var(--ink);text-decoration:none}
+header nav{display:none;gap:48px;font:500 14px var(--font-raleway)}
+header nav a{text-decoration:none;transition:opacity .3s}header nav a:hover{opacity:.6}
+.hr{display:flex;gap:10px;align-items:center}
+.gbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.2);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.7),0 8px 30px rgba(0,0,0,.04);transition:background .3s}
+.gbtn:hover{background:rgba(255,255,255,.3)}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 20px;border-radius:99px;background:rgba(255,255,255,.12);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.1);border-top-color:rgba(255,255,255,.9);border-bottom-color:rgba(255,255,255,.85);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.7),0 8px 30px rgba(0,0,0,.04);font:500 13px var(--font-raleway);text-decoration:none;color:var(--ink)}
+.orb{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--orb);color:#fff;transition:transform .3s}
+.pill:hover .orb{transform:scale(1.05)}
+@media(min-width:768px){header{height:96px;padding:0 48px}.mark{font-size:20px}header nav{display:flex}.gbtn{width:44px;height:44px}.pill{padding-left:24px;font-size:14px}.hr{gap:12px}}
+
+/* sections */
+main{position:relative;z-index:10}
+section{position:relative;min-height:100svh;pointer-events:none;padding:0 24px}
+section .live,section .live *{pointer-events:auto}
+@media(min-width:768px){section{padding:0 48px}}
+.label{font:11px var(--font-mono);letter-spacing:.25em;text-transform:uppercase;color:rgba(14,42,197,.8)}
+.h2{font:500 2.6rem/1 var(--font-raleway);letter-spacing:-.025em;color:var(--ink);margin:24px 0 0}
+.p{font:500 16px/1.55 var(--font-raleway);color:#404040;margin:32px 0 0;max-width:32rem}
+@media(min-width:640px){.h2{font-size:3.75rem}}
+@media(min-width:768px){.h2{font-size:80px;line-height:.92}.p{font-size:19px}}
+.reveal{opacity:0;transform:translateY(42px);filter:blur(8px);transition:opacity 1.5s var(--ease),transform 1.5s var(--ease),filter 1.5s var(--ease)}
+.reveal.on{opacity:1;transform:none;filter:blur(0)}
+
+/* hero */
+#s1{display:flex;align-items:flex-end;padding-top:110px;padding-bottom:48px}
+.heroRow{width:100%;display:flex;flex-direction:column;gap:32px;justify-content:space-between}
+.heroL{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.slogan{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+#miniChip{width:104px;height:104px;flex:none}
+.slogan p{margin:0;font:600 19px/1.25 var(--font-raleway);color:var(--ink);max-width:15ch}
+.slogan small{display:block;font:10px var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:#737373;margin-top:6px}
+.eyebrow{font:500 12px var(--font-raleway);letter-spacing:.05em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.h1{font:500 2.6rem/.95 var(--font-raleway);letter-spacing:-.05em;color:var(--ink);margin:0}
+.heroP{font:500 15px/1.35 var(--font-raleway);max-width:30rem;margin:10px 0 0}
+.cue{display:none;align-items:center;gap:8px;margin-top:16px;color:#737373;font:10px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}
+@keyframes pulse{50%{opacity:.5}}
+.rise{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+body.in .rise{opacity:1;transform:none}
+.d1{transition-delay:.15s!important}.d2{transition-delay:.28s!important;transition-duration:1s!important}.d3{transition-delay:.45s!important}
+@media(min-width:640px){.h1{font-size:3.75rem}}
+@media(min-width:900px){.heroRow{flex-direction:row;align-items:flex-end}.h1{font-size:clamp(64px,7vw,96px);line-height:1;white-space:nowrap}.eyebrow{font-size:14px;margin-bottom:24px}.cue{display:inline-flex}}
+
+/* glass panels */
+.glass{border-radius:1.6rem;background:rgba(255,255,255,.34);backdrop-filter:blur(24px) saturate(1.2);-webkit-backdrop-filter:blur(24px) saturate(1.2);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.8),0 20px 50px -18px rgba(14,42,197,.25);position:relative}
+.glass::before{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent)}
+#auth{width:100%;max-width:380px;padding:22px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(255,255,255,.45);margin-bottom:16px}
+.tabs button{flex:1;border:0;background:transparent;border-radius:99px;padding:9px 10px;font:600 13px var(--font-raleway);color:#525252}
+.tabs button.on{background:var(--ink);color:#fff}
+.google{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;border-radius:99px;border:1px solid rgba(0,0,0,.08);background:#fff;font:600 14px var(--font-raleway)}
+.or{display:flex;align-items:center;gap:10px;margin:14px 0;font:10px var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:#737373}
+.or::before,.or::after{content:"";flex:1;height:1px;background:rgba(0,0,0,.1)}
+.f{display:block;margin-bottom:10px}
+.f span{display:block;font:600 12px var(--font-raleway);color:#525252;margin:0 0 5px 4px}
+.f input,.f select,.f textarea{width:100%;min-height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.6);padding:10px 14px;font-size:16px;outline:none;transition:border .2s,background .2s}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:#5175ff;background:rgba(255,255,255,.85)}
+.cta{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;border:0;border-radius:99px;padding:6px 6px 6px 20px;background:var(--ink);color:#fff;font:600 14px var(--font-raleway);margin-top:6px}
+.cta .orb{width:36px;height:36px}
+.cta:disabled{opacity:.5}
+.fine{font:500 12px/1.45 var(--font-raleway);color:#525252;margin:12px 2px 0}
+.msg{font:600 13px/1.4 var(--font-raleway);color:#b42318;margin:8px 2px 0;min-height:0}
+.msg.ok{color:#0e2ac5}
+.link{border:0;background:none;padding:6px 2px;font:600 13px var(--font-raleway);color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.welcome h3{font:600 24px/1.15 var(--font-raleway);margin:0 0 4px;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.kpis div{background:rgba(255,255,255,.5);border-radius:14px;padding:10px 12px}
+.kpis b{display:block;font:600 22px var(--font-raleway);color:var(--ink)}
+.kpis span{font:10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:#737373}
+.row2{display:flex;gap:8px;flex-wrap:wrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.45);font:600 13px var(--font-raleway);color:#262626;text-decoration:none}
+.ghost:hover{background:rgba(255,255,255,.7)}
+.ghost.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ghost.warn{color:#b42318}
+
+/* section 2 */
+#s2{display:flex;align-items:center;padding-top:128px;padding-bottom:120px}
+.grid12{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:start}
+@media(min-width:1024px){.grid12{grid-template-columns:repeat(12,minmax(0,1fr));gap:64px}.c5{grid-column:span 5}.c7{grid-column:span 7}#s2{padding-top:160px}}
+.stats{display:flex;flex-direction:column;gap:14px;margin-top:36px;max-width:30rem}
+.stat{border-radius:1.4rem;padding:1px;background:linear-gradient(to bottom,rgba(255,255,255,.8),rgba(255,255,255,.3),rgba(255,255,255,.1));box-shadow:0 14px 40px -12px rgba(14,42,197,.18);transition:transform .4s var(--ease)}
+.stat:hover{transform:translateY(-2px)}
+.stat>div{border-radius:1.35rem;background:rgba(255,255,255,.25);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:18px 24px;position:relative}
+.stat>div::before{content:"";position:absolute;left:10%;right:10%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent)}
+.sh{display:flex;align-items:center;gap:10px;font:10px var(--font-mono);color:#a3a3a3;text-transform:uppercase;letter-spacing:.15em}
+.sh i{margin-left:auto;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5175ff,#0e2ac5);box-shadow:0 0 8px rgba(47,105,255,.6)}
+.stat b{display:block;font:600 18px var(--font-raleway);color:var(--ink);margin-top:8px}
+.stat p{margin:2px 0 0;font:500 13px var(--font-raleway);color:#737373}
+#quiz{padding:24px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;font:10px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:#737373}
+.qbar{height:2px;background:rgba(14,42,197,.14);border-radius:99px;margin:12px 0 20px;overflow:hidden}
+.qbar i{display:block;height:100%;width:25%;background:linear-gradient(90deg,#5175ff,#0e2ac5);transition:width .6s var(--ease)}
+.qstep{display:none}.qstep.on{display:block;animation:fadeUp .6s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.qstep h3{font:600 26px/1.1 var(--font-raleway);margin:0 0 4px;color:var(--ink)}
+.qstep>p{font:500 14px var(--font-raleway);color:#525252;margin:0 0 18px}
+.q{margin:0 0 16px}
+.q>span{display:block;font:600 13px var(--font-raleway);color:#262626;margin:0 0 8px}
+.q>span em{font-style:normal;font-weight:500;color:#737373}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.5);font:600 13px var(--font-raleway);color:#262626;transition:background .2s,color .2s,transform .2s}
+.opts button:hover{background:rgba(255,255,255,.8)}
+.opts button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;align-items:center}
+.qnav .cta{width:auto;min-width:180px;margin:0}
+.lock{text-align:left}
+.lock h3{font:600 24px/1.15 var(--font-raleway);margin:0 0 6px}
+.guestTag{display:inline-flex;gap:6px;align-items:center;font:10px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:#92400e;background:rgba(253,230,138,.6);padding:6px 10px;border-radius:99px;margin-bottom:12px}
+
+/* section 3 */
+#s3{display:flex;flex-direction:column;justify-content:center;padding-top:140px;padding-bottom:140px}
+.planGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:40px;width:100%}
+@media(min-width:1100px){.planGrid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px}}
+.planL{padding:22px}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(min-width:560px){.days{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.dchip{aspect-ratio:1;border-radius:50%;border:2px solid #5175ff;background:rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;position:relative;transition:transform .35s var(--ease),box-shadow .3s;box-shadow:inset 0 0 0 4px rgba(255,255,255,.7)}
+.dchip::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1px dashed rgba(0,0,0,.12)}
+.dchip:hover{transform:translateY(-3px) rotate(-6deg)}
+.dchip b{font:700 clamp(14px,2.2vw,19px)/1 var(--font-raleway);color:var(--ink)}
+.dchip span{font:500 9px var(--font-mono);letter-spacing:.06em;color:#737373;margin-top:3px;text-transform:uppercase}
+.dchip.k-risk{border-color:#ff8a3d}.dchip.k-review{border-color:#8b5cf6}.dchip.k-key{border-color:#0e2ac5}
+.dchip.future{opacity:.62}
+.dchip.s-sober{background:var(--orb);border-color:#0e2ac5;box-shadow:inset 0 0 0 4px rgba(255,255,255,.22),0 10px 24px -8px rgba(14,42,197,.6)}
+.dchip.s-sober b,.dchip.s-sober span{color:#fff}
+.dchip.s-sober::after{border-color:rgba(255,255,255,.35)}
+.dchip.s-told{background:#fde68a}.dchip.s-slip{background:#fdba74}
+.dchip.today{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.dchip.sel{transform:scale(1.08)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font:500 12px var(--font-raleway);color:#525252}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid}
+.day{margin-top:20px;padding:20px;border-radius:1.2rem;background:rgba(255,255,255,.55)}
+.day .dt{font:10px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.day h4{font:600 20px/1.25 var(--font-raleway);margin:8px 0 10px;color:var(--ink)}
+.day .sup{font:500 14px var(--font-raleway);color:#404040;margin:0 0 14px}
+.day .sup a{font-weight:600;color:var(--blue)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.seg button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(0,0,0,.08);background:#fff;font:600 13px var(--font-raleway)}
+.seg button.on[data-s=sober]{background:var(--ink);color:#fff}
+.seg button.on[data-s=told]{background:#fde68a}
+.seg button.on[data-s=slip]{background:#fdba74}
+.check{display:flex;align-items:center;gap:10px;font:600 14px var(--font-raleway);min-height:40px}
+.check input{width:20px;height:20px;accent-color:#0e2ac5}
+.day textarea{min-height:80px;resize:vertical}
+.planR{padding:22px;display:flex;flex-direction:column}
+.ptabs{display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(255,255,255,.45);overflow-x:auto}
+.ptabs button{flex:1;white-space:nowrap;border:0;background:transparent;border-radius:99px;padding:9px 12px;font:600 13px var(--font-raleway);color:#525252;min-height:40px}
+.ptabs button.on{background:var(--ink);color:#fff}
+.pbody{margin-top:14px;max-height:min(68vh,640px);overflow:auto;padding-right:4px;overscroll-behavior:contain}
+.rowi{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:12px;padding:14px 4px;border-bottom:1px solid rgba(0,0,0,.06);font:500 14px/1.45 var(--font-raleway)}
+.rowi:last-child{border-bottom:0}
+.rowi b{font-weight:700;color:var(--ink);display:flex;gap:8px;align-items:flex-start}
+.rowi b i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:6px;background:#22c55e}
+.rowi b i.red{background:#ef4444}.rowi b i.yellow{background:#eab308}.rowi b i.orange{background:#f97316}.rowi b i.blue{background:#3b82f6}.rowi b i.purple{background:#8b5cf6}
+.rowi q{display:block;font-style:italic;color:#525252;margin-top:6px;quotes:none}
+.rowi a{color:var(--blue);font-weight:600;word-break:break-word}
+.rowi .ph{font:600 14px var(--font-mono);color:var(--ink)}
+@media(max-width:560px){.rowi{grid-template-columns:minmax(0,1fr);gap:4px}}
+.empty{padding:30px 6px;font:500 15px var(--font-raleway);color:#525252}
+
+/* section 4 */
+#s4{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:140px;padding-bottom:160px}
+#s4 .wrap{max-width:52rem;width:100%}
+#s4 .p{margin-left:auto;margin-right:auto;max-width:28rem}
+@media(min-width:768px){#s4 .h2{font-size:88px}}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:44px 0 0}
+@media(min-width:720px){.big{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.big div{padding:20px 16px;border-radius:1.3rem}
+.big b{display:block;font:600 clamp(30px,5vw,46px)/1 var(--font-raleway);color:var(--ink)}
+.big span{display:block;margin-top:8px;font:10px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:#525252}
+.case{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:28px auto 0;max-width:40rem;min-height:44px}
+.case i{width:40px;height:40px;border-radius:50%;background:var(--orb);color:#fff;font:700 13px/40px var(--font-raleway);font-style:normal;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25),0 8px 18px -6px rgba(14,42,197,.6);animation:pop .7s var(--ease) both}
+@keyframes pop{from{transform:rotateY(90deg) scale(.6);opacity:0}}
+.case em{font:500 14px var(--font-raleway);color:#525252;font-style:normal}
+.dataRow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:32px}
+
+/* footer */
+footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:2.5rem 2.5rem 0 0;overflow:hidden}
+@media(min-width:768px){footer{border-radius:4rem 4rem 0 0}}
+.bloom{position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none}
+.marq{border-bottom:1px solid rgba(255,255,255,.1);padding:20px 0;overflow:hidden;position:relative}
+.track{display:inline-flex;white-space:nowrap;font:500 clamp(28px,6vw,64px)/1.1 var(--font-raleway);color:rgba(255,255,255,.9);animation:marq 26s linear infinite}
+.track span{display:inline-flex;align-items:center;padding:0 32px;gap:64px}
+.track span::after{content:"";width:10px;height:10px;border-radius:50%;background:#2f69ff;margin-right:-32px}
+@keyframes marq{to{transform:translateX(-50%)}}
+.fbody{position:relative;padding:64px 24px 40px}
+@media(min-width:768px){.fbody{padding:96px 48px 40px}}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+@media(min-width:1024px){.fgrid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.flab{font:11px var(--font-mono);letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.fh{font:500 2.25rem/.95 var(--font-raleway);margin:20px 0 28px;letter-spacing:-.02em}
+@media(min-width:768px){.fh{font-size:3.75rem}}
+.help{display:flex;flex-direction:column;gap:10px}
+.helpLine{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 22px;border-radius:99px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);text-decoration:none;transition:background .3s}
+.helpLine:hover{background:rgba(255,255,255,.1)}
+.helpLine b{font:500 16px var(--font-raleway)}
+.helpLine small{display:block;font:10px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:2px}
+.helpLine .orb{width:40px;height:40px;flex:none}
+.fcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+@media(min-width:640px){.fcols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fcols h5{margin:0 0 16px;font:10px var(--font-mono);letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.4);font-weight:400}
+.fcols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.fcols a{display:inline-flex;align-items:center;gap:6px;font:500 15px var(--font-raleway);color:rgba(255,255,255,.75);text-decoration:none;transition:color .3s}
+.fcols a:hover{color:#fff}
+.fcols a svg{opacity:0;transform:translate(-4px,4px);transition:all .3s;width:13px;height:13px}
+.fcols a:hover svg{opacity:1;transform:none}
+.fbar{margin-top:80px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.fbar .mark{color:#fff;letter-spacing:.22em;font-size:16px}
+.fbar p{margin:0;font:11px/1.5 var(--font-mono);color:rgba(255,255,255,.4);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dot{width:6px;height:6px;border-radius:50%;background:#2f69ff;display:inline-block}
+
+/* drawer */
+#scrim{position:fixed;inset:0;z-index:40;background:rgba(10,10,10,.2);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .4s}
+#scrim.on{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;bottom:0;z-index:50;width:100%;max-width:420px;background:rgba(255,255,255,.95);backdrop-filter:blur(24px);border-left:1px solid #f5f5f5;padding:32px;overflow:auto;transform:translateX(100%);transition:transform .7s cubic-bezier(.22,1.2,.36,1)}
+#drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center}
+.dh b{display:flex;align-items:center;gap:10px;font:900 14px var(--font-display);letter-spacing:.2em;text-transform:uppercase}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid #e5e5e5;background:#fff;display:grid;place-items:center}
+.note{font:italic 12px/1.6 var(--font-mono);color:#a3a3a3;margin:20px 0 28px}
+.dsec{display:flex;align-items:center;gap:8px;font:700 10px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+.themes{display:grid;gap:10px}
+.theme{text-align:left;border-radius:12px;border:1px solid #e5e5e5;background:#fff;padding:16px;transition:all .3s}
+.theme.on{background:#0a0a0a;color:#fff;transform:scale(1.02);border-color:#0a0a0a}
+.theme b{display:flex;justify-content:space-between;align-items:center;font:700 12px var(--font-sans)}
+.theme b i{width:12px;height:12px;border-radius:50%}
+.theme p{margin:6px 0 0;font:10px/1.5 var(--font-sans);opacity:.7}
+.dfoot{margin-top:28px;padding-top:20px;border-top:1px solid #f5f5f5;font:9px var(--font-mono);color:#a3a3a3;letter-spacing:.1em}
+.dfoot div{display:flex;justify-content:space-between;margin-bottom:6px}
+.reset{margin-top:14px;display:inline-flex;gap:8px;align-items:center;border:1px solid #e5e5e5;background:#fff;border-radius:99px;padding:10px 16px;font:600 12px var(--font-sans);min-height:44px}
+
+/* modal + dialog */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:rgba(10,10,20,.35);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s}
+.modal.on{opacity:1;pointer-events:auto}
+.mcard{width:100%;max-width:440px;padding:28px;text-align:center;background:rgba(255,255,255,.82);transform:translateY(24px) scale(.97);transition:transform .6s var(--ease)}
+.modal.on .mcard{transform:none}
+#bigChip{width:200px;height:200px;margin:-8px auto 0;display:block}
+.mcard h3{font:600 28px/1.1 var(--font-raleway);margin:4px 0 6px;color:var(--ink)}
+.tag{display:inline-block;font:10px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue);background:rgba(14,42,197,.08);padding:6px 10px;border-radius:99px;margin-top:10px}
+.mcard .fact{font:500 16px/1.5 var(--font-raleway);color:#262626;margin:12px 0 6px}
+.mcard .src{font:11px var(--font-mono);color:#737373;margin:0 0 6px}
+.mcard .money{font:600 14px var(--font-raleway);color:var(--blue);margin:8px 0 0}
+.mcard .cta{margin-top:18px}
+.dcard{max-width:420px;text-align:left}
+.dcard h3{font-size:22px}
+.dcard p{font:500 14px/1.5 var(--font-raleway);color:#404040}
+.dcard textarea{width:100%;min-height:110px;border-radius:14px;border:1px solid #e5e5e5;padding:10px 12px;font:12px var(--font-mono);background:#fff}
+
+#cover{position:fixed;inset:0;z-index:200;background:#fff;color:#222;display:none;font:16px/1.6 Georgia,serif;padding:48px 24px;overflow:auto}
+#cover.on{display:block}
+#cover h1{font:400 30px Georgia,serif;margin:0 0 16px}
+#cover p{max-width:40rem;color:#555}
+#cover button{position:fixed;bottom:12px;right:12px;border:0;background:none;color:#ddd;font-size:12px;min-height:44px;min-width:44px}
+
+.toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,30px);opacity:0;background:#0a0a0a;color:#fff;padding:12px 18px;border-radius:99px;font:600 13px var(--font-raleway);transition:all .5s var(--ease);pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.rise{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="stage"><canvas id="gl"></canvas></div>
+
+<div id="loader" aria-live="polite">
+  <div id="ldStatus">Calibrating gravity field</div>
+  <div id="ldTrack"><div id="ldFill"></div></div>
+  <div id="ldCount">000%</div>
+</div>
+
+<div id="cover" aria-hidden="true">
+  <h1>Reading list</h1>
+  <p>Weekend: finish the second half of the history book, return the library copy by Friday, look up the bread recipe from Sunday.</p>
+  <p>Ideas: a slow walk on the river trail, try the new café on Fifth, call about the dentist appointment.</p>
+  <button id="uncover" aria-label="Back">·</button>
+</div>
+
+<header>
+  <a class="mark" href="#top" data-go="s1">GROUNDED</a>
+  <nav>
+    <a href="#story" data-go="s2">Your story</a>
+    <a href="#plan" data-go="s3">30 days</a>
+    <a href="#chips" data-go="s4">Chips</a>
+    <a href="#help" data-go="help">Get help now</a>
+  </nav>
+  <div class="hr">
+    <button class="gbtn" id="openDrawer" aria-label="Studio controls">
+      <svg class="i" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+    </button>
+    <button class="pill" id="quickExit" title="Hides this page and locks your plan. Shortcut: press Esc twice.">Quick exit<span class="orb"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span></button>
+  </div>
+</header>
+
+<main>
+<!-- 01 HERO + SIGN UP -->
+<section id="s1">
+  <div class="heroRow">
+    <div class="heroL live">
+      <div class="slogan rise d1">
+        <canvas id="miniChip" aria-hidden="true"></canvas>
+        <p>Earn a chip for each day you're sober.<small>One day at a time</small></p>
+      </div>
+      <div class="eyebrow rise d1">[ Private recovery plan ]</div>
+      <h1 class="h1 rise d2">One day. One chip.</h1>
+      <p class="heroP rise d3">A 30-day plan built around where you live, what you're stepping away from and the hours that are hardest. It stays on this device.</p>
+      <div class="cue rise d3"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>Scroll</div>
+    </div>
+    <div class="glass live rise d3" id="auth"></div>
+  </div>
+</section>
+
+<!-- 02 STORY / QUESTIONNAIRE -->
+<section id="s2">
+  <div class="grid12">
+    <div class="c5 live">
+      <div class="label reveal">[ 02 — Your story ]</div>
+      <h2 class="h2 reveal" data-d=".1">Tell it straight.<br>We'll keep it quiet.</h2>
+      <p class="p reveal" data-d=".2">A few questions about where you are and what you're carrying. Your answers shape every day of the plan: local meetings, the right helplines, your risky hours and the days to watch.</p>
+      <div class="stats reveal" data-d=".25">
+        <div class="stat"><div><div class="sh">01 · Storage<i></i></div><b>This browser only</b><p>Encrypted with your password. No email, no real name.</p></div></div>
+        <div class="stat"><div><div class="sh">02 · Location<i></i></div><b>ZIP, state, country</b><p>Finds meetings, clinics and helplines near you.</p></div></div>
+        <div class="stat"><div><div class="sh">03 · Plan<i></i></div><b>30 days, one step each</b><p>Built from your answers. Edit them any time.</p></div></div>
+      </div>
+    </div>
+    <div class="c7 live">
+      <div class="glass reveal" data-d=".2" id="quiz"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PLAN -->
+<section id="s3">
+  <div class="live">
+    <div class="label reveal">[ 03 — Your 30 days ]</div>
+    <h2 class="h2 reveal" data-d=".1" id="planTitle">Chaos, then form.</h2>
+  </div>
+  <div class="planGrid">
+    <div class="glass planL live reveal" data-d=".15" id="planL"></div>
+    <div class="glass planR live reveal" data-d=".25">
+      <div class="ptabs" role="tablist">
+        <button class="on" data-t="safety">Safety and routine</button>
+        <button data-t="numbers">Numbers and websites</button>
+        <button data-t="relapse">Relapse prevention</button>
+      </div>
+      <div class="pbody native" id="pbody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 CHIPS -->
+<section id="s4">
+  <div class="wrap live">
+    <div class="label reveal">[ 04 — Your chips ]</div>
+    <h2 class="h2 reveal" data-d=".12">And then,<br>weightless.</h2>
+    <p class="p reveal" data-d=".24">Every sober day lands in your case as a chip. Slips don't take chips away: tell someone, mark it honestly and earn the next one.</p>
+    <div class="big reveal" data-d=".3" id="big"></div>
+    <div class="case reveal" data-d=".35" id="case"></div>
+    <div class="dataRow reveal" data-d=".4" id="dataRow"></div>
+  </div>
+</section>
+</main>
+
+<footer id="help">
+  <div class="bloom" style="width:28rem;height:28rem;right:-8rem;top:-10rem;background:radial-gradient(circle,#2f69ff66 0%,transparent 65%)"></div>
+  <div class="bloom" style="width:32rem;height:32rem;left:-12rem;bottom:-14rem;background:radial-gradient(circle,#5175ff44 0%,transparent 65%)"></div>
+  <div class="marq"><div class="track" id="track"></div></div>
+  <div class="fbody">
+    <div class="fgrid">
+      <div class="reveal">
+        <div class="flab">[ Need help now ]</div>
+        <h2 class="fh">You don't have to<br>wait for day one.</h2>
+        <div class="help" id="helpLines"></div>
+      </div>
+      <div class="fcols" id="fcols"></div>
+    </div>
+    <div class="fbar">
+      <p><span class="mark">GROUNDED</span><span class="dot"></span>© 2026 Grounded. Not medical advice. Your plan never leaves this browser.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Studio controls">
+  <div class="dh"><b><svg class="i" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>Studio Controls</b><button class="x" id="closeDrawer" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <p class="note">Set the hero chip palette. As you scroll, the scene morphs to volt-lime, then rose-pink as the heart assembles.</p>
+  <div class="dsec"><svg class="i" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>Hero Chip Palette</div>
+  <div class="themes" id="themes"></div>
+  <div class="dfoot"><div><span>RENDER ENGINE</span><span>THREE.JS WEBGL</span></div><div><span>DYNAMICS SOLVER</span><span>3D COLLISION VERLET</span></div>
+    <button class="reset" id="resetTheme"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Reset Defaults</button></div>
+</aside>
+
+<div class="modal" id="chipModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+  <div class="glass mcard">
+    <canvas id="bigChip" aria-hidden="true"></canvas>
+    <h3 id="cmTitle">Day 1 chip earned</h3>
+    <span class="tag" id="cmTag">Real statistic</span>
+    <p class="fact" id="cmFact"></p>
+    <p class="src" id="cmSrc"></p>
+    <p class="money" id="cmMoney"></p>
+    <button class="cta" id="cmClose">Keep going<span class="orb"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></button>
+  </div>
+</div>
+
+<div class="modal" id="dlg" role="dialog" aria-modal="true">
+  <div class="glass mcard dcard" id="dlgCard"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import * as THREE from 'three';
+{
+/* ============ constants & data ============ */
+const GOOGLE_CLIENT_ID = ''; // set this when hosting on your own domain to enable Google sign-in
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC = {
+  arrow:'<svg class="i" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></svg>',
+  chev:'<svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>',
+  phone:'<svg class="i" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>',
+  lock:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  copy:'<svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  trash:'<svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+  edit:'<svg class="i" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+};
+
+const COUNTRIES = {
+  US:{name:'United States',cur:'$',emergency:'911',postal:'ZIP code',region:'State',
+    crisis:{n:'988 Suicide & Crisis Lifeline',p:'988',d:'Call or text, any hour',u:'https://988lifeline.org'},
+    lines:[{n:'SAMHSA National Helpline',p:'1-800-662-4357',u:'https://www.samhsa.gov/find-help/helplines/national-helpline',d:'Free, confidential treatment referral, 24/7'},
+           {n:'FindTreatment.gov',u:'https://findtreatment.gov',d:'Licensed treatment near your ZIP'}],
+    quit:{n:'Quitline (1-800-QUIT-NOW)',p:'1-800-784-8669',d:'Free help to quit nicotine'},
+    gamble:{n:'1-800-GAMBLER',p:'1-800-426-2537',d:'Gambling helpline'},
+    holidays:[['07-04','the Fourth of July']]},
+  CA:{name:'Canada',cur:'$',emergency:'911',postal:'Postal code',region:'Province',
+    crisis:{n:'9-8-8 Suicide Crisis Helpline',p:'988',d:'Call or text, any hour',u:'https://988.ca'},
+    lines:[{n:'Health Canada: get help with substance use',u:'https://www.canada.ca/en/health-canada/services/substance-use/get-help/get-help-here.html',d:'Services in every province and territory'}],
+    holidays:[['07-01','Canada Day']]},
+  GB:{name:'United Kingdom',cur:'£',emergency:'999',postal:'Postcode',region:'Region',
+    crisis:{n:'Samaritans',p:'116 123',d:'Free, any hour',u:'https://www.samaritans.org'},
+    lines:[{n:'FRANK',p:'0300 123 6600',u:'https://www.talktofrank.com',d:'Drug advice, 24/7'},{n:'Drinkline',p:'0300 123 1110',d:'Alcohol support'},{n:'NHS 111',p:'111',d:'Urgent medical advice'}],
+    quit:{n:'NHS Smokefree helpline',p:'0300 123 1044',d:'Help to quit'},
+    gamble:{n:'National Gambling Helpline',p:'0808 8020 133',d:'Free, 24/7'},holidays:[]},
+  IE:{name:'Ireland',cur:'€',emergency:'112 or 999',postal:'Eircode',region:'County',
+    crisis:{n:'Samaritans',p:'116 123',d:'Free, any hour',u:'https://www.samaritans.org'},
+    lines:[{n:'HSE Drugs and Alcohol Helpline',p:'1800 459 459',u:'https://www.drugs.ie',d:'Free and confidential'}],holidays:[['03-17',"St Patrick's Day"]]},
+  AU:{name:'Australia',cur:'$',emergency:'000',postal:'Postcode',region:'State',
+    crisis:{n:'Lifeline',p:'13 11 14',d:'Any hour',u:'https://www.lifeline.org.au'},
+    lines:[{n:'National Alcohol and Other Drug Hotline',p:'1800 250 015',d:'Free, 24/7'}],
+    quit:{n:'Quitline',p:'13 78 48',d:'Help to quit'},gamble:{n:'Gambling Help',p:'1800 858 858',d:'Free, 24/7'},holidays:[['01-26','Australia Day']]},
+  NZ:{name:'New Zealand',cur:'$',emergency:'111',postal:'Postcode',region:'Region',
+    crisis:{n:'Need to talk?',p:'1737',d:'Call or text, any hour',u:'https://1737.org.nz'},
+    lines:[{n:'Alcohol Drug Helpline',p:'0800 787 797',d:'Free, 24/7'}],
+    quit:{n:'Quitline',p:'0800 778 778',d:'Help to quit'},gamble:{n:'Gambling Helpline',p:'0800 654 655',d:'Free, 24/7'},holidays:[]},
+  MX:{name:'Mexico',cur:'$',emergency:'911',postal:'Código postal',region:'Estado',
+    crisis:{n:'Línea de la Vida',p:'800 911 2000',d:'Crisis and addiction help, 24/7'},lines:[],holidays:[['09-16','Independence Day']]},
+  IN:{name:'India',cur:'₹',emergency:'112',postal:'PIN code',region:'State',
+    crisis:{n:'Tele-MANAS',p:'14416',d:'Mental health support, 24/7'},
+    lines:[{n:'National Drug De-addiction Helpline',p:'14446',d:'Toll-free'}],holidays:[]},
+  OTHER:{name:'Another country',cur:'',emergency:'your local emergency number (112 works in many countries)',postal:'Postal code',region:'Region',
+    crisis:{n:'Find A Helpline',u:'https://findahelpline.com',d:'Free crisis lines in many countries'},lines:[],holidays:[]},
+};
+const SECULAR = [{n:'SMART Recovery',s:'SMART',u:'https://meetings.smartrecovery.org'},{n:'Recovery Dharma',s:'Recovery Dharma',u:'https://recoverydharma.org'},{n:'LifeRing',s:'LifeRing',u:'https://lifering.org'}];
+const ADD = {
+  alcohol:{l:'Alcohol',w:'drinking',fel:[{n:'Alcoholics Anonymous',s:'AA',u:'https://www.aa.org/find-aa'}],fam:{n:'Al-Anon',u:'https://al-anon.org'},meds:'naltrexone or acamprosate',
+    clear:'Pour out or give away every drink in the house.',place:'bars',rp:['Alcohol','Treat the first drink as the first link in the chain. No bars early on. Keep a drink you like in your hand.','"No thanks, I\'m not drinking."']},
+  opioids:{l:'Opioids or fentanyl',w:'using',fel:[{n:'Narcotics Anonymous',s:'NA',u:'https://www.na.org/meetingsearch/'}],fam:{n:'Nar-Anon',u:'https://www.nar-anon.org'},meds:'buprenorphine, methadone or naltrexone',
+    clear:'Delete dealer numbers and get rid of anything you use with.',place:'old using spots',rp:['Opioids','Block dealers. Never use alone. Keep naloxone near. If you have pain, ask a doctor for non-opioid options.','"I\'m in recovery. I need another option."']},
+  cocaine:{l:'Cocaine or crack',w:'using',fel:[{n:'Cocaine Anonymous',s:'CA',u:'https://ca.org/meetings/'}],fam:{n:'Nar-Anon',u:'https://www.nar-anon.org'},
+    clear:'Delete dealer numbers and block using friends.',place:'clubs or old using spots',rp:['Cocaine','Block and delete dealers and using friends. Carry little cash. Set a low ATM limit.','"I\'m done with that. Don\'t ask me again."']},
+  meth:{l:'Meth',w:'using',fel:[{n:'Crystal Meth Anonymous',s:'CMA',u:'https://www.crystalmeth.org'}],fam:{n:'Nar-Anon',u:'https://www.nar-anon.org'},
+    clear:'Delete dealer numbers and party apps, and get rid of anything you use with.',place:'party scenes',rp:['Meth','Block dealers and using friends, stay out of party scenes and apps, and sleep on a schedule.','"I\'m not doing that anymore."']},
+  cannabis:{l:'Cannabis',w:'smoking',fel:[{n:'Marijuana Anonymous',s:'MA',u:'https://marijuana-anonymous.org'}],
+    clear:'Throw out your stash, grinders, papers and vapes.',place:'smoke spots',rp:['Cannabis','Change the evening routine it was part of. Keep your hands and mind busy after dinner.','"I\'m taking a break. It\'s going well."']},
+  benzos:{l:'Benzos or sleeping pills',w:'using',fel:[{n:'Narcotics Anonymous',s:'NA',u:'https://www.na.org/meetingsearch/'}],fam:{n:'Nar-Anon',u:'https://www.nar-anon.org'},
+    clear:'Keep only what a doctor prescribes and give extras to a pharmacy.',place:'old sources',rp:['Pills','Keep only what your doctor prescribes, held by someone else if you can.','"I take only what\'s prescribed."']},
+  nicotine:{l:'Nicotine or vaping',w:'smoking',fel:[{n:'Nicotine Anonymous',s:'NicA',u:'https://nicotine-anonymous.org'}],
+    clear:'Throw out vapes, cigarettes, lighters and ashtrays, and clean the car.',place:'smoke breaks',rp:['Nicotine','Delay five minutes, drink water, breathe deep. Change the coffee or after-meal routine.','"I don\'t smoke anymore."']},
+  gambling:{l:'Gambling',w:'gambling',fel:[{n:'Gamblers Anonymous',s:'GA',u:'https://www.gamblersanonymous.org'}],fam:{n:'Gam-Anon',u:'https://www.gam-anon.org'},
+    clear:'Delete betting apps, self-exclude from casinos and sites, and ask your bank to block gambling payments.',place:'casinos or betting apps',rp:['Gambling','Self-exclude, block betting sites and don\'t carry cards you can bet with.','"I don\'t bet. Not even small."']},
+  sex:{l:'Sex or porn',w:'acting out',fel:[{n:'Sex Addicts Anonymous',s:'SAA',u:'https://saa-recovery.org'},{n:'Sex and Love Addicts Anonymous',s:'SLAA',u:'https://slaafws.org'}],fam:{n:'S-Anon',u:'https://www.sanon.org'},
+    clear:'Delete hookup and porn apps, add blockers on every device and give the passcode to someone you trust.',place:'strip clubs or hookup apps',rp:['Porn and sex','Phone charges outside the bedroom. Blockers on every device, passcode held by a sponsor or friend. Leave hookup apps deleted.','"Close it, stand up, leave the room."']},
+  gaming:{l:'Gaming or screens',w:'gaming',fel:[{n:'Internet and Technology Addicts Anonymous',s:'ITAA',u:'https://internetaddictsanonymous.org'}],
+    clear:'Uninstall the games and set app limits on every device.',place:'late-night screens',rp:['Gaming and screens','Uninstall the games, use app limits and keep devices out of the bedroom.','"Close it. Go outside for ten minutes."']},
+  other:{l:'Something else',w:'using',fel:[],clear:'Remove the things that make it easy, from your home and your phone.',place:'the usual places',rp:null},
+};
+const TRIG = {
+  stress:['Stress','Stress','Take a 20 minute break, breathe slowly, then pick the next small task.','"One thing at a time."'],
+  lonely:['Loneliness','Loneliness','Go where people are sober: arrive at a meeting early so you can talk.','"I\'m new. Can I get your number?"'],
+  bored:['Boredom','Boredom','Keep a list of five things that take 30+ minutes: gym, cooking, a long walk, a meeting, calling family.','My five: ____'],
+  conflict:['Fights','Fights or stress at home','Take a 20 minute break, say when you\'ll be back, call someone, then return.','"I need 20 minutes. I\'m coming back."'],
+  money:['Payday','Payday and money','Move money to bills or savings the same day. Keep little cash on you.','"My money already has a job."'],
+  weekend:['Weekends','Weekends','Book plans with sober people before Friday.','"My weekend is already full."'],
+  party:['Parties, holidays','Parties and holidays','Own ride, set a leave time, text someone when you arrive and leave. Skipping is fine.','"I\'ve got an early morning. Heading out."'],
+  people:['Certain people','Certain people','Block or mute them for now. Have a one-line exit ready.','"I can\'t hang out right now."'],
+  tired:['Tired or hungry','Hungry, angry, lonely, tired','Check all four before acting on anything. Fix the one that\'s true: eat, step away, call, sleep.','"Which one is it?"'],
+  celebrate:['Good news','Celebrating','Celebrate with something new: a meal out, a trip, a small gift for yourself.','"I earned this, and I earned my chip."'],
+  social:['Social media','Social media','Mute accounts that pull you back. Phone out of the bedroom.','"Not today."'],
+  pain:['Pain','Physical pain','Tell your doctor you\'re in recovery and ask for non-addictive options.','"I need a plan that protects my recovery."'],
+  shame:['Shame','Shame','Tell a safe person within a day. Judge the action, not your worth.','"I did something I regret. I\'m not hiding it."'],
+};
+const FACTS = [
+  {k:'stat',t:'Fewer than 1 in 4 people in the US who need treatment for substance use get any in a given year. You just started yours.',s:'SAMHSA, National Survey on Drug Use and Health'},
+  {k:'fact',t:'Most cravings rise, peak and fade within about 15 to 30 minutes. Every one you outlast teaches your brain that it can.',s:'Urge-surfing and relapse prevention guidance'},
+  {k:'stat',t:'About 22 million American adults, roughly 1 in 11, once had a serious alcohol or drug problem and no longer do.',s:'Kelly et al., Drug and Alcohol Dependence, 2017'},
+  {k:'stat',t:'Relapse rates for addiction (40 to 60%) are similar to those for asthma and high blood pressure. A slip means adjust the plan, not quit it.',s:'McLellan et al., JAMA, 2000; NIDA'},
+  {k:'stat',t:'In a 2020 Cochrane review of 27 studies, AA and 12-step programs led to more continuous abstinence than other established treatments.',s:'Kelly, Humphreys & Ferri, Cochrane, 2020'},
+  {k:'stat',t:'On average a new habit takes about 66 days to feel automatic. You are on day 6 of building one.',s:'Lally et al., European Journal of Social Psychology, 2010'},
+  {k:'stat',t:'One week. In a 16-year study, people who stayed in mutual-help groups longer had better long-term outcomes.',s:'Moos & Moos, Journal of Clinical Psychology, 2006'},
+  {k:'fact',t:'Even ten minutes of brisk movement can lower cravings for nicotine, alcohol and other drugs for a while afterwards.',s:'Systematic reviews of exercise and craving'},
+  {k:'stat',t:'Small rewards for clean days, called contingency management, are among the most effective treatments for stimulant use. Your chips run on the same idea.',s:'Bolívar et al., JAMA Psychiatry, 2021'},
+  {k:'stat',t:'Brain scans of people who quit meth showed dopamine function recovering substantially after about 14 months. The brain heals with time.',s:'Volkow et al., Journal of Neuroscience, 2001'},
+  {k:'fact',t:'Short sleep raises cravings and lowers self-control. A steady bedtime is one of the cheapest relapse defenses there is.',s:'Sleep and addiction research'},
+  {k:'stat',t:'Writing about hard feelings for 15 to 20 minutes over a few days has been shown to lower stress and doctor visits.',s:'Pennebaker, expressive writing studies'},
+  {k:'stat',t:'People who kept a weekly gratitude list for 10 weeks felt more optimistic and exercised more than those who didn\'t.',s:'Emmons & McCullough, 2003'},
+  {k:'fact',t:'Two weeks. Hungry, angry, lonely, tired: those four are behind a lot of slips, and checking them takes ten seconds.',s:'HALT, a common recovery tool'},
+  {k:'stat',t:'A year after treatment, mindfulness-based relapse prevention cut heavy drinking and drug use more than usual aftercare.',s:'Bowen et al., JAMA Psychiatry, 2014'},
+  {k:'stat',t:'People in recovery who helped others were less likely to relapse in the following year. Helping helps the helper.',s:'Pagano et al., Journal of Studies on Alcohol, 2004'},
+  {k:'stat',t:'Skills learned in therapy like CBT tend to hold, and even grow, in the year after treatment ends.',s:'Carroll et al., Archives of General Psychiatry, 1994'},
+  {k:'stat',t:'A 90-minute walk in nature lowered rumination and activity in a brain region tied to it.',s:'Bratman et al., PNAS, 2015'},
+  {k:'fact',t:'Sugar cravings are common early on while your reward system recalibrates. Keep fruit and real meals close.',s:'Common in early recovery'},
+  {k:'stat',t:'Music you love releases dopamine in the brain\'s reward system. No substance needed.',s:'Salimpoor et al., Nature Neuroscience, 2011'},
+  {k:'stat',t:'Three weeks. Most people who resolve an addiction make more than one serious try first; in one national study the median was two.',s:'Kelly et al., Alcoholism: Clinical & Experimental Research, 2019'},
+  {k:'stat',t:'Plans of the form "if X happens, then I\'ll do Y" make people noticeably more likely to follow through, across 94 studies.',s:'Gollwitzer & Sheeran, 2006'},
+  {k:'fact',t:'A craving is a cue, not a command. Each time you don\'t act on one, the link between the trigger and the urge weakens.',s:'Cue extinction'},
+  {k:'fact',t:'Low blood sugar can feel a lot like a craving. Eating every three to four hours takes some urges off the table.',s:'Common recovery guidance'},
+  {k:'fact',t:'Twenty-five days. Look at what you\'ve kept: money, mornings, memory. It adds up fast.',s:'Your own numbers'},
+  {k:'fact',t:'Sleep usually keeps improving for weeks to months after people stop drinking or using.',s:'Sleep and recovery research'},
+  {k:'fact',t:'Going to meetings at least weekly in early recovery is linked with staying sober longer than going rarely.',s:'Mutual-help research'},
+  {k:'stat',t:'Being kind to yourself after a mistake made people more motivated to fix it, not less.',s:'Breines & Chen, Personality and Social Psychology Bulletin, 2012'},
+  {k:'stat',t:'Even for moderate drinkers, one month without alcohol improved blood pressure, insulin resistance and liver markers.',s:'Mehta et al., BMJ Open, 2018'},
+  {k:'fact',t:'Thirty days. Many fellowships mark this with a chip of its own. Next up: 60, then 90.',s:'A milestone worth marking'},
+];
+const THEMES = [
+  {id:'roseGold',name:'Royal Blue & Pearl',d:'Hyper-distinct cobalt chips falling through soft white-slate gradients.',p:'#2F69FF',b:'#2F69FF',bg:'radial-gradient(circle at center,#ffffff 0%,#ecefff 35%,#c2d1ff 100%)'},
+  {id:'pinkBlush',name:'Rose Blush & Crème',d:'Sweet candy pinks and juicy strawberry accents in a pearl studio.',p:'#FFA6B3',b:'#FFC5C2',bg:'radial-gradient(circle at center,#ffffff 0%,#fff3f2 35%,#ffd6d3 100%)'},
+  {id:'voltLime',name:'Volt Lime & Slate',d:'Electric neon volt-lime against a clean white-slate horizon.',p:'#E1FC03',b:'#E1FC03',bg:'radial-gradient(circle at center,#ffffff 0%,#fbffe5 38%,#e8ff9c 100%)'},
+  {id:'arcticBlue',name:'Arctic Sky & Crystal',d:'Cool arctic crystal blues with a translucent glass sheen.',p:'#96E5FF',b:'#96E5FF',bg:'radial-gradient(circle at center,#ffffff 0%,#effaff 35%,#c9f1ff 100%)'},
+];
+const BG_LIME = 'radial-gradient(circle at center,#ffffff 0%,#fbffe5 38%,#e8ff9c 100%)';
+const BG_PINK = 'radial-gradient(circle at center,#ffffff 0%,#fff0f1 38%,#ffd1d5 100%)';
+
+/* ============ dates ============ */
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d); };
+const addDays = (s,n) => { const d = parse(s); d.setDate(d.getDate()+n); return ymd(d); };
+const diff = (a,b) => Math.round((parse(b)-parse(a))/864e5);
+const today = () => ymd(new Date());
+const fmtDate = (s,o={weekday:'short',month:'short',day:'numeric'}) => parse(s).toLocaleDateString('en-US',o);
+
+/* ============ state & storage ============ */
+const S = { user:null, key:null, salt:null, guest:false, profile:null, log:{}, theme:'roseGold' };
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch { return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); return true; } catch { return false; } },
+  del(k){ try { localStorage.removeItem(k); } catch {} },
+};
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = buf => { const u = new Uint8Array(buf); let s=''; for (let i=0;i<u.length;i++) s += String.fromCharCode(u[i]); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const userId = async u => 'grounded.' + b64(await crypto.subtle.digest('SHA-256', enc.encode('grounded:' + u.trim().toLowerCase()))).replace(/[^a-z0-9]/gi,'').slice(0,28);
+const derive = async (pw,salt) => crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},
+  await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+const seal = async obj => { const iv = crypto.getRandomValues(new Uint8Array(12)); const ct = await crypto.subtle.encrypt({name:'AES-GCM',iv},S.key,enc.encode(JSON.stringify(obj))); return {v:1,salt:b64(S.salt),iv:b64(iv),ct:b64(ct)}; };
+const unseal = async (key,rec) => JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(rec.iv)},key,unb64(rec.ct))));
+let saveT = 0;
+const save = () => { if (!S.key || !S.user) return; clearTimeout(saveT); saveT = setTimeout(async () => {
+  const rec = await seal({profile:S.profile, log:S.log, theme:S.theme});
+  if (!store.set(S.user, JSON.stringify(rec))) toast('This browser blocked saving. Copy a backup code from the Chips section.');
+}, 300); };
+let themeSaved = store.get('grounded.theme'); if (THEMES.find(t=>t.id===themeSaved)) S.theme = themeSaved;
+
+/* ============ UI helpers ============ */
+const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(()=>el.classList.remove('on'), 3200); };
+const dialog = (html, bind) => { $('#dlgCard').innerHTML = html; $('#dlg').classList.add('on'); bind?.($('#dlgCard')); };
+const closeDlg = () => $('#dlg').classList.remove('on');
+$('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') closeDlg(); });
+const copyText = async (t) => { try { await navigator.clipboard.writeText(t); toast('Copied'); } catch {
+  dialog(`<h3>Copy this</h3><p>Your browser blocked the copy button. Select the text and copy it yourself.</p><textarea readonly>${esc(t)}</textarea><button class="cta" data-x>Done<span class="orb">${IC.chev}</span></button>`, c => { c.querySelector('textarea').select(); c.querySelector('[data-x]').onclick = closeDlg; }); } };
+
+/* ============ auth card ============ */
+let authMode = 'create';
+function renderAuth(){
+  const el = $('#auth');
+  if (S.user || S.guest) {
+    const st = stats();
+    el.innerHTML = `<div class="welcome">
+      ${S.guest ? `<span class="guestTag">Guest · nothing is saved</span>` : ''}
+      <h3>${S.profile?.nick ? 'Welcome back, ' + esc(S.profile.nick) + '.' : (S.guest ? 'Looking around.' : 'Welcome back.')}</h3>
+      <p class="fine" style="margin:0">${S.profile ? `Day ${Math.min(Math.max(st.dayNo,0),30) || 1} of 30. Mark today when it's done.` : 'Answer a few questions and your 30 days appear.'}</p>
+      <div class="kpis"><div><b>${st.chips}</b><span>Chips</span></div><div><b>${st.streak}</b><span>Streak</span></div><div><b>${st.money}</b><span>Kept</span></div></div>
+      <div class="row2">
+        <button class="ghost dark" data-go="${S.profile?'s3':'s2'}">${S.profile?'Open my 30 days':'Start my plan'}</button>
+        ${S.guest ? `<button class="ghost" id="toCreate">Save with an account</button>` : `<button class="ghost" id="lockBtn">${IC.lock}Lock</button>`}
+      </div></div>`;
+    el.querySelector('#lockBtn')?.addEventListener('click', lock);
+    el.querySelector('#toCreate')?.addEventListener('click', () => { S.guest = false; authMode='create'; renderAuth(); });
+    return;
+  }
+  const c = authMode === 'create';
+  el.innerHTML = `
+    <div class="tabs"><button class="${c?'on':''}" data-m="create">Create account</button><button class="${c?'':'on'}" data-m="signin">Sign in</button></div>
+    <button class="google" id="gBtn" type="button"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
+    <div class="or">or stay anonymous</div>
+    <form id="authForm" novalidate>
+      <label class="f"><span>Username (any name, not your real one)</span><input name="u" autocomplete="username" required minlength="3" maxlength="40"></label>
+      <label class="f"><span>Password</span><input name="p" type="password" autocomplete="${c?'new-password':'current-password'}" required minlength="6"></label>
+      ${c ? `<label class="f"><span>Confirm password</span><input name="p2" type="password" autocomplete="new-password" required></label>` : ''}
+      <p class="msg" id="authMsg"></p>
+      <button class="cta" type="submit">${c?'Create private account':'Unlock my plan'}<span class="orb">${IC.chev}</span></button>
+    </form>
+    <p class="fine">Saved only in this browser, locked with your password. No email, no real name. If you forget the password, the plan can't be recovered.</p>
+    <button class="link" id="guestBtn" type="button">Just look around without saving</button>`;
+  el.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { authMode = b.dataset.m; renderAuth(); });
+  el.querySelector('#guestBtn').onclick = () => { S.guest = true; S.profile = null; S.log = {}; afterAuth(); };
+  el.querySelector('#gBtn').onclick = google;
+  el.querySelector('#authForm').onsubmit = async e => {
+    e.preventDefault();
+    const f = new FormData(e.target), u = String(f.get('u')||'').trim(), p = String(f.get('p')||'');
+    const msg = el.querySelector('#authMsg'); msg.className = 'msg';
+    if (u.length < 3) return msg.textContent = 'Use at least 3 characters for the username.';
+    if (p.length < 6) return msg.textContent = 'Use at least 6 characters for the password.';
+    if (c && p !== f.get('p2')) return msg.textContent = "The passwords don't match.";
+    const btn = e.target.querySelector('button'); btn.disabled = true; msg.className = 'msg ok'; msg.textContent = 'Locking it down…';
+    try {
+      const id = await userId(u); const raw = store.get(id);
+      if (c) {
+        if (raw) throw new Error('That username is already used on this device. Sign in instead.');
+        S.salt = crypto.getRandomValues(new Uint8Array(16)); S.key = await derive(p, S.salt); S.user = id; S.profile = null; S.log = {};
+        if (!store.set(id, JSON.stringify(await seal({profile:null,log:{},theme:S.theme})))) toast('This browser blocks saving. Your plan lasts until you close the page, unless you copy a backup code.');
+      } else {
+        if (!raw) throw new Error('No account with that username on this device.');
+        const rec = JSON.parse(raw); const salt = unb64(rec.salt); const key = await derive(p, salt);
+        let data; try { data = await unseal(key, rec); } catch { throw new Error('Wrong password.'); }
+        Object.assign(S, {user:id, key, salt, profile:data.profile, log:data.log||{}});
+        if (data.theme && data.theme !== S.theme) setTheme(data.theme, false);
+      }
+      S.guest = false; afterAuth();
+    } catch (err) { msg.className = 'msg'; msg.textContent = err.message; btn.disabled = false; }
+  };
+}
+function google(){
+  const msg = $('#authMsg');
+  if (!GOOGLE_CLIENT_ID) { msg.className = 'msg'; msg.textContent = "Google sign-in isn't switched on in this copy. It needs the site on its own web address with a Google client ID. A private username works the same and keeps you anonymous."; return; }
+  const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client';
+  s.onload = () => { window.google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID, callback: r => {
+    try { const pl = JSON.parse(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
+      const f = $('#authForm'); f.u.value = 'g-' + pl.sub.slice(-10); f.p.focus();
+      msg.className = 'msg ok'; msg.textContent = 'Signed in with Google. Now set a password: it locks your plan on this device.'; } catch { msg.textContent = 'Google sign-in failed.'; } }});
+    window.google.accounts.id.prompt(); };
+  s.onerror = () => { msg.className='msg'; msg.textContent = "Couldn't reach Google. Use a private username instead."; };
+  document.head.appendChild(s);
+}
+function afterAuth(){ renderAll(); go(S.profile ? 's3' : 's2'); }
+function lock(){ Object.assign(S,{user:null,key:null,salt:null,guest:false,profile:null,log:{}}); authMode='signin'; renderAll(); }
+
+/* quick exit */
+const quickExit = () => { lock(); $('#cover').classList.add('on'); document.title = 'Reading list'; closeModal(); closeDlg(); };
+$('#quickExit').onclick = quickExit;
+$('#uncover').onclick = () => { $('#cover').classList.remove('on'); document.title = 'Grounded'; scrollTo(0,0); smooth.sync(); };
+let lastEsc = 0;
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; const n = performance.now();
+  if (n - lastEsc < 600) quickExit(); else { closeModal(); closeDlg(); closeDrawer(); } lastEsc = n; });
+
+/* ============ questionnaire ============ */
+const OPT = (name, list, multi) => `<div class="opts" data-name="${name}" ${multi?'data-multi':''}>${list.map(([v,l])=>`<button type="button" data-v="${v}">${l}</button>`).join('')}</div>`;
+const STEPS = 4; let qStep = 0;
+function renderQuiz(){
+  const el = $('#quiz');
+  if (!S.user && !S.guest) {
+    el.innerHTML = `<div class="lock"><span class="guestTag">${IC.lock} Locked</span><h3>Your story starts with a private account.</h3>
+      <p class="fine" style="margin:0 0 16px">Make one at the top with any username. Nothing leaves this browser. Or look around without saving.</p>
+      <div class="row2"><button class="ghost dark" data-go="s1">Create an account</button><button class="ghost" id="qGuest">Look around</button></div></div>`;
+    el.querySelector('#qGuest').onclick = () => { S.guest = true; afterAuth(); };
+    return;
+  }
+  const C = Object.entries(COUNTRIES).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('');
+  el.innerHTML = `
+    ${S.guest ? `<span class="guestTag">Guest · nothing is saved</span>` : ''}
+    <div class="qtop"><span id="qCount">Step 1 of 4</span><span>${S.profile ? 'Editing your answers' : 'About 3 minutes'}</span></div>
+    <div class="qbar"><i id="qBar"></i></div>
+    <form id="qForm" novalidate>
+    <div class="qstep on">
+      <h3>Where you are</h3><p>So the plan points to meetings, clinics and helplines you can actually reach.</p>
+      <label class="f"><span>What should we call you? (optional, a nickname is fine)</span><input name="nick" maxlength="30" autocomplete="off"></label>
+      <div class="two">
+        <label class="f"><span>Country</span><select name="country">${C}</select></label>
+        <label class="f"><span id="postalL">ZIP code</span><input name="postal" maxlength="12" autocomplete="off"></label>
+        <label class="f"><span id="regionL">State</span><input name="region" maxlength="40" autocomplete="off"></label>
+        <label class="f"><span>City or town (optional)</span><input name="city" maxlength="50" autocomplete="off"></label>
+      </div>
+      <div class="q"><span>Your age</span>${OPT('age',[['u18','Under 18'],['18','18–25'],['26','26–40'],['41','41–60'],['60','Over 60']])}</div>
+    </div>
+    <div class="qstep">
+      <h3>What you're stepping away from</h3><p>Choose one or several. The plan covers all of them.</p>
+      <div class="q"><span>Addictions <em>(pick all that apply)</em></span>${OPT('addictions',Object.entries(ADD).map(([k,v])=>[k,v.l]),true)}</div>
+      <div class="q"><span>How long has it been a problem?</span>${OPT('years',[['lt1','Under a year'],['1to3','1–3 years'],['3to10','3–10 years'],['10p','Over 10 years']])}</div>
+      <div class="q"><span>How often, lately?</span>${OPT('freq',[['daily','Every day'],['most','Most days'],['weekends','Weekends'],['binges','In binges']])}</div>
+      <label class="f"><span>Day 1 of your plan (your sober date)</span><input type="date" name="start"></label>
+    </div>
+    <div class="qstep">
+      <h3>Your life right now</h3><p>Nobody sees this but you.</p>
+      <div class="q"><span>Who's in your corner?</span>${OPT('support',[['partner','A partner'],['family','Family'],['friend','A friend'],['sponsor','A sponsor or coach'],['none','Nobody yet']])}</div>
+      <label class="f"><span>Their first name (optional)</span><input name="supportName" maxlength="30" autocomplete="off"></label>
+      <div class="q"><span>Treatment</span>${OPT('treatment',[['now','In treatment now'],['past','Used to be'],['never','Never']])}</div>
+      <div class="q"><span>Have you tried to quit before?</span>${OPT('attempts',[['first','This is my first try'],['few','Once or twice'],['many','Many times']])}</div>
+      <div class="q"><span>Anything else you're dealing with? <em>(optional)</em></span>${OPT('mental',[['depression','Depression'],['anxiety','Anxiety'],['trauma','Trauma'],['sleep','Trouble sleeping'],['pain','Chronic pain']],true)}</div>
+      <label class="f"><span>Roughly what did it cost you a week? (optional, for your savings)</span><input name="spend" type="number" min="0" step="1" inputmode="numeric"></label>
+    </div>
+    <div class="qstep">
+      <h3>Your triggers and style</h3><p>We'll flag the days and hours that need a plan.</p>
+      <div class="q"><span>What usually sets it off? <em>(pick all that apply)</em></span>${OPT('triggers',Object.entries(TRIG).map(([k,v])=>[k,v[0]]),true)}</div>
+      <div class="q"><span>Your riskiest time of day</span>${OPT('riskTime',[['mornings','Mornings'],['afternoons','Afternoons'],['evenings','Evenings'],['late nights','Late nights']])}</div>
+      <div class="q"><span>Meeting style</span>${OPT('style',[['12step','12-step'],['secular','Non-12-step'],['both','Both'],['unsure','Not sure']])}</div>
+      <div class="q"><span>Meetings</span>${OPT('format',[['inperson','In person'],['online','Online'],['both','Both']])}</div>
+    </div>
+    <p class="msg" id="qMsg"></p>
+    <div class="qnav"><button type="button" class="ghost" id="qBack">Back</button><button type="submit" class="cta" id="qNext">Next<span class="orb">${IC.chev}</span></button></div>
+    </form>`;
+  const f = el.querySelector('#qForm');
+  const p = S.profile || {country:'US',age:'26',addictions:[],years:'1to3',freq:'most',start:today(),support:'none',treatment:'never',attempts:'first',mental:[],triggers:[],riskTime:'evenings',style:'both',format:'both'};
+  ['nick','country','postal','region','city','start','supportName','spend'].forEach(k => { if (p[k] != null) f[k].value = p[k]; });
+  el.querySelectorAll('.opts').forEach(o => {
+    const v = p[o.dataset.name], multi = o.hasAttribute('data-multi');
+    o.querySelectorAll('button').forEach(b => { if (multi ? (v||[]).includes(b.dataset.v) : v === b.dataset.v) b.classList.add('on');
+      b.onclick = () => { if (!multi) o.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.toggle('on', multi ? !b.classList.contains('on') : true); }; });
+  });
+  const labels = () => { const c = COUNTRIES[f.country.value]; el.querySelector('#postalL').textContent = c.postal; el.querySelector('#regionL').textContent = c.region; };
+  f.country.onchange = labels; labels();
+  f.postal.oninput = () => { if (f.country.value === 'US') { const st = zipState(f.postal.value); if (st && !f.region.dataset.typed) f.region.value = st; } };
+  f.region.oninput = () => f.region.dataset.typed = 1;
+  const show = () => { el.querySelectorAll('.qstep').forEach((s,i)=>s.classList.toggle('on', i===qStep));
+    el.querySelector('#qCount').textContent = `Step ${qStep+1} of ${STEPS}`; el.querySelector('#qBar').style.width = ((qStep+1)/STEPS*100)+'%';
+    el.querySelector('#qBack').style.visibility = qStep ? 'visible' : 'hidden';
+    el.querySelector('#qNext').firstChild.textContent = qStep === STEPS-1 ? (S.profile ? 'Rebuild my 30 days' : 'Build my 30 days') : 'Next'; el.querySelector('#qMsg').textContent=''; };
+  qStep = 0; show();
+  el.querySelector('#qBack').onclick = () => { qStep = Math.max(0,qStep-1); show(); };
+  f.onsubmit = e => { e.preventDefault();
+    const data = readQuiz(f);
+    if (qStep === 1 && !data.addictions.length) return el.querySelector('#qMsg').textContent = 'Pick at least one.';
+    if (qStep === 1 && !data.start) return el.querySelector('#qMsg').textContent = 'Choose your Day 1.';
+    if (qStep < STEPS-1) { qStep++; show(); return; }
+    const changedStart = S.profile && S.profile.start !== data.start;
+    S.profile = data; if (changedStart) S.log = {};
+    save(); renderAll(); toast('Your 30 days are ready'); go('s3');
+  };
+}
+function readQuiz(f){
+  const o = {};
+  ['nick','country','postal','region','city','start','supportName'].forEach(k => o[k] = f[k].value.trim());
+  o.spend = Math.max(0, Number(f.spend.value) || 0);
+  f.querySelectorAll('.opts').forEach(g => { const on = [...g.querySelectorAll('.on')].map(b=>b.dataset.v); o[g.dataset.name] = g.hasAttribute('data-multi') ? on : on[0] || ''; });
+  return o;
+}
+const ZIP = [[5,5,'New York'],[6,9,'Puerto Rico'],[10,27,'Massachusetts'],[28,29,'Rhode Island'],[30,38,'New Hampshire'],[39,49,'Maine'],[50,59,'Vermont'],[60,69,'Connecticut'],[70,89,'New Jersey'],[100,149,'New York'],[150,196,'Pennsylvania'],[197,199,'Delaware'],[200,205,'District of Columbia'],[206,219,'Maryland'],[220,246,'Virginia'],[247,268,'West Virginia'],[270,289,'North Carolina'],[290,299,'South Carolina'],[300,319,'Georgia'],[320,349,'Florida'],[350,369,'Alabama'],[370,385,'Tennessee'],[386,397,'Mississippi'],[398,399,'Georgia'],[400,427,'Kentucky'],[430,459,'Ohio'],[460,479,'Indiana'],[480,499,'Michigan'],[500,528,'Iowa'],[530,549,'Wisconsin'],[550,567,'Minnesota'],[570,577,'South Dakota'],[580,588,'North Dakota'],[590,599,'Montana'],[600,629,'Illinois'],[630,658,'Missouri'],[660,679,'Kansas'],[680,693,'Nebraska'],[700,714,'Louisiana'],[716,729,'Arkansas'],[730,749,'Oklahoma'],[750,799,'Texas'],[800,816,'Colorado'],[820,831,'Wyoming'],[832,838,'Idaho'],[840,847,'Utah'],[850,865,'Arizona'],[870,884,'New Mexico'],[885,885,'Texas'],[889,898,'Nevada'],[900,961,'California'],[967,968,'Hawaii'],[970,979,'Oregon'],[980,994,'Washington'],[995,999,'Alaska']];
+const zipState = z => { if (!/^\d{5}/.test(z)) return ''; const n = +z.slice(0,3); return (ZIP.find(([a,b])=>n>=a&&n<=b)||[])[2] || ''; };
+
+/* ============ plan generator ============ */
+const has = (p,a) => p.addictions.includes(a);
+const C_ = p => COUNTRIES[p.country] || COUNTRIES.OTHER;
+const locStr = p => [p.city, p.region, p.postal, p.country !== 'OTHER' ? C_(p).name : ''].filter(Boolean).join(', ');
+const maps = (q,p) => 'https://www.google.com/maps/search/' + encodeURIComponent(q + (locStr(p) ? ' near ' + locStr(p) : ''));
+const who = p => { const n = p.supportName; return ({partner:n||'your partner',family:n||'your family',friend:n||'your friend',sponsor:n||'your sponsor or coach'})[p.support] || ''; };
+function fellowships(p){
+  const own = []; p.addictions.forEach(a => ADD[a].fel.forEach(x => { if (!own.find(y=>y.n===x.n)) own.push(x); }));
+  if (p.style === 'secular' || !own.length) return SECULAR.slice();
+  if (p.style === '12step') return own;
+  const out = []; for (let i=0;i<Math.max(own.length,SECULAR.length);i++){ if (own[i]) out.push(own[i]); if (SECULAR[i] && i<2) out.push(SECULAR[i]); } return out;
+}
+function buildPlan(p){
+  const C = C_(p), fel = fellowships(p), w = who(p), line = C.lines[0];
+  const words = [...new Set(p.addictions.map(a=>ADD[a].w))].join(' or ');
+  const days = Array(30).fill(null);
+  const set = (i,t,k='normal') => { if (i>=0 && i<30 && !days[i]) days[i] = {t,k}; return !!days[i]; };
+  // weekly reviews
+  const R = w ? [`Weekly review with ${w}. Share your plan and any slips. You start the talk.`,`Weekly review with ${w}. Ask what they need from you, without arguing.`,`Weekly review with ${w}. What worked, what nearly didn't.`,`Weekly review with ${w}. Revisit boundaries and next month together.`]
+              : ['Weekly review on your own: write what worked and what nearly didn\'t. Share it at a meeting.','Weekly review: ask someone from a meeting to hear how your week went.','Weekly review: what worked, what nearly didn\'t. Change one thing.','Weekly review: write down the people who helped this month and thank one.'];
+  [6,13,20,27].forEach((d,i)=>set(d,R[i],'review'));
+  set(29,'Day 30. Write your next 60 days and book the appointments.','key');
+  const heavy = p.years === '10p' || p.freq === 'daily' || p.attempts === 'many';
+  set(28, p.treatment === 'now' ? 'Review with your counselor: what to keep, what to change for the next 60 days.' : 'Review with a therapist, coach or sponsor: do you need more support, such as intensive outpatient?');
+  // essentials
+  const E = [];
+  if (p.age === 'u18') E.push('Tell a trusted adult or school counselor what\'s going on. You don\'t have to do this alone.');
+  const risky = has(p,'alcohol') || has(p,'benzos') || has(p,'opioids');
+  const medsList = p.addictions.map(a=>ADD[a].meds).filter(Boolean).join('; ');
+  const callLine = line ? `${line.n}${line.p ? ' ' + line.p : ''}` : 'a local doctor or clinic';
+  E.push(risky ? `Call a doctor or clinic today about stopping safely${medsList ? ` and ask about ${medsList}` : ''}. Or call ${callLine}.`
+               : p.treatment === 'now' ? 'Tell your counselor today is Day 1 and go over this plan together.' : `Call ${callLine} and ask about counseling and outpatient treatment near you.`);
+  E.push(p.addictions.slice(0,3).map(a=>ADD[a].clear).join(' '));
+  E.push(fel[0] ? `Go to your first ${p.format==='online'?'online ':''}meeting: ${fel[0].n}. Arrive early and say you're new.` : 'Go to your first meeting. Arrive early and say you\'re new.');
+  if (has(p,'opioids')) E.push('Get naloxone (Narcan) from a pharmacy and show someone where you keep it.');
+  if (has(p,'sex')) E.push('Get tested for STIs, HIV and hepatitis. Plan the weekend hour by hour.');
+  else if (has(p,'alcohol')) E.push('Book a check-up with blood work: liver, blood pressure, sleep.');
+  else if (has(p,'nicotine')) E.push('Pick your quit aids today: patches, gum or a prescription, and use them as directed.');
+  else E.push('Book a check-up: sleep, mood, appetite. Tell the doctor you\'re in recovery.');
+  E.push(w ? `Tell ${w} your plan for the next 30 days and any slips. You start the talk.` : 'Tell one safe person your plan. If nobody comes to mind, ask for a phone number after a meeting.');
+  if (has(p,'gambling') || p.spend || p.triggers.includes('money')) E.push('Make a cash and card plan: low ATM limit, bills paid first, no extra cash on you.');
+  if (p.mental.some(m=>['depression','anxiety','trauma'].includes(m))) E.push(`Book a therapist or counselor and bring up ${p.mental.filter(m=>m!=='sleep'&&m!=='pain').join(' and ')}.`);
+  if (heavy && p.treatment !== 'now') E.push('Ask about intensive outpatient treatment. Heavy or long-running use often needs more than meetings.');
+  let ei = 0; for (let i=0;i<30 && ei<E.length;i++) if (set(i,E[ei],'key')) ei++;
+  // risky days
+  const hol = [['12-24','Christmas Eve'],['12-25','Christmas'],['12-31',"New Year's Eve"],['01-01',"New Year's Day"],['02-14',"Valentine's Day"],['10-31','Halloween'],...(C.holidays||[])];
+  const places = [...new Set(p.addictions.map(a=>ADD[a].place))].join(' or ');
+  for (let i=0;i<30;i++){ const ds = addDays(p.start,i), md = ds.slice(5), h = hol.find(x=>x[0]===md);
+    if (h) { days[i] = null; set(i, `High-risk day: ${h[1]}. ${has(p,'alcohol')?'Arrive with your own drink and your own ride':'Bring your own ride and your own plan'}, and set a time to leave.`, 'risk'); set(i-1, `Plan ${h[1]} now: where you'll be, who with, and how you'll leave.`, 'key'); } }
+  if (p.triggers.includes('weekend') || p.freq === 'weekends' || p.triggers.includes('party')) for (let i=0;i<30;i++){ if (parse(addDays(p.start,i)).getDay() === 5) set(i, `High-risk night: no ${places}. Make a sober plan with a set bedtime.`, 'risk'); }
+  if (p.triggers.includes('money')) for (let i=0;i<30;i++){ const dd = parse(addDays(p.start,i)).getDate(); if (dd===1||dd===15) set(i,'Payday: move money to bills or savings the same day.','risk'); }
+  // pool
+  const G = [
+    `Write three lists for ${words}: what you'll stop, what's risky, what's healthy.`,
+    'Write your chain: feeling, first step, use. Pick an exit at each link.',
+    p.style === 'secular' ? 'Ask someone after a meeting for their phone number.' : 'Ask someone at a meeting for a phone number, or to be a temporary sponsor.',
+    `Plan your riskiest hours (${p.riskTime||'evenings'}) for the rest of the week, hour by hour.`,
+    'Fill the boredom gap: book three activities of 30+ minutes this week.',
+    'Set a sleep routine: same bedtime, phone charging outside the bedroom.',
+    'Move for 30 minutes. A long walk counts.',
+    'Write a letter to yourself for a bad night. Keep it pinned on your phone.',
+    'Cook a real meal and eat it slowly. Hunger feeds cravings.',
+    has(p,'sex') ? 'Ask the clinic when you should retest for STIs and HIV.' : 'Check in with your doctor or clinic: cravings, mood, sleep, medication.',
+    `Call someone you drifted from because of ${words}.`,
+    'Learn urge surfing: when a craving hits, rate it 1 to 10 every few minutes and watch it fall.',
+    'Do one thing you used to enjoy sober.',
+    has(p,'alcohol') ? 'Find a drink you like that isn\'t alcohol and keep it stocked.' : 'Clean one room. Order outside helps order inside.',
+    'Write three things that went right today.',
+    'Keep the meetings that helped and set a weekly schedule.',
+    'Help someone today: set up chairs, give a ride, answer a newcomer.',
+    'Write what you want the next year to look like.',
+    p.mental.includes('sleep') ? 'Talk to your doctor about sleep without sedatives.' : 'Spend an hour outside, phone in your pocket.',
+    has(p,'gambling') ? 'Hand control of your cards to someone you trust for the rest of the month.' : 'Count what you\'ve kept so far: money, mornings, memories.',
+  ];
+  let gi = 0; for (let i=0;i<30;i++) if (!days[i]) set(i, G[gi++ % G.length]);
+  // support column
+  const fmt = p.format === 'online' ? 'Online meeting' : 'Meeting';
+  return days.map((d,i) => {
+    const f = fel[i % Math.max(fel.length,1)];
+    let sup;
+    if (d.k === 'risk') sup = {t:`${fmt} before the risky hours, plus one call.`, f};
+    else if (d.k === 'review') sup = {t: w ? `Then a meeting: ${f?.n||'any group'}.` : `Share it at a meeting: ${f?.n||'any group'}.`, f};
+    else sup = {t:[`${fmt}: ${f?.n||'any group'}.`,`${fmt} plus one call: ${f?.n||'any group'}.`,`Any meeting today. ${f?.s||''}`][i%3], f};
+    const u = f ? (p.format !== 'online' && locStr(p) ? maps(f.n+' meeting',p) : f.u) : '';
+    return {date:addDays(p.start,i), step:d.t, kind:d.k, sup:sup.t, url:u};
+  });
+}
+function safetyRows(p){
+  const C = C_(p), w = who(p), r = [];
+  r.push(['Chest pain, seizure, confusion, hallucinations, overdose', `Call ${C.emergency}`, 'red']);
+  r.push(['Thoughts of suicide or not wanting to be here', `${C.crisis.n}${C.crisis.p?': '+C.crisis.p:''}${C.crisis.d?' ('+C.crisis.d.toLowerCase()+')':''}`, 'red']);
+  if (has(p,'alcohol') || has(p,'benzos')) r.push(['Shakes, sweats, racing heart or seeing things after stopping','Get medical care the same day','red']);
+  if (has(p,'benzos')) r.push(['Thinking of stopping benzos or sleeping pills','Taper only with a doctor. Never stop suddenly.','red']);
+  if (has(p,'opioids')) r.push(['Someone won\'t wake up or is barely breathing',`Give naloxone, call ${C.emergency}, stay with them`,'red']);
+  if (has(p,'sex')) { r.push(['Possible HIV exposure in the last 72 hours','Ask a clinic or ER for PEP right away','yellow']); if (p.support==='partner') r.push(['Until you both have results','Use condoms, and be honest about the risk','yellow']); }
+  if (p.age === 'u18') r.push(['You\'re under 18','Talk to a trusted adult or school counselor. Youth helplines can help too.','yellow']);
+  r.push(['Every morning',`Name your riskiest hours (${p.riskTime||'evenings'}) and who you'll call`,'green']);
+  r.push(['Every craving','Wait 20 minutes, eat, move, call','green']);
+  r.push(['Every night','Mark today\'s chip. After a slip, tell someone and carry on','green']);
+  const fams = [...new Map(p.addictions.map(a=>ADD[a].fam).filter(Boolean).map(f=>[f.n,f])).values()];
+  if (['partner','family'].includes(p.support)) r.push([`For ${w}: their own support`, fams.length ? fams.map(f=>f.n).join(', ') + ', their own counselor' + (has(p,'sex')?' and their own STI test':'') : 'Their own counselor and support group','green']);
+  return r;
+}
+function numberRows(p){
+  const C = C_(p), r = [];
+  r.push({n:'Emergency',p:C.emergency,use:'Chest pain, seizure, overdose',c:'red'});
+  r.push({n:C.crisis.n,p:C.crisis.p,u:C.crisis.u,use:C.crisis.d,c:'red'});
+  C.lines.forEach(l=>r.push({n:l.n,p:l.p,u:l.u,use:l.d,c:'blue'}));
+  if (has(p,'nicotine') && C.quit) r.push({n:C.quit.n,p:C.quit.p,use:C.quit.d,c:'blue'});
+  if (has(p,'gambling') && C.gamble) r.push({n:C.gamble.n,p:C.gamble.p,use:C.gamble.d,c:'blue'});
+  if (C === COUNTRIES.OTHER) r.push({n:'Find A Helpline',u:'https://findahelpline.com',use:'Free helplines by country',c:'blue'});
+  fellowships(p).forEach(f=>r.push({n:f.n,u:f.u,use:'Meetings, in person and online',c:'purple'}));
+  const fams = [...new Map(p.addictions.map(a=>ADD[a].fam).filter(Boolean).map(f=>[f.n,f])).values()];
+  if (['partner','family'].includes(p.support)) fams.forEach(f=>r.push({n:f.n+` (for ${who(p)})`,u:f.u,use:'Their own support',c:'green'}));
+  if (locStr(p)) {
+    r.push({n:'Addiction treatment near you',u:maps('addiction treatment center',p),use:'Search near '+locStr(p),c:'orange'});
+    if (has(p,'sex')) r.push({n:'STI and HIV testing near you',u:maps('STI testing clinic',p),use:'Tests and PEP',c:'orange'});
+    if (has(p,'opioids')) r.push({n:'Pharmacies near you',u:maps('pharmacy naloxone',p),use:'Naloxone (Narcan)',c:'orange'});
+  }
+  return r;
+}
+function relapseRows(p){
+  const r = [
+    ['RIGHT NOW: a craving hits','1. Set a 20 minute timer. 2. Leave the place or close the screen. 3. Call someone. 4. Eat and drink water. 5. Walk until the timer ends.','"This is an urge. It will pass. I don\'t have to act on it."','orange'],
+    ['The urge won\'t quit','Surf it: notice where you feel it, breathe slowly, rate it 1 to 10 every few minutes and watch it change.','"It\'s a 7. I can ride a 7."','blue'],
+    ['"Just one" thinking',`Play the tape forward: the first one, then the next, then the lie, then the next morning. Say all of it out loud.`,'"One doesn\'t end at one for me."','purple'],
+    ['Before any craving','Make a phone note with 3 reasons to stay sober and 3 people to call. Pin it to your home screen.','My reasons: ____','blue'],
+    ['Every morning (5 min)','Check today for risky times, places, people and money. Decide now what you\'ll do instead.',`"If it's ${(p.riskTime||'evenings').replace(/s$/,'')} and I'm alone, then I call ____."`,'blue'],
+  ];
+  p.addictions.forEach(a => { const x = ADD[a].rp; if (x) r.push([x[0],x[1],x[2],'purple']); });
+  p.triggers.forEach(t => { const x = TRIG[t]; if (x) r.push([x[1],x[2],x[3],'purple']); });
+  r.push(['If you slip',`Stop now. Don't use alone${has(p,'opioids')?', and keep naloxone nearby':''}. Tell someone today. Get to a meeting within 24 hours.${has(p,'sex')?' If sex was involved, ask about PEP and testing.':''}`,'"I slipped. I need help getting back on."','yellow']);
+  r.push(['After a craving or slip','Write what came before: place, time, feeling, thought. Change one thing for next time.','Trigger: ____  Next time: ____','yellow']);
+  return r;
+}
+
+/* ============ stats ============ */
+function stats(){
+  const p = S.profile; const cur = p ? (COUNTRIES[p.country]||COUNTRIES.OTHER).cur : '$';
+  if (!p) return {chips:0,streak:0,longest:0,dayNo:0,money:cur+'0',earned:[]};
+  const t = diff(p.start, today()); let chips = 0, streak = 0, longest = 0, run = 0; const earned = [];
+  for (let i=0;i<30;i++){ const s = S.log[i]?.status; if (s==='sober' && i<=t){ chips++; earned.push(i+1); run++; longest = Math.max(longest,run); } else run = 0; }
+  for (let i=Math.min(t,29); i>=0; i--){ const s = S.log[i]?.status; if (s==='sober') streak++; else if (i===t && !s) continue; else break; }
+  const m = Math.round(chips * (p.spend||0) / 7);
+  return {chips,streak,longest,dayNo:t+1,money:cur+m.toLocaleString('en-US'),earned,moneyN:m,cur};
+}
+
+/* ============ plan render ============ */
+let selDay = 0, ptab = 'safety', plan = [];
+function renderPlan(){
+  const el = $('#planL');
+  if (!S.profile) {
+    $('#planTitle').textContent = 'Chaos, then form.';
+    el.innerHTML = `<div class="days">${Array.from({length:30},(_,i)=>`<button class="dchip future" disabled><b>${i+1}</b><span>Day</span></button>`).join('')}</div>
+      <p class="empty">Answer the questions in Your story and every one of these chips becomes a day of your plan.</p>`;
+    $('#pbody').innerHTML = `<p class="empty">Your safety steps, local numbers and relapse plan show up here.</p>`;
+    return;
+  }
+  const p = S.profile; plan = buildPlan(p);
+  const t = diff(p.start, today());
+  $('#planTitle').innerHTML = `${esc(p.nick ? p.nick + "'s" : 'Your')} 30 days,<br>one chip at a time.`;
+  if (selDay == null || selDay > 29) selDay = 0;
+  if (renderPlan.first !== false) { selDay = Math.min(Math.max(t,0),29); renderPlan.first = false; }
+  el.innerHTML = `<div class="days">${plan.map((d,i)=>{ const s = S.log[i]?.status;
+      return `<button class="dchip k-${d.kind} ${s?'s-'+s:''} ${i>t?'future':''} ${i===t?'today':''} ${i===selDay?'sel':''}" data-i="${i}" aria-label="Day ${i+1}, ${fmtDate(d.date)}"><b>${i+1}</b><span>${fmtDate(d.date,{month:'short',day:'numeric'})}</span></button>`; }).join('')}</div>
+    <div class="legend"><span><i style="border-color:#0e2ac5;background:#0e2ac5"></i>Sober, chip earned</span><span><i style="border-color:#eab308;background:#fde68a"></i>Slipped, told someone</span><span><i style="border-color:#f97316;background:#fdba74"></i>Slipped</span><span><i style="border-color:#ff8a3d"></i>High-risk day</span><span><i style="border-color:#8b5cf6"></i>Weekly review</span></div>
+    <div class="day" id="dayCard"></div>`;
+  el.querySelectorAll('.dchip').forEach(b => b.onclick = () => { selDay = +b.dataset.i; el.querySelectorAll('.dchip').forEach(x=>x.classList.toggle('sel',x===b)); renderDay(); });
+  renderDay(); renderTab();
+}
+function renderDay(){
+  const d = plan[selDay], i = selDay, L = S.log[i] || {}, t = diff(S.profile.start, today()), open = i <= t;
+  const c = $('#dayCard');
+  c.innerHTML = `<div class="dt">Day ${i+1} · ${esc(fmtDate(d.date,{weekday:'long',month:'long',day:'numeric'}))}${d.kind==='risk'?' · High-risk':d.kind==='review'?' · Review':''}</div>
+    <h4>${esc(d.step)}</h4>
+    <p class="sup">${esc(d.sup)} ${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">Find one${locStr(S.profile)&&S.profile.format!=='online'?' near you':''} ↗</a>`:''}</p>
+    <label class="check"><input type="checkbox" id="dDone" ${L.done?'checked':''}> I did today's step</label>
+    ${open ? `<div class="seg" id="dSeg">${[['sober','Sober today'],['told','Slipped, told someone'],['slip','Slipped']].map(([v,l])=>`<button data-s="${v}" class="${L.status===v?'on':''}">${l}</button>`).join('')}</div>`
+           : `<p class="fine">This chip unlocks on ${esc(fmtDate(d.date,{month:'long',day:'numeric'}))}.</p>`}
+    <label class="f" style="margin-top:8px"><span>Triggers and notes</span><textarea id="dNotes" maxlength="2000" class="native">${esc(L.notes||'')}</textarea></label>`;
+  const upd = (k,v) => { S.log[i] = {...(S.log[i]||{}), [k]:v}; save(); };
+  c.querySelector('#dDone').onchange = e => upd('done', e.target.checked);
+  c.querySelector('#dNotes').oninput = e => upd('notes', e.target.value);
+  c.querySelectorAll('#dSeg button').forEach(b => b.onclick = () => {
+    const was = S.log[i]?.status, v = was === b.dataset.s ? '' : b.dataset.s;
+    upd('status', v); renderPlan(); renderChips(); renderAuth();
+    if (v === 'sober' && was !== 'sober') earn(i+1);
+    else if (v === 'told') toast('Telling someone is the hard part. Tomorrow is a new chip.');
+    else if (v === 'slip') toast('Mark it honestly, tell someone today, and go for the next chip.');
+  });
+}
+function renderTab(){
+  $$('.ptabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===ptab));
+  if (!S.profile) return;
+  const p = S.profile, body = $('#pbody');
+  if (ptab === 'safety') body.innerHTML = safetyRows(p).map(([a,b,c])=>`<div class="rowi"><b><i class="${c}"></i>${esc(a)}</b><div>${esc(b)}</div></div>`).join('');
+  if (ptab === 'numbers') body.innerHTML = numberRows(p).map(x=>`<div class="rowi"><b><i class="${x.c}"></i>${esc(x.n)}</b><div>${x.p?`<span class="ph">${esc(x.p)}</span><br>`:''}${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'').slice(0,60))}${x.u.length>70?'…':''}</a><br>`:''}${esc(x.use||'')}</div></div>`).join('');
+  if (ptab === 'relapse') body.innerHTML = relapseRows(p).map(([a,b,c,col])=>`<div class="rowi"><b><i class="${col}"></i>${esc(a)}</b><div>${esc(b)}<q>${esc(c)}</q></div></div>`).join('');
+}
+$$('.ptabs button').forEach(b => b.onclick = () => { ptab = b.dataset.t; renderTab(); });
+
+/* ============ chips section ============ */
+function renderChips(){
+  const st = stats(), next = [1,7,14,21,30,60,90].find(m=>m>st.chips) || 90;
+  $('#big').innerHTML = [[st.chips,'Chips earned'],[st.streak,'Day streak'],[S.profile?Math.min(Math.max(st.dayNo,0),30):0,'Day of 30'],[st.money,'Money kept']]
+    .map(([b,s])=>`<div class="glass"><b>${esc(b)}</b><span>${s}</span></div>`).join('');
+  $('#case').innerHTML = st.earned.length ? st.earned.map((d,i)=>`<i style="animation-delay:${i*.05}s" title="Day ${d}">${d}</i>`).join('') : `<em>${S.profile ? `Your first chip is one sober day away. Next milestone: ${next} ${next===1?'day':'days'}.` : 'Your chips will collect here.'}</em>`;
+  const r = $('#dataRow');
+  if (!S.profile && !S.user) { r.innerHTML = ''; return; }
+  r.innerHTML = `${S.profile?`<button class="ghost" id="cpPlan">${IC.copy}Copy plan as text</button><button class="ghost" data-go="s2">${IC.edit}Edit answers</button>`:''}
+    ${S.user?`<button class="ghost" id="cpBackup">${IC.copy}Copy backup code</button><button class="ghost" id="restore">Restore from code</button><button class="ghost" id="lock2">${IC.lock}Lock</button><button class="ghost warn" id="wipe">${IC.trash}Delete my data</button>`:''}`;
+  r.querySelector('#cpPlan')?.addEventListener('click', () => copyText(planText()));
+  r.querySelector('#cpBackup')?.addEventListener('click', () => { const raw = store.get(S.user); if (!raw) return toast('Nothing saved yet'); copyText('GRD1.' + btoa(JSON.stringify({id:S.user, rec:JSON.parse(raw)}))); });
+  r.querySelector('#restore')?.addEventListener('click', restoreDlg);
+  r.querySelector('#lock2')?.addEventListener('click', lock);
+  r.querySelector('#wipe')?.addEventListener('click', () => dialog(`<h3>Delete everything?</h3><p>This erases your account, answers, notes and chips from this browser. It can't be undone.</p><div class="row2"><button class="ghost warn" data-y>${IC.trash}Delete</button><button class="ghost" data-n>Keep it</button></div>`, c => {
+    c.querySelector('[data-y]').onclick = () => { store.del(S.user); closeDlg(); lock(); toast('Deleted'); }; c.querySelector('[data-n]').onclick = closeDlg; }));
+}
+function planText(){
+  const p = S.profile; return `My 30-day plan${p.nick?' ('+p.nick+')':''}\n\n` + plan.map((d,i)=>`Day ${i+1}, ${fmtDate(d.date)}: ${d.step}\n   Support: ${d.sup}${d.url?' '+d.url:''}`).join('\n') +
+    `\n\nSafety\n` + safetyRows(p).map(r=>`- ${r[0]}: ${r[1]}`).join('\n') + `\n\nNumbers\n` + numberRows(p).map(x=>`- ${x.n}${x.p?': '+x.p:''}${x.u?' '+x.u:''}`).join('\n');
+}
+function restoreDlg(){
+  dialog(`<h3>Restore from a backup code</h3><p>Paste the code you copied earlier. You'll need the password it was made with.</p><textarea id="rc" placeholder="GRD1…"></textarea><label class="f" style="margin-top:10px"><span>Password</span><input id="rp" type="password"></label><p class="msg" id="rm"></p><div class="row2"><button class="ghost dark" data-y>Restore</button><button class="ghost" data-n>Cancel</button></div>`, c => {
+    c.querySelector('[data-n]').onclick = closeDlg;
+    c.querySelector('[data-y]').onclick = async () => { const m = c.querySelector('#rm');
+      try { const o = JSON.parse(atob(c.querySelector('#rc').value.trim().replace(/^GRD1\./,''))); const salt = unb64(o.rec.salt); const key = await derive(c.querySelector('#rp').value, salt);
+        let data; try { data = await unseal(key,o.rec); } catch { throw new Error('Wrong password for this code.'); }
+        store.set(o.id, JSON.stringify(o.rec)); Object.assign(S,{user:o.id,key,salt,profile:data.profile,log:data.log||{},guest:false}); closeDlg(); renderAll(); toast('Restored');
+      } catch (e) { m.textContent = e.message.startsWith('Wrong') ? e.message : "That code doesn't look right."; } };
+  });
+}
+
+/* ============ earned chip modal ============ */
+let bigViewer = null;
+function earn(n){
+  const f = FACTS[n-1] || FACTS[FACTS.length-1], st = stats();
+  $('#cmTitle').textContent = `Day ${n} chip earned`;
+  $('#cmTag').textContent = f.k === 'stat' ? 'Real statistic' : 'Did you know';
+  $('#cmFact').textContent = (n===1 ? 'Congratulations. ' : '') + f.t;
+  $('#cmSrc').textContent = 'Source: ' + f.s;
+  $('#cmMoney').textContent = S.profile?.spend ? `You've kept about ${st.money} so far.` : '';
+  $('#chipModal').classList.add('on');
+  try { if (!bigViewer) bigViewer = chipViewer($('#bigChip')); bigViewer.set(String(n), n===1?'DAY':'DAYS', theme().b); bigViewer.run(true); } catch {}
+}
+const closeModal = () => { $('#chipModal').classList.remove('on'); bigViewer?.run(false); };
+$('#cmClose').onclick = closeModal;
+$('#chipModal').addEventListener('click', e => { if (e.target.id === 'chipModal') closeModal(); });
+
+/* ============ footer ============ */
+function renderFooter(){
+  const words = ['Less noise','More ground','One day at a time','Earn your chip'];
+  const seq = words.map(w=>`<span>${w}</span>`).join('');
+  $('#track').innerHTML = seq + seq;
+  const p = S.profile, C = p ? C_(p) : COUNTRIES.US;
+  const lines = [{n:C.crisis.n,p:C.crisis.p,u:C.crisis.u,d:C.crisis.d},{n:'Emergency',p:C.emergency,d:'Medical emergency or overdose'},...C.lines.slice(0,1).map(l=>({n:l.n,p:l.p,u:l.u,d:l.d}))];
+  $('#helpLines').innerHTML = lines.map(l => { const inner = `<span><b>${esc(l.n)}${l.p?' · '+esc(l.p):''}</b><small>${esc(l.d||'')}</small></span><span class="orb">${l.u?IC.arrow:IC.phone}</span>`;
+    return l.u ? `<a class="helpLine" href="${esc(l.u)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="helpLine">${inner}</div>`; }).join('') +
+    `<p style="font:11px var(--font-mono);color:rgba(255,255,255,.4);margin:6px 0 0">${p?'Numbers for '+esc(C.name)+'.':'US numbers shown. Your plan switches them to your country.'}</p>`;
+  const cols = [['Your plan',[['Your story','#story','s2'],['30 days','#plan','s3'],['Chips','#chips','s4'],['Get help now','#help','help']]],
+    ['Meetings',[['Alcoholics Anonymous','https://www.aa.org/find-aa'],['Narcotics Anonymous','https://www.na.org/meetingsearch/'],['Cocaine Anonymous','https://ca.org/meetings/'],['SMART Recovery','https://meetings.smartrecovery.org']]],
+    ['Find help',[['Find A Helpline','https://findahelpline.com'],['FindTreatment.gov (US)','https://findtreatment.gov'],['Al-Anon (families)','https://al-anon.org'],['Gamblers Anonymous','https://www.gamblersanonymous.org']]]];
+  $('#fcols').innerHTML = cols.map(([h,ls],i)=>`<div class="reveal" data-d="${i*.08}"><h5>${h}</h5><ul>${ls.map(([l,u,g])=>`<li><a href="${u}" ${g?`data-go="${g}"`:'target="_blank" rel="noopener"'}>${l}${IC.arrow}</a></li>`).join('')}</ul></div>`).join('');
+  observeReveals();
+}
+
+/* ============ drawer / theme ============ */
+const theme = () => THEMES.find(t=>t.id===S.theme) || THEMES[0];
+function renderThemes(){ $('#themes').innerHTML = THEMES.map(t=>`<button class="theme ${t.id===S.theme?'on':''}" data-id="${t.id}"><b>${t.name}<i style="background:${t.p}"></i></b><p>${t.d}</p></button>`).join('');
+  $$('.theme').forEach(b=>b.onclick=()=>setTheme(b.dataset.id)); }
+function setTheme(id, persist=true){ if (id === S.theme && scene) return; S.theme = id; store.set('grounded.theme', id); if (persist) save(); renderThemes(); applyBg(true); rebuildScene(); miniViewer?.set('24','HOURS',theme().b); }
+const openDrawer = () => { $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); };
+const closeDrawer = () => { $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); };
+$('#openDrawer').onclick = openDrawer; $('#closeDrawer').onclick = closeDrawer; $('#scrim').onclick = closeDrawer;
+$('#resetTheme').onclick = () => setTheme('roseGold');
+
+/* ============ render all ============ */
+function renderAll(){ renderAuth(); renderQuiz(); renderPlan(); renderChips(); renderFooter(); observeReveals(); }
+
+/* ============ navigation & smooth scroll ============ */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const smooth = (() => {
+  let target = scrollY, cur = scrollY, anim = false;
+  const max = () => document.documentElement.scrollHeight - innerHeight;
+  const tick = () => { cur += (target - cur) * 0.09; if (Math.abs(target - cur) < 0.5) { cur = target; anim = false; } scrollTo(0, cur); if (anim) requestAnimationFrame(tick); };
+  const start = () => { if (!anim) { anim = true; cur = scrollY; requestAnimationFrame(tick); } };
+  if (!reduce) addEventListener('wheel', e => { if (e.ctrlKey || e.target.closest?.('.native,#drawer,.modal,textarea,select')) return; e.preventDefault();
+    target = Math.max(0, Math.min(max(), target + e.deltaY * (e.deltaMode === 1 ? 40 : 1))); start(); }, {passive:false});
+  addEventListener('scroll', () => { if (!anim) target = cur = scrollY; }, {passive:true});
+  return { to(y){ target = Math.max(0, Math.min(max(), y)); if (reduce) scrollTo(0,target); else start(); }, sync(){ target = cur = scrollY; } };
+})();
+function go(id){ const el = id === 'help' ? $('#help') : $('#'+id); if (el) smooth.to(el.getBoundingClientRect().top + scrollY - (id==='s1'?0:10)); }
+document.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); go(a.dataset.go); });
+
+/* reveals */
+const revObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const d = +e.target.dataset.d || 0; e.target.style.transitionDelay = d + 's'; e.target.classList.add('on'); revObs.unobserve(e.target); } }), {threshold:.15});
+function observeReveals(){ $$('.reveal:not(.on)').forEach(el => revObs.observe(el)); }
+
+/* ============ scroll → progress & background ============ */
+const control = { progress:0, started:false };
+const mousePos = { x:99, y:99, isDown:false };
+addEventListener('pointermove', e => { mousePos.x = (e.clientX/innerWidth)*2-1; mousePos.y = -(e.clientY/innerHeight)*2+1; });
+addEventListener('mousedown', () => mousePos.isDown = true);
+addEventListener('mouseup', () => mousePos.isDown = false);
+let bgStage = -1;
+function applyBg(force){ const st = control.progress > 1.55 ? 2 : control.progress > 0.7 ? 1 : 0; if (st === bgStage && !force) return; bgStage = st; $('#bg').style.background = st === 2 ? BG_PINK : st === 1 ? BG_LIME : theme().bg; }
+let pQueued = false;
+function computeProgress(){ pQueued = false;
+  const secs = ['#s1','#s2','#s3','#s4'].map(s=>$(s)); const tops = secs.map(s=>s.offsetTop); tops.push(tops[3] + secs[3].offsetHeight);
+  const y = scrollY, vh = innerHeight || 1; let pr = 4 + (y - tops[4]) / vh;
+  for (let i=0;i<4;i++) if (y < tops[i+1]) { pr = i + (y - tops[i]) / Math.max(1, tops[i+1]-tops[i]); break; }
+  control.progress = Math.max(0, pr); applyBg(); }
+const queueP = () => { if (!pQueued) { pQueued = true; requestAnimationFrame(computeProgress); } };
+addEventListener('scroll', queueP, {passive:true}); addEventListener('resize', queueP);
+
+/* ============ chip textures ============ */
+function chipTexture(label, sub){
+  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
+  g.fillStyle = '#f4f4f4'; g.fillRect(0,0,512,512);
+  g.strokeStyle = '#b9b9b9'; g.lineWidth = 26; g.beginPath(); g.arc(256,256,236,0,7); g.stroke();
+  g.lineWidth = 5; g.strokeStyle = '#a5a5a5'; [204,146].forEach(r=>{ g.beginPath(); g.arc(256,256,r,0,7); g.stroke(); });
+  g.fillStyle = '#9b9b9b'; g.font = '700 27px Raleway, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const txt = 'ONE DAY AT A TIME  •  ONE DAY AT A TIME  •  '; const n = txt.length;
+  for (let i=0;i<n;i++){ const a = i/n*Math.PI*2 - Math.PI/2; g.save(); g.translate(256+Math.cos(a)*176, 256+Math.sin(a)*176); g.rotate(a+Math.PI/2); g.fillText(txt[i],0,0); g.restore(); }
+  g.fillStyle = '#868686'; g.font = `700 ${label.length>2?96:126}px Raleway, sans-serif`; g.fillText(label,256,236);
+  g.font = '700 32px "JetBrains Mono", monospace'; g.fillText(sub,256,322);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+function edgeTexture(){ const c = document.createElement('canvas'); c.width = 512; c.height = 16; const g = c.getContext('2d');
+  for (let i=0;i<32;i++){ g.fillStyle = i%2 ? '#f4f4f4' : '#bdbdbd'; g.fillRect(i*16,0,16,16); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+
+/* ============ palette ============ */
+const getDynamicColors = (baseColor) => {
+  const hex = baseColor.toLowerCase();
+  if (hex === '#e1fc03') return { pastel:new THREE.Color('#FBFFE2'), light:new THREE.Color('#EFFE69'), medium:new THREE.Color('#E1FC03'), deep:new THREE.Color('#B1E200'), glass:new THREE.Color('#DCFF32') };
+  if (hex === '#ffc5c2' || hex === '#ffa19e') return { pastel:new THREE.Color('#FFF5F4'), light:new THREE.Color('#FFECEB'), medium:new THREE.Color('#FFA6B3'), deep:new THREE.Color('#FF4D6D'), glass:new THREE.Color('#FFA6B3') };
+  if (hex === '#96e5ff') return { pastel:new THREE.Color('#F0F9FF'), light:new THREE.Color('#C9F1FF'), medium:new THREE.Color('#96E5FF'), deep:new THREE.Color('#2BA5FF'), glass:new THREE.Color('#98E4FF') };
+  if (hex === '#2f69ff') return { pastel:new THREE.Color('#ECEFFF'), light:new THREE.Color('#A8C1FF'), medium:new THREE.Color('#2F69FF'), deep:new THREE.Color('#0A33BF'), glass:new THREE.Color('#4D80FF') };
+  const c = new THREE.Color(baseColor);
+  return { pastel:c.clone().offsetHSL(0,-.15,.25), light:c.clone().offsetHSL(0,-.05,.12), medium:c.clone(), deep:c.clone().offsetHSL(.01,.1,-.12), glass:c.clone() };
+};
+
+/* ============ single chip viewer (hero slogan + earned modal) ============ */
+function chipViewer(canvas){
+  const r = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2)); r.setSize(canvas.clientWidth, canvas.clientHeight, false);
+  r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.15;
+  const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30,1,.1,50); cam.position.z = 6.2;
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x2f69ff, 1.6); sc.add(hemi);
+  const k = new THREE.DirectionalLight(0xffffff,1.6); k.position.set(-4,6,6); sc.add(k);
+  const rim = new THREE.DirectionalLight(0xffffff,1.2); rim.position.set(5,3,-4); sc.add(rim);
+  const geo = new THREE.CylinderGeometry(1.3,1.3,.2,72); geo.rotateX(Math.PI/2);
+  const edge = edgeTexture(); edge.wrapS = THREE.RepeatWrapping; edge.repeat.set(2,1);
+  const mk = map => new THREE.MeshPhysicalMaterial({map, bumpMap:map, bumpScale:2, roughness:.32, metalness:.25, clearcoat:.8, clearcoatRoughness:.15, emissiveIntensity:.08});
+  const em = mk(edge), fm = mk(null); const mesh = new THREE.Mesh(geo,[em,fm,fm]); sc.add(mesh);
+  let on = true, raf = 0; const clock = new THREE.Clock();
+  const loop = () => { if (!on) return; raf = requestAnimationFrame(loop); const t = clock.getElapsedTime();
+    mesh.rotation.y = t*1.25; mesh.rotation.x = Math.sin(t*.7)*.18; mesh.position.y = Math.sin(t*1.4)*.12; r.render(sc,cam); };
+  loop();
+  return {
+    set(label, sub, hex){ fm.map?.dispose(); const tx = chipTexture(label,sub); fm.map = tx; fm.bumpMap = tx; fm.needsUpdate = true;
+      const P = getDynamicColors(hex); [em,fm].forEach(m=>{ m.color.copy(P.medium); m.emissive.copy(P.medium); }); hemi.groundColor.copy(P.medium); },
+    run(v){ if (v && !on) { on = true; loop(); } else if (!v) { on = false; cancelAnimationFrame(raf); } },
+  };
+}
+
+/* ============ main scene: falling chips ============ */
+let scene = null;
+function createScene(ballColor, canvas, container, onReady){
+  const sceneT = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, container.clientWidth/container.clientHeight, .1, 100);
+  camera.position.set(0,0,11);
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(container.clientWidth, container.clientHeight);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const hemiLight = new THREE.HemisphereLight(0xffffff, new THREE.Color(ballColor), 1.6); sceneT.add(hemiLight);
+  const keyLight = new THREE.DirectionalLight(0xffffff,1.4); keyLight.position.set(-6,10,8); keyLight.castShadow = true;
+  keyLight.shadow.mapSize.width = 2048; keyLight.shadow.mapSize.height = 2048; keyLight.shadow.camera.near = .5; keyLight.shadow.camera.far = 30;
+  keyLight.shadow.camera.left = -8; keyLight.shadow.camera.right = 8; keyLight.shadow.camera.top = 8; keyLight.shadow.camera.bottom = -8;
+  keyLight.shadow.bias = -.0003; keyLight.shadow.radius = 12; sceneT.add(keyLight);
+  const rimLight = new THREE.DirectionalLight(0xffffff,1.25); rimLight.position.set(8,7,-8); sceneT.add(rimLight);
+  const frontLight = new THREE.DirectionalLight(0xffffff,.4); frontLight.position.set(0,0,11); sceneT.add(frontLight);
+  const sideBounceLight = new THREE.DirectionalLight(0xffffff,.3); sideBounceLight.position.set(-9,-2,4); sceneT.add(sideBounceLight);
+
+  let viewportWidth = 10, viewportHeight = 6;
+  const updateFrustumBounds = () => { const fovRad = THREE.MathUtils.degToRad(camera.fov); viewportHeight = 2*Math.tan(fovRad/2)*camera.position.z; viewportWidth = viewportHeight*(container.clientWidth/container.clientHeight); };
+  updateFrustumBounds();
+  const isMobile = innerWidth < 768; const ballCount = isMobile ? 54 : 96;
+
+  const palette = getDynamicColors(ballColor);
+  const palHero = palette, palLime = getDynamicColors('#E1FC03'), palPink = getDynamicColors('#FFC5C2');
+  const ROLES = ['pastel','light','medium','deep','glass'];
+  const curPal = {pastel:new THREE.Color(),light:new THREE.Color(),medium:new THREE.Color(),deep:new THREE.Color(),glass:new THREE.Color()};
+
+  const chipGeo = new THREE.CylinderGeometry(1,1,.16,56); chipGeo.rotateX(Math.PI/2);
+  const faces = [['24','HOURS'],['30','DAYS'],['90','DAYS'],['1','YEAR']].map(([a,b])=>chipTexture(a,b));
+  const edgeTex = edgeTexture(); edgeTex.wrapS = THREE.RepeatWrapping; edgeTex.repeat.set(2,1);
+  const mkMat = (isGlass, color, map) => new THREE.MeshPhysicalMaterial(isGlass ? {
+      color, roughness:.08, metalness:0, clearcoat:1, clearcoatRoughness:.03, transmission:.9, ior:1.485, thickness:1.2,
+      specularColor:new THREE.Color('#ffffff'), specularIntensity:1, attenuationColor:palette.pastel, attenuationDistance:1,
+      emissive:color, emissiveIntensity:.12, transparent:true, map, bumpMap:map, bumpScale:1.5 } : {
+      color, roughness:.36, metalness:.18, clearcoat:.55, clearcoatRoughness:.25, emissive:color, emissiveIntensity:.08, transparent:true, map, bumpMap:map, bumpScale:2 });
+
+  const balls = [];
+  for (let i=0;i<ballCount;i++){
+    let radius; const rand = Math.random();
+    if (rand < .3) radius = .27 + Math.random()*.12; else if (rand < .8) radius = .42 + Math.random()*.18; else radius = .66 + Math.random()*.21;
+    const mass = Math.pow(radius,3);
+    const isGlass = Math.random() < .22; let role = 'medium';
+    if (isGlass) role = 'glass'; else { const cr = Math.random(); role = cr < .25 ? 'pastel' : cr < .55 ? 'light' : cr < .85 ? 'medium' : 'deep'; }
+    const col = palette[role];
+    const face = mkMat(isGlass, col, faces[i % faces.length]), edge = mkMat(isGlass, col, edgeTex);
+    const group = new THREE.Group(); const mesh = new THREE.Mesh(chipGeo,[edge,face,face]);
+    mesh.scale.setScalar(radius); mesh.castShadow = true; mesh.receiveShadow = true; group.add(mesh); sceneT.add(group);
+    const sign = Math.random() < .5 ? -1 : 1;
+    balls.push({ id:i, radius, mass, position:new THREE.Vector3(), velocity:new THREE.Vector3(), meshGroup:group, sphere:mesh, mats:[edge,face], role, isGlass, visualScale:radius,
+      shapeTarget:new THREE.Vector3(), fall:.0017 + Math.random()*.0016,
+      axis:new THREE.Vector3(1,(Math.random()-.5)*.7,(Math.random()-.5)*.3).normalize(), flip:Math.random()*Math.PI*2, sign,
+      baseFlip:(.03 + Math.random()*.06)*sign, flipVel:0, tilt:(Math.random()-.5)*.6 });
+  }
+  const meanRadius = balls.reduce((s,b)=>s+b.radius,0)/balls.length; let shapeScale = 1;
+
+  const inHeart = (x,y) => { const a = x*x + y*y - 1; return a*a*a - x*x*y*y*y <= 0; };
+  const assignHeartTargets = () => {
+    const S2 = Math.min(viewportWidth*.30, viewportHeight*.27), baseCY = -viewportHeight*.03;
+    shapeScale = Math.max(.3, Math.min(1, (S2*.45/2.3)/meanRadius));
+    for (const b of balls){ let x=0,y=0,tries=0; do { x = (Math.random()*2-1)*1.25; y = Math.random()*2.55-1.4; tries++; } while(!inHeart(x,y) && tries<60);
+      b.shapeTarget.set(x*S2, (y+.12)*S2 + baseCY, (Math.random()-.5)*.35); }
+  };
+  assignHeartTargets();
+
+  const scatterTop = (withVel) => { for (const b of balls){
+    b.position.set((Math.random()-.5)*viewportWidth*.95, viewportHeight/2 + b.radius + .4 + Math.random()*viewportHeight*1.3, (Math.random()-.5)*3);
+    b.meshGroup.position.copy(b.position); b.velocity.set(0, withVel ? -(.03 + Math.random()*.05) : 0, 0); } };
+  scatterTop(false);
+
+  const params = { rebound:-.3, mouseRepelForce:.05, mouseRepelRadius:4.4, damping:.91, bounciness:.02 };
+  const mouseProjVec = new THREE.Vector3(), mouseWorld3D = new THREE.Vector3();
+  const updateMouse3D = () => { mouseProjVec.set(mousePos.x, mousePos.y, .5); mouseProjVec.unproject(camera);
+    const dir = mouseProjVec.sub(camera.position).normalize(); const distance = -camera.position.z/dir.z; mouseWorld3D.copy(camera.position).add(dir.multiplyScalar(distance)); };
+  const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  const smoothstep = (a,b,x) => { const t = clamp01((x-a)/(b-a)); return t*t*(3-2*t); };
+  const lerp = (a,b,t) => a + (b-a)*t;
+  const easeOutCubic = t => 1 - Math.pow(1-t,3);
+
+  let animationFrameId = 0; const clock = new THREE.Clock(); let localStarted = control.started ? false : false, entranceStart = 0, reportedReady = false;
+  const diffVec = new THREE.Vector3(), collideDiff = new THREE.Vector3(), relVel = new THREE.Vector3(), prevMouseWorld = new THREE.Vector3();
+  const qFlip = new THREE.Quaternion(), qTilt = new THREE.Quaternion(), Y = new THREE.Vector3(0,1,0);
+  let mouseSpeed = 0;
+
+  const simulateAndRender = () => {
+    animationFrameId = requestAnimationFrame(simulateAndRender);
+    const time = clock.getElapsedTime(); updateMouse3D();
+    if (control.started && !localStarted) { localStarted = true; entranceStart = time; scatterTop(true); }
+    if (!localStarted) { renderer.render(sceneT,camera); if (!reportedReady) { reportedReady = true; onReady(); } return; }
+    const progress = control.progress;
+    const heroF = 1 - smoothstep(.30,.80,progress);
+    const dropRaw = smoothstep(.40,.95,progress);
+    const flyF = smoothstep(2.7,3.45,progress);
+    const shapeF = smoothstep(1.40,2.05,progress) * (1 - smoothstep(2.55,3.0,progress));
+    const dropF = dropRaw * (1 - smoothstep(1.25,1.75,progress));
+    const bLime = smoothstep(.55,1.05,progress), bPink = smoothstep(1.40,1.95,progress);
+    for (const role of ROLES) curPal[role].copy(palHero[role]).lerp(palLime[role],bLime).lerp(palPink[role],bPink);
+    hemiLight.groundColor.copy(curPal.medium);
+    const entranceT = easeOutCubic(clamp01((time-entranceStart)/2.2));
+    const isMouseInteracting = Math.abs(mousePos.x) < .99 || Math.abs(mousePos.y) < .99;
+    mouseSpeed = isMouseInteracting ? mouseWorld3D.distanceTo(prevMouseWorld) : 0; if (mouseSpeed > 3) mouseSpeed = 3; prevMouseWorld.copy(mouseWorld3D);
+    let damping = .91; damping = lerp(damping,.992,dropF); damping = lerp(damping,.90,shapeF); damping = lerp(damping,.985,flyF);
+    const camZ = camera.position.z;
+    const floorY = -viewportHeight/2 + .05, topY = viewportHeight/2;
+    const rain = heroF > .5;
+
+    for (const b of balls){
+      if (heroF > .01) {
+        b.velocity.y -= b.fall * heroF * lerp(1.8,1,entranceT);
+        b.velocity.x += Math.sin(time*.8 + b.id*1.7) * .0009 * heroF;
+        b.velocity.z += Math.sin(time*.35 + b.id) * .0001 * heroF;
+      }
+      if (dropF > .001) b.velocity.y -= .011 * dropF;
+      if (shapeF > .001) { const k = .06*shapeF; b.velocity.x += (b.shapeTarget.x-b.position.x)*k; b.velocity.y += (b.shapeTarget.y-b.position.y)*k; b.velocity.z += (b.shapeTarget.z-b.position.z)*k; }
+      if (flyF > .001) { const stagger = (b.id*.6180339887)%1; const local = smoothstep(stagger*.55, stagger*.55+.45, flyF);
+        b.velocity.z += .05*local; b.velocity.x += b.position.x*.006*local; b.velocity.y += b.position.y*.006*local; }
+      if (isMouseInteracting) {
+        diffVec.subVectors(b.position, mouseWorld3D); const rawDist = diffVec.length(); const down = mousePos.isDown;
+        const R = down ? params.mouseRepelRadius*1.4 : params.mouseRepelRadius, F = down ? params.mouseRepelForce*1.7 : params.mouseRepelForce;
+        if (rawDist < R && rawDist > .0001) { const ratio = rawDist/R; const sf = 1 - ratio*ratio*(3-2*ratio); const push = sf*F*(1+mouseSpeed*3.2);
+          diffVec.normalize(); diffVec.z *= .12; diffVec.normalize(); b.velocity.addScaledVector(diffVec,push); b.flipVel += push*.4*b.sign; }
+      }
+      b.velocity.multiplyScalar(damping); b.position.addScaledVector(b.velocity,1);
+      if (rain && b.position.y < floorY - b.radius - .4) { b.position.set((Math.random()-.5)*viewportWidth*.95, topY + b.radius + .3 + Math.random()*1.6, (Math.random()-.5)*3); b.velocity.set(0,-.015,0); b.meshGroup.position.copy(b.position); }
+      const c = b.isGlass ? curPal.glass : curPal[b.role];
+      const op = flyF > .001 ? 1 - smoothstep(camZ-2.6, camZ-.3, b.position.z) : 1;
+      for (const m of b.mats) { m.color.copy(c); m.emissive.copy(c); m.opacity = op; }
+      const targetVis = b.radius * (1 - (1-shapeScale)*shapeF); b.visualScale += (targetVis-b.visualScale)*.12; b.sphere.scale.setScalar(b.visualScale);
+      // flipping
+      const spinTarget = b.baseFlip * (.25 + .75*heroF) * (1-shapeF) + flyF*.22*b.sign;
+      b.flipVel += (spinTarget - b.flipVel) * .035 + b.velocity.length()*.04*dropF*b.sign;
+      b.flipVel = Math.max(-.35, Math.min(.35, b.flipVel));
+      if (shapeF > .01) { const near = Math.round(b.flip/Math.PI)*Math.PI; b.flip = lerp(b.flip, near, .08*shapeF); b.flipVel *= 1 - .2*shapeF; }
+      b.flip += b.flipVel;
+    }
+
+    const collideScale = .28 * (1 - .93*shapeF) * (1 - flyF);
+    if (collideScale > .001) for (let step=0; step<4; step++){
+      for (let i=0;i<balls.length;i++) for (let j=i+1;j<balls.length;j++){
+        const b1 = balls[i], b2 = balls[j]; collideDiff.subVectors(b2.position,b1.position); const dist = collideDiff.length(); const minDist = b1.visualScale + b2.visualScale;
+        if (dist < minDist && dist > .001) { const overlap = minDist - dist; collideDiff.multiplyScalar(1/dist); const tm = b1.mass + b2.mass;
+          b1.position.addScaledVector(collideDiff, -overlap*(b2.mass/tm)*collideScale); b2.position.addScaledVector(collideDiff, overlap*(b1.mass/tm)*collideScale);
+          relVel.subVectors(b2.velocity,b1.velocity); const van = relVel.dot(collideDiff);
+          if (van < -.0001) { const imp = -(1+params.bounciness)*van/(1/b1.mass + 1/b2.mass); b1.velocity.addScaledVector(collideDiff,-imp/b1.mass); b2.velocity.addScaledVector(collideDiff,imp/b2.mass);
+            b1.flipVel -= imp*.3*b1.sign/b1.mass*.01; b2.flipVel += imp*.3*b2.sign/b2.mass*.01; } }
+      }
+    }
+
+    const xBound = viewportWidth/2 - .2, zBound = 2, restitution = .30 + .35*dropF;
+    const contain = flyF < .5, zContain = flyF < .02, floorOn = !rain;
+    for (const b of balls){
+      const r = b.visualScale;
+      if (contain) {
+        if (b.position.x < -xBound - r) { b.position.x = -xBound - r; b.velocity.x *= params.rebound; }
+        else if (b.position.x > xBound + r) { b.position.x = xBound + r; b.velocity.x *= params.rebound; }
+        if (floorOn && b.position.y - r < floorY) { b.position.y = floorY + r; if (b.velocity.y < 0) b.velocity.y = -b.velocity.y*restitution;
+          if (dropF > .3) { b.velocity.x *= .86; b.velocity.z *= .86; b.flipVel *= .8; } }
+      }
+      if (zContain) { if (b.position.z < -zBound) { b.position.z = -zBound; b.velocity.z *= params.rebound; } else if (b.position.z > zBound) { b.position.z = zBound; b.velocity.z *= params.rebound; } }
+      qFlip.setFromAxisAngle(b.axis, b.flip); qTilt.setFromAxisAngle(Y, b.tilt*(1-shapeF) + Math.sin(time*.3 + b.id)*.15);
+      b.meshGroup.quaternion.copy(qTilt).multiply(qFlip); b.meshGroup.position.copy(b.position);
+    }
+    renderer.render(sceneT,camera);
+    if (!reportedReady) { reportedReady = true; onReady(); }
+  };
+  simulateAndRender();
+
+  const handleResize = () => { const w = container.clientWidth, h = container.clientHeight; camera.aspect = w/h; camera.updateProjectionMatrix(); renderer.setSize(w,h); updateFrustumBounds(); assignHeartTargets(); };
+  const ro = new ResizeObserver(handleResize); ro.observe(container);
+  return { dispose(){ cancelAnimationFrame(animationFrameId); ro.disconnect(); balls.forEach(b=>b.mats.forEach(m=>m.dispose())); chipGeo.dispose(); faces.forEach(t=>t.dispose()); edgeTex.dispose(); renderer.dispose(); } };
+}
+function rebuildScene(){
+  if (!scene) return;
+  scene.dispose(); const old = $('#gl'); const c = document.createElement('canvas'); c.id = 'gl'; old.replaceWith(c);
+  try { scene = createScene(theme().b, c, $('#stage'), () => {}); } catch { scene = null; }
+}
+
+/* ============ loader ============ */
+let ready = false, value = 0, last = performance.now(), leaving = false;
+function loaderTick(now){
+  const dt = Math.min(.05, (now-last)/1000); last = now;
+  if (!ready) value += (92 - value) * 1.7 * dt; else { value += (100 - value) * 6 * dt; if (value >= 99.4) value = 100; }
+  $('#ldFill').style.width = value + '%'; $('#ldCount').textContent = String(Math.floor(value)).padStart(3,'0') + '%';
+  $('#ldStatus').textContent = value < 100 ? 'Calibrating gravity field' : 'Entering orbit';
+  if (value >= 99.9 && ready && !leaving) { leaving = true;
+    setTimeout(() => $('#loader').classList.add('leaving'), 140);
+    setTimeout(() => { $('#loader').remove(); control.started = true; document.body.classList.add('in'); computeProgress(); observeReveals(); }, 660);
+    return; }
+  requestAnimationFrame(loaderTick);
+}
+requestAnimationFrame(loaderTick);
+
+/* ============ boot ============ */
+let miniViewer = null;
+renderThemes(); renderAll(); applyBg(true);
+await Promise.race([Promise.all([document.fonts.load('700 100px Raleway'), document.fonts.load('700 32px "JetBrains Mono"')]), new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
+try { scene = createScene(theme().b, $('#gl'), $('#stage'), () => { ready = true; }); } catch (e) { ready = true; }
+try { miniViewer = chipViewer($('#miniChip')); miniViewer.set('24','HOURS',theme().b); } catch {}
+setTimeout(() => { ready = true; }, 6000);
+}
+</script>
+</body>
+</html>
