@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grounded</title>
-<meta name="claude:search" content="A private, single-page recovery planner. A person creates a local account, answers questions about where they live and what they are stepping away from, and gets a personalised 30-day sobriety plan with local resources. Each sober day earns a 3D sobriety chip, and falling chips fill the background. It resembles a sober-day tracker or habit tracker.">
+<title>Day Won</title>
+<meta name="claude:search" content="Day Won, a private single-page recovery planner. A person creates a local account, answers questions about where they live and what they are stepping away from, and gets a personalised 30 to 365-day sobriety plan with local resources. Each sober day earns a 3D sobriety chip that can be shared as a story image, and falling chips fill the background. It resembles a sober-day tracker or habit tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Raleway:wght@400;500;600;700;900&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
 <style>
 :root{color-scheme:light;--font-sans:"Inter",system-ui,sans-serif;--font-display:"Space Grotesk",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;--font-raleway:"Raleway",sans-serif;--blue:#0E2AC5;--ink:#0a0a0a;--ease:cubic-bezier(0.16,1,0.3,1);--orb:radial-gradient(circle at 50% 30%,#5175ff 0%,#0e2ac5 55%,#020b40 100%)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;padding:0;width:100%}
+html,body{margin:0;padding:0;width:100%}html{scroll-padding-top:90px}
 body{overflow-x:hidden;-webkit-font-smoothing:antialiased;color:#1a1a1a;background:#f7fafc;font:16px/1.5 var(--font-sans)}
 ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(14,42,197,.18);border-radius:99px}::-webkit-scrollbar-thumb:hover{background:rgba(14,42,197,.32)}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -37,10 +37,14 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #ldCount{font:700 11px var(--font-mono);letter-spacing:.1em;color:#0e2ac5;font-variant-numeric:tabular-nums}
 
 /* header */
-header{position:fixed;top:0;left:0;right:0;z-index:30;height:80px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;pointer-events:none;opacity:0;transform:translateY(-16px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+header{position:fixed;top:0;left:0;right:0;z-index:30;height:80px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;pointer-events:auto;opacity:0;transform:translateY(-16px);transition:opacity .8s var(--ease),transform .8s var(--ease),height .5s var(--ease),background .5s,box-shadow .5s,border-color .5s;background:rgba(255,255,255,.28);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.45)}
+header.scrolled{height:68px;pointer-events:auto;background:rgba(255,255,255,.6);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border-bottom-color:rgba(255,255,255,.75);box-shadow:0 10px 30px -18px rgba(14,42,197,.35)}
 body.in header{opacity:1;transform:none}
 header>*{pointer-events:auto}
-.mark{font:900 18px var(--font-display);letter-spacing:.25em;color:var(--ink);text-decoration:none}
+.mark{display:inline-flex;align-items:center;font:900 18px var(--font-display);letter-spacing:.25em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.mark .o{position:relative;display:inline-grid;place-items:center;width:1.08em;height:1.08em;margin:0 .22em 0 -.02em;border-radius:50%;background:var(--orb);color:#fff;font:800 .52em/1 var(--font-raleway);letter-spacing:0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3),0 3px 8px -2px rgba(14,42,197,.6);animation:coin 7s ease-in-out infinite}
+.mark .o::after{content:"";position:absolute;inset:2px;border-radius:50%;border:1px dashed rgba(255,255,255,.55)}
+@keyframes coin{0%,82%{transform:rotateY(0)}91%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
 header nav{display:none;gap:48px;font:500 14px var(--font-raleway)}
 header nav a{text-decoration:none;transition:opacity .3s}header nav a:hover{opacity:.6}
 .hr{display:flex;gap:10px;align-items:center}
@@ -49,7 +53,7 @@ header nav a{text-decoration:none;transition:opacity .3s}header nav a:hover{opac
 .pill{display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 20px;border-radius:99px;background:rgba(255,255,255,.12);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.1);border-top-color:rgba(255,255,255,.9);border-bottom-color:rgba(255,255,255,.85);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.7),0 8px 30px rgba(0,0,0,.04);font:500 13px var(--font-raleway);text-decoration:none;color:var(--ink)}
 .orb{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--orb);color:#fff;transition:transform .3s}
 .pill:hover .orb{transform:scale(1.05)}
-@media(min-width:768px){header{height:96px;padding:0 48px}.mark{font-size:20px}header nav{display:flex}.gbtn{width:44px;height:44px}.pill{padding-left:24px;font-size:14px}.hr{gap:12px}}
+@media(min-width:768px){header{height:96px;padding:0 48px}header.scrolled{height:72px}.mark{font-size:20px}header nav{display:flex}.gbtn{width:44px;height:44px}.pill{padding-left:24px;font-size:14px}.hr{gap:12px}}
 
 /* sections */
 main{position:relative;z-index:10}
@@ -67,7 +71,7 @@ section .live,section .live *{pointer-events:auto}
 /* hero */
 #s1{display:flex;align-items:flex-end;padding-top:110px;padding-bottom:48px}
 .heroRow{width:100%;display:flex;flex-direction:column;gap:32px;justify-content:space-between}
-.heroL{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.heroL{display:flex;flex-direction:column;gap:14px;align-items:flex-start;text-shadow:0 0 22px rgba(255,255,255,.9),0 0 6px rgba(255,255,255,.7)}
 .slogan{display:flex;align-items:center;gap:14px;margin-bottom:6px}
 #miniChip{width:104px;height:104px;flex:none}
 .slogan p{margin:0;font:600 19px/1.25 var(--font-raleway);color:var(--ink);max-width:15ch}
@@ -200,6 +204,16 @@ body.in .rise{opacity:1;transform:none}
 .rowi .ph{font:600 14px var(--font-mono);color:var(--ink)}
 @media(max-width:560px){.rowi{grid-template-columns:minmax(0,1fr);gap:4px}}
 .empty{padding:30px 6px;font:500 15px var(--font-raleway);color:#525252}
+.pager{display:flex;gap:6px;overflow-x:auto;margin:0 0 16px;padding-bottom:2px}
+.pager button{flex:none;min-height:38px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.5);font:600 12px var(--font-raleway)}
+.pager button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.share{margin-top:16px;padding-top:14px;border-top:1px solid rgba(0,0,0,.08)}
+.share>span{display:block;font:10px var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:#737373;margin-bottom:10px}
+.share .row2{justify-content:center}
+.share button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(0,0,0,.08);background:#fff;font:600 13px var(--font-raleway)}
+.share button:hover{background:#0a0a0a;color:#fff}
+#gWrap{display:flex;justify-content:center;min-height:44px}
+.gTag{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.6);font:600 13px var(--font-raleway);margin-bottom:12px}
 
 /* section 4 */
 #s4{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:140px;padding-bottom:160px}
@@ -248,7 +262,7 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
 .fcols a svg{opacity:0;transform:translate(-4px,4px);transition:all .3s;width:13px;height:13px}
 .fcols a:hover svg{opacity:1;transform:none}
 .fbar{margin-top:80px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
-.fbar .mark{color:#fff;letter-spacing:.22em;font-size:16px}
+.fbar .mark{color:#fff;letter-spacing:.22em;font-size:16px}.fbar .mark .o{margin-right:.2em}
 .fbar p{margin:0;font:11px/1.5 var(--font-mono);color:rgba(255,255,255,.4);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .dot{width:6px;height:6px;border-radius:50%;background:#2f69ff;display:inline-block}
 
@@ -319,10 +333,10 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
 </div>
 
 <header>
-  <a class="mark" href="#top" data-go="s1">GROUNDED</a>
+  <a class="mark" href="#top" data-go="s1" aria-label="Day Won">DAY W<span class="o" aria-hidden="true">1</span>N</a>
   <nav>
     <a href="#story" data-go="s2">Your story</a>
-    <a href="#plan" data-go="s3">30 days</a>
+    <a href="#plan" data-go="s3">Your plan</a>
     <a href="#chips" data-go="s4">Chips</a>
     <a href="#help" data-go="help">Get help now</a>
   </nav>
@@ -345,7 +359,7 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
       </div>
       <div class="eyebrow rise d1">[ Private recovery plan ]</div>
       <h1 class="h1 rise d2">One day. One chip.</h1>
-      <p class="heroP rise d3">A 30-day plan built around where you live, what you're stepping away from and the hours that are hardest. It stays on this device.</p>
+      <p class="heroP rise d3">A 30-day to one-year plan built around where you live, what you're stepping away from and the hours that are hardest. It stays on this device.</p>
       <div class="cue rise d3"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>Scroll</div>
     </div>
     <div class="glass live rise d3" id="auth"></div>
@@ -362,7 +376,7 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
       <div class="stats reveal" data-d=".25">
         <div class="stat"><div><div class="sh">01 · Storage<i></i></div><b>This browser only</b><p>Encrypted with your password. No email, no real name.</p></div></div>
         <div class="stat"><div><div class="sh">02 · Location<i></i></div><b>ZIP, state, country</b><p>Finds meetings, clinics and helplines near you.</p></div></div>
-        <div class="stat"><div><div class="sh">03 · Plan<i></i></div><b>30 days, one step each</b><p>Built from your answers. Edit them any time.</p></div></div>
+        <div class="stat"><div><div class="sh">03 · Plan<i></i></div><b>30 days to a year</b><p>One step a day, built from your answers. Edit them any time.</p></div></div>
       </div>
     </div>
     <div class="c7 live">
@@ -374,7 +388,7 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
 <!-- 03 PLAN -->
 <section id="s3">
   <div class="live">
-    <div class="label reveal">[ 03 — Your 30 days ]</div>
+    <div class="label reveal">[ 03 — Your plan ]</div>
     <h2 class="h2 reveal" data-d=".1" id="planTitle">Chaos, then form.</h2>
   </div>
   <div class="planGrid">
@@ -417,7 +431,7 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
       <div class="fcols" id="fcols"></div>
     </div>
     <div class="fbar">
-      <p><span class="mark">GROUNDED</span><span class="dot"></span>© 2026 Grounded. Not medical advice. Your plan never leaves this browser.</p>
+      <p><span class="mark" aria-label="Day Won">DAY W<span class="o" aria-hidden="true">1</span>N</span><span class="dot"></span>© 2026 Day Won. Not medical advice. Your plan never leaves this browser.</p>
     </div>
   </div>
 </footer>
@@ -440,6 +454,7 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
     <p class="fact" id="cmFact"></p>
     <p class="src" id="cmSrc"></p>
     <p class="money" id="cmMoney"></p>
+    <div class="share" id="cmShare"></div>
     <button class="cta" id="cmClose">Keep going<span class="orb"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></button>
   </div>
 </div>
@@ -549,32 +564,41 @@ const FACTS = [
   {k:'stat',t:'About 22 million American adults, roughly 1 in 11, once had a serious alcohol or drug problem and no longer do.',s:'Kelly et al., Drug and Alcohol Dependence, 2017'},
   {k:'stat',t:'Relapse rates for addiction (40 to 60%) are similar to those for asthma and high blood pressure. A slip means adjust the plan, not quit it.',s:'McLellan et al., JAMA, 2000; NIDA'},
   {k:'stat',t:'In a 2020 Cochrane review of 27 studies, AA and 12-step programs led to more continuous abstinence than other established treatments.',s:'Kelly, Humphreys & Ferri, Cochrane, 2020'},
-  {k:'stat',t:'On average a new habit takes about 66 days to feel automatic. You are on day 6 of building one.',s:'Lally et al., European Journal of Social Psychology, 2010'},
-  {k:'stat',t:'One week. In a 16-year study, people who stayed in mutual-help groups longer had better long-term outcomes.',s:'Moos & Moos, Journal of Clinical Psychology, 2006'},
+  {fixed:1,k:'stat',t:'On average a new habit takes about 66 days to feel automatic. You are on day 6 of building one.',s:'Lally et al., European Journal of Social Psychology, 2010'},
+  {fixed:1,k:'stat',t:'One week. In a 16-year study, people who stayed in mutual-help groups longer had better long-term outcomes.',s:'Moos & Moos, Journal of Clinical Psychology, 2006'},
   {k:'fact',t:'Even ten minutes of brisk movement can lower cravings for nicotine, alcohol and other drugs for a while afterwards.',s:'Systematic reviews of exercise and craving'},
   {k:'stat',t:'Small rewards for clean days, called contingency management, are among the most effective treatments for stimulant use. Your chips run on the same idea.',s:'Bolívar et al., JAMA Psychiatry, 2021'},
   {k:'stat',t:'Brain scans of people who quit meth showed dopamine function recovering substantially after about 14 months. The brain heals with time.',s:'Volkow et al., Journal of Neuroscience, 2001'},
   {k:'fact',t:'Short sleep raises cravings and lowers self-control. A steady bedtime is one of the cheapest relapse defenses there is.',s:'Sleep and addiction research'},
   {k:'stat',t:'Writing about hard feelings for 15 to 20 minutes over a few days has been shown to lower stress and doctor visits.',s:'Pennebaker, expressive writing studies'},
   {k:'stat',t:'People who kept a weekly gratitude list for 10 weeks felt more optimistic and exercised more than those who didn\'t.',s:'Emmons & McCullough, 2003'},
-  {k:'fact',t:'Two weeks. Hungry, angry, lonely, tired: those four are behind a lot of slips, and checking them takes ten seconds.',s:'HALT, a common recovery tool'},
+  {fixed:1,k:'fact',t:'Two weeks. Hungry, angry, lonely, tired: those four are behind a lot of slips, and checking them takes ten seconds.',s:'HALT, a common recovery tool'},
   {k:'stat',t:'A year after treatment, mindfulness-based relapse prevention cut heavy drinking and drug use more than usual aftercare.',s:'Bowen et al., JAMA Psychiatry, 2014'},
   {k:'stat',t:'People in recovery who helped others were less likely to relapse in the following year. Helping helps the helper.',s:'Pagano et al., Journal of Studies on Alcohol, 2004'},
   {k:'stat',t:'Skills learned in therapy like CBT tend to hold, and even grow, in the year after treatment ends.',s:'Carroll et al., Archives of General Psychiatry, 1994'},
   {k:'stat',t:'A 90-minute walk in nature lowered rumination and activity in a brain region tied to it.',s:'Bratman et al., PNAS, 2015'},
   {k:'fact',t:'Sugar cravings are common early on while your reward system recalibrates. Keep fruit and real meals close.',s:'Common in early recovery'},
   {k:'stat',t:'Music you love releases dopamine in the brain\'s reward system. No substance needed.',s:'Salimpoor et al., Nature Neuroscience, 2011'},
-  {k:'stat',t:'Three weeks. Most people who resolve an addiction make more than one serious try first; in one national study the median was two.',s:'Kelly et al., Alcoholism: Clinical & Experimental Research, 2019'},
+  {fixed:1,k:'stat',t:'Three weeks. Most people who resolve an addiction make more than one serious try first; in one national study the median was two.',s:'Kelly et al., Alcoholism: Clinical & Experimental Research, 2019'},
   {k:'stat',t:'Plans of the form "if X happens, then I\'ll do Y" make people noticeably more likely to follow through, across 94 studies.',s:'Gollwitzer & Sheeran, 2006'},
   {k:'fact',t:'A craving is a cue, not a command. Each time you don\'t act on one, the link between the trigger and the urge weakens.',s:'Cue extinction'},
   {k:'fact',t:'Low blood sugar can feel a lot like a craving. Eating every three to four hours takes some urges off the table.',s:'Common recovery guidance'},
-  {k:'fact',t:'Twenty-five days. Look at what you\'ve kept: money, mornings, memory. It adds up fast.',s:'Your own numbers'},
+  {fixed:1,k:'fact',t:'Twenty-five days. Look at what you\'ve kept: money, mornings, memory. It adds up fast.',s:'Your own numbers'},
   {k:'fact',t:'Sleep usually keeps improving for weeks to months after people stop drinking or using.',s:'Sleep and recovery research'},
   {k:'fact',t:'Going to meetings at least weekly in early recovery is linked with staying sober longer than going rarely.',s:'Mutual-help research'},
   {k:'stat',t:'Being kind to yourself after a mistake made people more motivated to fix it, not less.',s:'Breines & Chen, Personality and Social Psychology Bulletin, 2012'},
   {k:'stat',t:'Even for moderate drinkers, one month without alcohol improved blood pressure, insulin resistance and liver markers.',s:'Mehta et al., BMJ Open, 2018'},
-  {k:'fact',t:'Thirty days. Many fellowships mark this with a chip of its own. Next up: 60, then 90.',s:'A milestone worth marking'},
+  {fixed:1,k:'fact',t:'Thirty days. Many fellowships mark this with a chip of its own. Next up: 60, then 90.',s:'A milestone worth marking'},
 ];
+const MILESTONE = {
+  60:{k:'fact',t:'Sixty days. Two months of mornings, money and memories that are fully yours. Many fellowships hand out a chip for this one.',s:'A milestone worth marking'},
+  90:{k:'fact',t:'Ninety days. "90 meetings in 90 days" is a long-standing recovery tradition because this is about when new routines start to feel like you.',s:'A milestone worth marking'},
+  180:{k:'fact',t:'Six months. Half a year of choosing this, one day at a time. Tell someone who was there at day one.',s:'A milestone worth marking'},
+  365:{k:'fact',t:'One year. A full lap of birthdays, holidays and hard days, all of them won.',s:'A milestone worth marking'},
+};
+const factFor = n => MILESTONE[n] || (n <= 30 ? FACTS[n-1] : (g => g[(n-31) % g.length])(FACTS.filter(f=>!f.fixed)));
+const LENGTHS = [['30','30 days'],['60','60 days'],['90','90 days'],['180','6 months'],['365','1 year']];
+const planLen = p => Math.max(30, Math.min(365, +(p?.length) || 30));
 const THEMES = [
   {id:'roseGold',name:'Royal Blue & Pearl',d:'Hyper-distinct cobalt chips falling through soft white-slate gradients.',p:'#2F69FF',b:'#2F69FF',bg:'radial-gradient(circle at center,#ffffff 0%,#ecefff 35%,#c2d1ff 100%)'},
   {id:'pinkBlush',name:'Rose Blush & Crème',d:'Sweet candy pinks and juicy strawberry accents in a pearl studio.',p:'#FFA6B3',b:'#FFC5C2',bg:'radial-gradient(circle at center,#ffffff 0%,#fff3f2 35%,#ffd6d3 100%)'},
@@ -624,7 +648,7 @@ const copyText = async (t) => { try { await navigator.clipboard.writeText(t); to
   dialog(`<h3>Copy this</h3><p>Your browser blocked the copy button. Select the text and copy it yourself.</p><textarea readonly>${esc(t)}</textarea><button class="cta" data-x>Done<span class="orb">${IC.chev}</span></button>`, c => { c.querySelector('textarea').select(); c.querySelector('[data-x]').onclick = closeDlg; }); } };
 
 /* ============ auth card ============ */
-let authMode = 'create';
+let authMode = 'create', gReady = false, gPending = null;
 function renderAuth(){
   const el = $('#auth');
   if (S.user || S.guest) {
@@ -632,10 +656,10 @@ function renderAuth(){
     el.innerHTML = `<div class="welcome">
       ${S.guest ? `<span class="guestTag">Guest · nothing is saved</span>` : ''}
       <h3>${S.profile?.nick ? 'Welcome back, ' + esc(S.profile.nick) + '.' : (S.guest ? 'Looking around.' : 'Welcome back.')}</h3>
-      <p class="fine" style="margin:0">${S.profile ? `Day ${Math.min(Math.max(st.dayNo,0),30) || 1} of 30. Mark today when it's done.` : 'Answer a few questions and your 30 days appear.'}</p>
+      <p class="fine" style="margin:0">${S.profile ? `Day ${Math.min(Math.max(st.dayNo,0),st.len) || 1} of ${st.len}. Mark today when it's done.` : 'Answer a few questions and your 30 days appear.'}</p>
       <div class="kpis"><div><b>${st.chips}</b><span>Chips</span></div><div><b>${st.streak}</b><span>Streak</span></div><div><b>${st.money}</b><span>Kept</span></div></div>
       <div class="row2">
-        <button class="ghost dark" data-go="${S.profile?'s3':'s2'}">${S.profile?'Open my 30 days':'Start my plan'}</button>
+        <button class="ghost dark" data-go="${S.profile?'s3':'s2'}">${S.profile?'Open my plan':'Start my plan'}</button>
         ${S.guest ? `<button class="ghost" id="toCreate">Save with an account</button>` : `<button class="ghost" id="lockBtn">${IC.lock}Lock</button>`}
       </div></div>`;
     el.querySelector('#lockBtn')?.addEventListener('click', lock);
@@ -645,10 +669,10 @@ function renderAuth(){
   const c = authMode === 'create';
   el.innerHTML = `
     <div class="tabs"><button class="${c?'on':''}" data-m="create">Create account</button><button class="${c?'':'on'}" data-m="signin">Sign in</button></div>
-    <button class="google" id="gBtn" type="button"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
+    ${gPending ? `<div class="gTag">${IC.lock}<span>Signed in with Google. ${c ? 'Now make a password' : 'Now enter your password'} to ${c?'lock':'unlock'} your plan on this device.</span></div>` : gReady ? `<div id="gWrap"></div>` : `<button class="google" id="gBtn" type="button"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>`}
     <div class="or">or stay anonymous</div>
     <form id="authForm" novalidate>
-      <label class="f"><span>Username (any name, not your real one)</span><input name="u" autocomplete="username" required minlength="3" maxlength="40"></label>
+      ${gPending ? `<input type="hidden" name="u" value="${esc(gPending.uname)}">` : `<label class="f"><span>Username (any name, not your real one)</span><input name="u" autocomplete="username" required minlength="3" maxlength="40"></label>`}
       <label class="f"><span>Password</span><input name="p" type="password" autocomplete="${c?'new-password':'current-password'}" required minlength="6"></label>
       ${c ? `<label class="f"><span>Confirm password</span><input name="p2" type="password" autocomplete="new-password" required></label>` : ''}
       <p class="msg" id="authMsg"></p>
@@ -658,7 +682,9 @@ function renderAuth(){
     <button class="link" id="guestBtn" type="button">Just look around without saving</button>`;
   el.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { authMode = b.dataset.m; renderAuth(); });
   el.querySelector('#guestBtn').onclick = () => { S.guest = true; S.profile = null; S.log = {}; afterAuth(); };
-  el.querySelector('#gBtn').onclick = google;
+  el.querySelector('#gBtn')?.addEventListener('click', google);
+  const gw = el.querySelector('#gWrap'); if (gw) try { window.google.accounts.id.renderButton(gw, {theme:'outline', size:'large', shape:'pill', text:'continue_with', width:Math.min(336, el.clientWidth - 44)}); } catch {}
+  if (gPending) { const b = document.createElement('button'); b.type = 'button'; b.className = 'link'; b.textContent = 'Use a different account'; b.onclick = () => { gPending = null; renderAuth(); }; el.appendChild(b); }
   el.querySelector('#authForm').onsubmit = async e => {
     e.preventDefault();
     const f = new FormData(e.target), u = String(f.get('u')||'').trim(), p = String(f.get('p')||'');
@@ -680,21 +706,25 @@ function renderAuth(){
         Object.assign(S, {user:id, key, salt, profile:data.profile, log:data.log||{}});
         if (data.theme && data.theme !== S.theme) setTheme(data.theme, false);
       }
-      S.guest = false; afterAuth();
+      S.guest = false; gPending = null; afterAuth();
     } catch (err) { msg.className = 'msg'; msg.textContent = err.message; btn.disabled = false; }
   };
 }
 function google(){
-  const msg = $('#authMsg');
-  if (!GOOGLE_CLIENT_ID) { msg.className = 'msg'; msg.textContent = "Google sign-in isn't switched on in this copy. It needs the site on its own web address with a Google client ID. A private username works the same and keeps you anonymous."; return; }
-  const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client';
-  s.onload = () => { window.google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID, callback: r => {
-    try { const pl = JSON.parse(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      const f = $('#authForm'); f.u.value = 'g-' + pl.sub.slice(-10); f.p.focus();
-      msg.className = 'msg ok'; msg.textContent = 'Signed in with Google. Now set a password: it locks your plan on this device.'; } catch { msg.textContent = 'Google sign-in failed.'; } }});
-    window.google.accounts.id.prompt(); };
-  s.onerror = () => { msg.className='msg'; msg.textContent = "Couldn't reach Google. Use a private username instead."; };
+  const msg = $('#authMsg'); msg.className = 'msg';
+  msg.textContent = GOOGLE_CLIENT_ID ? "Google is still loading or was blocked. Try again in a moment, or use a private username." : "Google sign-in isn't switched on yet: the site owner needs to add a Google client ID. A private username works the same and keeps you anonymous.";
+}
+function initGoogle(){
+  if (!GOOGLE_CLIENT_ID) return;
+  const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+  s.onload = () => { try { window.google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID, callback:onGoogle, auto_select:false, cancel_on_tap_outside:true}); gReady = true; if (!S.user && !S.guest) renderAuth(); } catch {} };
   document.head.appendChild(s);
+}
+async function onGoogle(r){
+  try { const pl = JSON.parse(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
+    const uname = 'google-' + pl.sub; const exists = !!store.get(await userId(uname));
+    gPending = {uname}; authMode = exists ? 'signin' : 'create'; renderAuth(); $('#authForm input[name=p]')?.focus();
+  } catch { toast('Google sign-in failed. Use a private username instead.'); }
 }
 function afterAuth(){ renderAll(); go(S.profile ? 's3' : 's2'); }
 function lock(){ Object.assign(S,{user:null,key:null,salt:null,guest:false,profile:null,log:{}}); authMode='signin'; renderAll(); }
@@ -702,7 +732,7 @@ function lock(){ Object.assign(S,{user:null,key:null,salt:null,guest:false,profi
 /* quick exit */
 const quickExit = () => { lock(); $('#cover').classList.add('on'); document.title = 'Reading list'; closeModal(); closeDlg(); };
 $('#quickExit').onclick = quickExit;
-$('#uncover').onclick = () => { $('#cover').classList.remove('on'); document.title = 'Grounded'; scrollTo(0,0); smooth.sync(); };
+$('#uncover').onclick = () => { $('#cover').classList.remove('on'); document.title = 'Day Won'; scrollTo(0,0); smooth.sync(); };
 let lastEsc = 0;
 addEventListener('keydown', e => { if (e.key !== 'Escape') return; const n = performance.now();
   if (n - lastEsc < 600) quickExit(); else { closeModal(); closeDlg(); closeDrawer(); } lastEsc = n; });
@@ -742,6 +772,7 @@ function renderQuiz(){
       <div class="q"><span>How long has it been a problem?</span>${OPT('years',[['lt1','Under a year'],['1to3','1–3 years'],['3to10','3–10 years'],['10p','Over 10 years']])}</div>
       <div class="q"><span>How often, lately?</span>${OPT('freq',[['daily','Every day'],['most','Most days'],['weekends','Weekends'],['binges','In binges']])}</div>
       <label class="f"><span>Day 1 of your plan (your sober date)</span><input type="date" name="start"></label>
+      <div class="q"><span>How long a plan?</span>${OPT('length',LENGTHS)}</div>
     </div>
     <div class="qstep">
       <h3>Your life right now</h3><p>Nobody sees this but you.</p>
@@ -763,7 +794,8 @@ function renderQuiz(){
     <div class="qnav"><button type="button" class="ghost" id="qBack">Back</button><button type="submit" class="cta" id="qNext">Next<span class="orb">${IC.chev}</span></button></div>
     </form>`;
   const f = el.querySelector('#qForm');
-  const p = S.profile || {country:'US',age:'26',addictions:[],years:'1to3',freq:'most',start:today(),support:'none',treatment:'never',attempts:'first',mental:[],triggers:[],riskTime:'evenings',style:'both',format:'both'};
+  const p0 = S.profile || {country:'US',age:'26',addictions:[],years:'1to3',freq:'most',start:today(),length:'30',support:'none',treatment:'never',attempts:'first',mental:[],triggers:[],riskTime:'evenings',style:'both',format:'both'};
+  const p = {length:'30', ...p0};
   ['nick','country','postal','region','city','start','supportName','spend'].forEach(k => { if (p[k] != null) f[k].value = p[k]; });
   el.querySelectorAll('.opts').forEach(o => {
     const v = p[o.dataset.name], multi = o.hasAttribute('data-multi');
@@ -777,7 +809,7 @@ function renderQuiz(){
   const show = () => { el.querySelectorAll('.qstep').forEach((s,i)=>s.classList.toggle('on', i===qStep));
     el.querySelector('#qCount').textContent = `Step ${qStep+1} of ${STEPS}`; el.querySelector('#qBar').style.width = ((qStep+1)/STEPS*100)+'%';
     el.querySelector('#qBack').style.visibility = qStep ? 'visible' : 'hidden';
-    el.querySelector('#qNext').firstChild.textContent = qStep === STEPS-1 ? (S.profile ? 'Rebuild my 30 days' : 'Build my 30 days') : 'Next'; el.querySelector('#qMsg').textContent=''; };
+    el.querySelector('#qNext').firstChild.textContent = qStep === STEPS-1 ? (S.profile ? 'Rebuild my plan' : 'Build my plan') : 'Next'; el.querySelector('#qMsg').textContent=''; };
   qStep = 0; show();
   el.querySelector('#qBack').onclick = () => { qStep = Math.max(0,qStep-1); show(); };
   f.onsubmit = e => { e.preventDefault();
@@ -787,7 +819,7 @@ function renderQuiz(){
     if (qStep < STEPS-1) { qStep++; show(); return; }
     const changedStart = S.profile && S.profile.start !== data.start;
     S.profile = data; if (changedStart) S.log = {};
-    save(); renderAll(); toast('Your 30 days are ready'); go('s3');
+    save(); renderAll(); toast(`Your ${planLen(data)}-day plan is ready`); go('s3');
   };
 }
 function readQuiz(f){
@@ -815,15 +847,17 @@ function fellowships(p){
 function buildPlan(p){
   const C = C_(p), fel = fellowships(p), w = who(p), line = C.lines[0];
   const words = [...new Set(p.addictions.map(a=>ADD[a].w))].join(' or ');
-  const days = Array(30).fill(null);
-  const set = (i,t,k='normal') => { if (i>=0 && i<30 && !days[i]) days[i] = {t,k}; return !!days[i]; };
+  const L = planLen(p);
+  const days = Array(L).fill(null);
+  const set = (i,t,k='normal') => { if (i>=0 && i<L && !days[i]) days[i] = {t,k}; return !!days[i]; };
   // weekly reviews
   const R = w ? [`Weekly review with ${w}. Share your plan and any slips. You start the talk.`,`Weekly review with ${w}. Ask what they need from you, without arguing.`,`Weekly review with ${w}. What worked, what nearly didn't.`,`Weekly review with ${w}. Revisit boundaries and next month together.`]
               : ['Weekly review on your own: write what worked and what nearly didn\'t. Share it at a meeting.','Weekly review: ask someone from a meeting to hear how your week went.','Weekly review: what worked, what nearly didn\'t. Change one thing.','Weekly review: write down the people who helped this month and thank one.'];
-  [6,13,20,27].forEach((d,i)=>set(d,R[i],'review'));
-  set(29,'Day 30. Write your next 60 days and book the appointments.','key');
+  for (let d=6, k=0; d<L; d+=7, k++) set(d, R[k%4], 'review');
+  set(L-1, L===30 ? 'Day 30. Write your next 60 days and book the appointments.' : `Day ${L}. Look back at how far you've come, then plan what's next and book the appointments.`, 'key');
+  [30,60,90,180].filter(m=>m<L).forEach(m=>{ days[m-1] = null; set(m-1, `Day ${m} milestone: pick up a ${m}-day chip at a meeting and tell someone how far you've come.`, 'key'); });
   const heavy = p.years === '10p' || p.freq === 'daily' || p.attempts === 'many';
-  set(28, p.treatment === 'now' ? 'Review with your counselor: what to keep, what to change for the next 60 days.' : 'Review with a therapist, coach or sponsor: do you need more support, such as intensive outpatient?');
+  set(L-2, p.treatment === 'now' ? 'Review with your counselor: what to keep, what to change for the next 60 days.' : 'Review with a therapist, coach or sponsor: do you need more support, such as intensive outpatient?');
   // essentials
   const E = [];
   if (p.age === 'u18') E.push('Tell a trusted adult or school counselor what\'s going on. You don\'t have to do this alone.');
@@ -843,14 +877,14 @@ function buildPlan(p){
   if (has(p,'gambling') || p.spend || p.triggers.includes('money')) E.push('Make a cash and card plan: low ATM limit, bills paid first, no extra cash on you.');
   if (p.mental.some(m=>['depression','anxiety','trauma'].includes(m))) E.push(`Book a therapist or counselor and bring up ${p.mental.filter(m=>m!=='sleep'&&m!=='pain').join(' and ')}.`);
   if (heavy && p.treatment !== 'now') E.push('Ask about intensive outpatient treatment. Heavy or long-running use often needs more than meetings.');
-  let ei = 0; for (let i=0;i<30 && ei<E.length;i++) if (set(i,E[ei],'key')) ei++;
+  let ei = 0; for (let i=0;i<L && ei<E.length;i++) if (set(i,E[ei],'key')) ei++;
   // risky days
   const hol = [['12-24','Christmas Eve'],['12-25','Christmas'],['12-31',"New Year's Eve"],['01-01',"New Year's Day"],['02-14',"Valentine's Day"],['10-31','Halloween'],...(C.holidays||[])];
   const places = [...new Set(p.addictions.map(a=>ADD[a].place))].join(' or ');
-  for (let i=0;i<30;i++){ const ds = addDays(p.start,i), md = ds.slice(5), h = hol.find(x=>x[0]===md);
+  for (let i=0;i<L;i++){ const ds = addDays(p.start,i), md = ds.slice(5), h = hol.find(x=>x[0]===md);
     if (h) { days[i] = null; set(i, `High-risk day: ${h[1]}. ${has(p,'alcohol')?'Arrive with your own drink and your own ride':'Bring your own ride and your own plan'}, and set a time to leave.`, 'risk'); set(i-1, `Plan ${h[1]} now: where you'll be, who with, and how you'll leave.`, 'key'); } }
-  if (p.triggers.includes('weekend') || p.freq === 'weekends' || p.triggers.includes('party')) for (let i=0;i<30;i++){ if (parse(addDays(p.start,i)).getDay() === 5) set(i, `High-risk night: no ${places}. Make a sober plan with a set bedtime.`, 'risk'); }
-  if (p.triggers.includes('money')) for (let i=0;i<30;i++){ const dd = parse(addDays(p.start,i)).getDate(); if (dd===1||dd===15) set(i,'Payday: move money to bills or savings the same day.','risk'); }
+  if (p.triggers.includes('weekend') || p.freq === 'weekends' || p.triggers.includes('party')) for (let i=0;i<L;i++){ if (parse(addDays(p.start,i)).getDay() === 5) set(i, `High-risk night: no ${places}. Make a sober plan with a set bedtime.`, 'risk'); }
+  if (p.triggers.includes('money')) for (let i=0;i<L;i++){ const dd = parse(addDays(p.start,i)).getDate(); if (dd===1||dd===15) set(i,'Payday: move money to bills or savings the same day.','risk'); }
   // pool
   const G = [
     `Write three lists for ${words}: what you'll stop, what's risky, what's healthy.`,
@@ -874,7 +908,24 @@ function buildPlan(p){
     p.mental.includes('sleep') ? 'Talk to your doctor about sleep without sedatives.' : 'Spend an hour outside, phone in your pocket.',
     has(p,'gambling') ? 'Hand control of your cards to someone you trust for the rest of the month.' : 'Count what you\'ve kept so far: money, mornings, memories.',
   ];
-  let gi = 0; for (let i=0;i<30;i++) if (!days[i]) set(i, G[gi++ % G.length]);
+  const G2 = [
+    'Plan something to look forward to next month.',
+    'Revisit your three lists. What changed since day one?',
+    'Offer your number to a newcomer at a meeting.',
+    'Check your sleep, food and exercise this week. Fix one.',
+    'Write your story on one page: before, what happened, now.',
+    'Go back to a hobby or sport you dropped.',
+    'List the people you want to rebuild trust with, and one small step for each.',
+    'Plan your next big event at least a week ahead: who, where, how you leave.',
+    'Take a day trip somewhere new, sober.',
+    'Thank someone who helped you this month.',
+    `Review your money: what you've kept since you stopped ${words}, and what it's for.`,
+    'Try a new meeting or group this week.',
+    'Check in with your doctor about medication, mood and sleep.',
+    'Set one goal for work, school or family this month.',
+    'Notice any "I\'ve got this now" thinking. Keep the routines that got you here.',
+  ];
+  let gi = 0, g2 = 0; for (let i=0;i<L;i++) if (!days[i]) set(i, i < 30 ? G[gi++ % G.length] : (g2 % 3 === 2 ? G[(gi++) % G.length] : G2[(g2++) % G2.length]) );
   // support column
   const fmt = p.format === 'online' ? 'Online meeting' : 'Meeting';
   return days.map((d,i) => {
@@ -939,16 +990,17 @@ function relapseRows(p){
 /* ============ stats ============ */
 function stats(){
   const p = S.profile; const cur = p ? (COUNTRIES[p.country]||COUNTRIES.OTHER).cur : '$';
-  if (!p) return {chips:0,streak:0,longest:0,dayNo:0,money:cur+'0',earned:[]};
+  if (!p) return {chips:0,streak:0,longest:0,dayNo:0,len:30,money:cur+'0',earned:[]};
   const t = diff(p.start, today()); let chips = 0, streak = 0, longest = 0, run = 0; const earned = [];
-  for (let i=0;i<30;i++){ const s = S.log[i]?.status; if (s==='sober' && i<=t){ chips++; earned.push(i+1); run++; longest = Math.max(longest,run); } else run = 0; }
-  for (let i=Math.min(t,29); i>=0; i--){ const s = S.log[i]?.status; if (s==='sober') streak++; else if (i===t && !s) continue; else break; }
+  const L = planLen(p);
+  for (let i=0;i<L;i++){ const s = S.log[i]?.status; if (s==='sober' && i<=t){ chips++; earned.push(i+1); run++; longest = Math.max(longest,run); } else run = 0; }
+  for (let i=Math.min(t,L-1); i>=0; i--){ const s = S.log[i]?.status; if (s==='sober') streak++; else if (i===t && !s) continue; else break; }
   const m = Math.round(chips * (p.spend||0) / 7);
-  return {chips,streak,longest,dayNo:t+1,money:cur+m.toLocaleString('en-US'),earned,moneyN:m,cur};
+  return {chips,streak,longest,dayNo:t+1,len:L,money:cur+m.toLocaleString('en-US'),earned,moneyN:m,cur};
 }
 
 /* ============ plan render ============ */
-let selDay = 0, ptab = 'safety', plan = [];
+let selDay = 0, ptab = 'safety', plan = [], page = 0;
 function renderPlan(){
   const el = $('#planL');
   if (!S.profile) {
@@ -958,15 +1010,18 @@ function renderPlan(){
     $('#pbody').innerHTML = `<p class="empty">Your safety steps, local numbers and relapse plan show up here.</p>`;
     return;
   }
-  const p = S.profile; plan = buildPlan(p);
+  const p = S.profile; plan = buildPlan(p); const L = plan.length;
   const t = diff(p.start, today());
-  $('#planTitle').innerHTML = `${esc(p.nick ? p.nick + "'s" : 'Your')} 30 days,<br>one chip at a time.`;
-  if (selDay == null || selDay > 29) selDay = 0;
-  if (renderPlan.first !== false) { selDay = Math.min(Math.max(t,0),29); renderPlan.first = false; }
-  el.innerHTML = `<div class="days">${plan.map((d,i)=>{ const s = S.log[i]?.status;
+  $('#planTitle').innerHTML = `${esc(p.nick ? p.nick + "'s" : 'Your')} ${L===365?'year':L+' days'},<br>one chip at a time.`;
+  if (selDay == null || selDay > L-1) selDay = 0;
+  if (renderPlan.first !== false) { selDay = Math.min(Math.max(t,0),L-1); renderPlan.first = false; }
+  page = Math.floor(selDay/30); const pages = Math.ceil(L/30);
+  el.innerHTML = `${pages>1?`<div class="pager native">${Array.from({length:pages},(_,k)=>`<button data-pg="${k}" class="${k===page?'on':''}">Days ${k*30+1}–${Math.min(L,k*30+30)}</button>`).join('')}</div>`:''}
+    <div class="days">${plan.slice(page*30, page*30+30).map((d,j)=>{ const i = page*30+j, s = S.log[i]?.status;
       return `<button class="dchip k-${d.kind} ${s?'s-'+s:''} ${i>t?'future':''} ${i===t?'today':''} ${i===selDay?'sel':''}" data-i="${i}" aria-label="Day ${i+1}, ${fmtDate(d.date)}"><b>${i+1}</b><span>${fmtDate(d.date,{month:'short',day:'numeric'})}</span></button>`; }).join('')}</div>
     <div class="legend"><span><i style="border-color:#0e2ac5;background:#0e2ac5"></i>Sober, chip earned</span><span><i style="border-color:#eab308;background:#fde68a"></i>Slipped, told someone</span><span><i style="border-color:#f97316;background:#fdba74"></i>Slipped</span><span><i style="border-color:#ff8a3d"></i>High-risk day</span><span><i style="border-color:#8b5cf6"></i>Weekly review</span></div>
     <div class="day" id="dayCard"></div>`;
+  el.querySelectorAll('.pager button').forEach(b => b.onclick = () => { selDay = +b.dataset.pg*30; renderPlan(); });
   el.querySelectorAll('.dchip').forEach(b => b.onclick = () => { selDay = +b.dataset.i; el.querySelectorAll('.dchip').forEach(x=>x.classList.toggle('sel',x===b)); renderDay(); });
   renderDay(); renderTab();
 }
@@ -1003,14 +1058,16 @@ $$('.ptabs button').forEach(b => b.onclick = () => { ptab = b.dataset.t; renderT
 
 /* ============ chips section ============ */
 function renderChips(){
-  const st = stats(), next = [1,7,14,21,30,60,90].find(m=>m>st.chips) || 90;
-  $('#big').innerHTML = [[st.chips,'Chips earned'],[st.streak,'Day streak'],[S.profile?Math.min(Math.max(st.dayNo,0),30):0,'Day of 30'],[st.money,'Money kept']]
+  const st = stats(), next = [1,7,14,21,30,60,90,180,365].find(m=>m>st.chips) || 365;
+  $('#big').innerHTML = [[st.chips,'Chips earned'],[st.streak,'Day streak'],[S.profile?Math.min(Math.max(st.dayNo,0),st.len):0,'Day of '+st.len],[st.money,'Money kept']]
     .map(([b,s])=>`<div class="glass"><b>${esc(b)}</b><span>${s}</span></div>`).join('');
   $('#case').innerHTML = st.earned.length ? st.earned.map((d,i)=>`<i style="animation-delay:${i*.05}s" title="Day ${d}">${d}</i>`).join('') : `<em>${S.profile ? `Your first chip is one sober day away. Next milestone: ${next} ${next===1?'day':'days'}.` : 'Your chips will collect here.'}</em>`;
   const r = $('#dataRow');
   if (!S.profile && !S.user) { r.innerHTML = ''; return; }
+  const shareHtml = st.chips ? `<div class="share" style="width:100%;border:0">${shareRow()}</div>` : '';
   r.innerHTML = `${S.profile?`<button class="ghost" id="cpPlan">${IC.copy}Copy plan as text</button><button class="ghost" data-go="s2">${IC.edit}Edit answers</button>`:''}
-    ${S.user?`<button class="ghost" id="cpBackup">${IC.copy}Copy backup code</button><button class="ghost" id="restore">Restore from code</button><button class="ghost" id="lock2">${IC.lock}Lock</button><button class="ghost warn" id="wipe">${IC.trash}Delete my data</button>`:''}`;
+    ${S.user?`<button class="ghost" id="cpBackup">${IC.copy}Copy backup code</button><button class="ghost" id="restore">Restore from code</button><button class="ghost" id="lock2">${IC.lock}Lock</button><button class="ghost warn" id="wipe">${IC.trash}Delete my data</button>`:''}${shareHtml}`;
+  bindShare(r, () => st.chips);
   r.querySelector('#cpPlan')?.addEventListener('click', () => copyText(planText()));
   r.querySelector('#cpBackup')?.addEventListener('click', () => { const raw = store.get(S.user); if (!raw) return toast('Nothing saved yet'); copyText('GRD1.' + btoa(JSON.stringify({id:S.user, rec:JSON.parse(raw)}))); });
   r.querySelector('#restore')?.addEventListener('click', restoreDlg);
@@ -1019,7 +1076,7 @@ function renderChips(){
     c.querySelector('[data-y]').onclick = () => { store.del(S.user); closeDlg(); lock(); toast('Deleted'); }; c.querySelector('[data-n]').onclick = closeDlg; }));
 }
 function planText(){
-  const p = S.profile; return `My 30-day plan${p.nick?' ('+p.nick+')':''}\n\n` + plan.map((d,i)=>`Day ${i+1}, ${fmtDate(d.date)}: ${d.step}\n   Support: ${d.sup}${d.url?' '+d.url:''}`).join('\n') +
+  const p = S.profile; return `My ${plan.length}-day plan${p.nick?' ('+p.nick+')':''}\n\n` + plan.map((d,i)=>`Day ${i+1}, ${fmtDate(d.date)}: ${d.step}\n   Support: ${d.sup}${d.url?' '+d.url:''}`).join('\n') +
     `\n\nSafety\n` + safetyRows(p).map(r=>`- ${r[0]}: ${r[1]}`).join('\n') + `\n\nNumbers\n` + numberRows(p).map(x=>`- ${x.n}${x.p?': '+x.p:''}${x.u?' '+x.u:''}`).join('\n');
 }
 function restoreDlg(){
@@ -1036,12 +1093,13 @@ function restoreDlg(){
 /* ============ earned chip modal ============ */
 let bigViewer = null;
 function earn(n){
-  const f = FACTS[n-1] || FACTS[FACTS.length-1], st = stats();
+  const f = factFor(n), st = stats();
   $('#cmTitle').textContent = `Day ${n} chip earned`;
   $('#cmTag').textContent = f.k === 'stat' ? 'Real statistic' : 'Did you know';
   $('#cmFact').textContent = (n===1 ? 'Congratulations. ' : '') + f.t;
   $('#cmSrc').textContent = 'Source: ' + f.s;
   $('#cmMoney').textContent = S.profile?.spend ? `You've kept about ${st.money} so far.` : '';
+  $('#cmShare').innerHTML = shareRow(); bindShare($('#cmShare'), () => n);
   $('#chipModal').classList.add('on');
   try { if (!bigViewer) bigViewer = chipViewer($('#bigChip')); bigViewer.set(String(n), n===1?'DAY':'DAYS', theme().b); bigViewer.run(true); } catch {}
 }
@@ -1049,9 +1107,48 @@ const closeModal = () => { $('#chipModal').classList.remove('on'); bigViewer?.ru
 $('#cmClose').onclick = closeModal;
 $('#chipModal').addEventListener('click', e => { if (e.target.id === 'chipModal') closeModal(); });
 
+/* ============ share to stories ============ */
+const PLATS = [['instagram','Instagram','https://www.instagram.com/'],['snapchat','Snapchat','https://www.snapchat.com/'],['tiktok','TikTok','https://www.tiktok.com/upload'],['facebook','Facebook','https://www.facebook.com/'],['more','More…','']];
+const shareRow = () => `<span>Share to your story</span><div class="row2">${PLATS.map(([k,l])=>`<button type="button" data-share="${k}">${l}</button>`).join('')}</div>`;
+const bindShare = (root, getN) => root.querySelectorAll('[data-share]').forEach(b => b.onclick = () => shareStory(getN(), b.dataset.share));
+function storyImage(n){
+  const P = getDynamicColors(theme().b), hx = c => '#' + c.getHexString();
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const g = c.getContext('2d');
+  const bg = g.createRadialGradient(540,860,80,540,860,1300); bg.addColorStop(0,'#ffffff'); bg.addColorStop(.45,hx(P.pastel)); bg.addColorStop(1,hx(P.light)); g.fillStyle = bg; g.fillRect(0,0,1080,1920);
+  const cx = 540, cy = 800, R0 = 330;
+  g.save(); g.shadowColor = 'rgba(10,20,80,.35)'; g.shadowBlur = 80; g.shadowOffsetY = 40;
+  const cg = g.createRadialGradient(cx-90,cy-120,40,cx,cy,R0); cg.addColorStop(0,hx(P.light)); cg.addColorStop(.6,hx(P.medium)); cg.addColorStop(1,hx(P.deep));
+  g.fillStyle = cg; g.beginPath(); g.arc(cx,cy,R0,0,7); g.fill(); g.restore();
+  g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 22; g.beginPath(); g.arc(cx,cy,R0-24,0,7); g.stroke();
+  g.lineWidth = 4; [R0-70,R0-150].forEach(r=>{ g.beginPath(); g.arc(cx,cy,r,0,7); g.stroke(); });
+  g.fillStyle = 'rgba(255,255,255,.85)'; g.font = '700 30px Raleway, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const txt = 'ONE DAY AT A TIME  •  ONE DAY AT A TIME  •  '; for (let i=0;i<txt.length;i++){ const a = i/txt.length*Math.PI*2 - Math.PI/2; g.save(); g.translate(cx+Math.cos(a)*(R0-110), cy+Math.sin(a)*(R0-110)); g.rotate(a+Math.PI/2); g.fillText(txt[i],0,0); g.restore(); }
+  g.fillStyle = '#fff'; g.font = `700 ${String(n).length>2?150:190}px Raleway, sans-serif`; g.fillText(String(n), cx, cy-14);
+  g.font = '700 44px "JetBrains Mono", monospace'; g.fillText(n===1?'DAY':'DAYS', cx, cy+110);
+  g.fillStyle = '#0a0a0a'; g.font = '500 150px Raleway, sans-serif'; g.fillText(`Day ${n}.`, cx, 1330);
+  g.font = '500 76px Raleway, sans-serif'; g.fillStyle = '#262626'; g.fillText(n===1 ? 'The first one is won.' : 'Another day won.', cx, 1450);
+  g.font = '500 34px "JetBrains Mono", monospace'; g.fillStyle = '#525252'; g.fillText('ONE DAY AT A TIME', cx, 1540);
+  g.font = '900 52px "Space Grotesk", sans-serif'; g.fillStyle = '#0a0a0a'; g.fillText('DAY WON', cx, 1760);
+  if (location.protocol.startsWith('http')) { g.font = '500 30px "JetBrains Mono", monospace'; g.fillStyle = '#737373'; g.fillText(location.host, cx, 1820); }
+  return new Promise(r => c.toBlob(r, 'image/png'));
+}
+async function shareStory(n, plat){
+  if (!n) return;
+  const blob = await storyImage(n); const file = new File([blob], `day-won-${n}.png`, {type:'image/png'});
+  const name = (PLATS.find(x=>x[0]===plat)||[])[1] || 'your app';
+  const text = `Day ${n}. ${n===1?'The first one is won.':'Another day won.'}`;
+  if (navigator.canShare?.({files:[file]})) {
+    try { await navigator.share({files:[file], text}); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try { const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u), 5000); } catch {}
+  const link = (PLATS.find(x=>x[0]===plat)||[])[2];
+  toast(plat === 'more' ? 'Story image saved. Post it anywhere.' : `Story image saved. In ${name}, add it to your story from your camera roll.`);
+  if (link) { const a = document.createElement('a'); a.href = link; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+}
+
 /* ============ footer ============ */
 function renderFooter(){
-  const words = ['Less noise','More ground','One day at a time','Earn your chip'];
+  const words = ['Less noise','Day won','One day at a time','Earn your chip'];
   const seq = words.map(w=>`<span>${w}</span>`).join('');
   $('#track').innerHTML = seq + seq;
   const p = S.profile, C = p ? C_(p) : COUNTRIES.US;
@@ -1111,7 +1208,7 @@ function computeProgress(){ pQueued = false;
   const secs = ['#s1','#s2','#s3','#s4'].map(s=>$(s)); const tops = secs.map(s=>s.offsetTop); tops.push(tops[3] + secs[3].offsetHeight);
   const y = scrollY, vh = innerHeight || 1; let pr = 4 + (y - tops[4]) / vh;
   for (let i=0;i<4;i++) if (y < tops[i+1]) { pr = i + (y - tops[i]) / Math.max(1, tops[i+1]-tops[i]); break; }
-  control.progress = Math.max(0, pr); applyBg(); }
+  control.progress = Math.max(0, pr); applyBg(); $('header').classList.toggle('scrolled', y > 20); }
 const queueP = () => { if (!pQueued) { pQueued = true; requestAnimationFrame(computeProgress); } };
 addEventListener('scroll', queueP, {passive:true}); addEventListener('resize', queueP);
 
@@ -1174,7 +1271,7 @@ function createScene(ballColor, canvas, container, onReady){
   const camera = new THREE.PerspectiveCamera(38, container.clientWidth/container.clientHeight, .1, 100);
   camera.position.set(0,0,11);
   const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(container.clientWidth, container.clientHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.75)); renderer.setSize(container.clientWidth, container.clientHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -1190,7 +1287,7 @@ function createScene(ballColor, canvas, container, onReady){
   let viewportWidth = 10, viewportHeight = 6;
   const updateFrustumBounds = () => { const fovRad = THREE.MathUtils.degToRad(camera.fov); viewportHeight = 2*Math.tan(fovRad/2)*camera.position.z; viewportWidth = viewportHeight*(container.clientWidth/container.clientHeight); };
   updateFrustumBounds();
-  const isMobile = innerWidth < 768; const ballCount = isMobile ? 54 : 96;
+  const isMobile = innerWidth < 768; const ballCount = isMobile ? 54 : 96; const heroCount = Math.ceil(ballCount/3);
 
   const palette = getDynamicColors(ballColor);
   const palHero = palette, palLime = getDynamicColors('#E1FC03'), palPink = getDynamicColors('#FFC5C2');
@@ -1221,7 +1318,7 @@ function createScene(ballColor, canvas, container, onReady){
     balls.push({ id:i, radius, mass, position:new THREE.Vector3(), velocity:new THREE.Vector3(), meshGroup:group, sphere:mesh, mats:[edge,face], role, isGlass, visualScale:radius,
       shapeTarget:new THREE.Vector3(), fall:.0017 + Math.random()*.0016,
       axis:new THREE.Vector3(1,(Math.random()-.5)*.7,(Math.random()-.5)*.3).normalize(), flip:Math.random()*Math.PI*2, sign,
-      baseFlip:(.03 + Math.random()*.06)*sign, flipVel:0, tilt:(Math.random()-.5)*.6 });
+      baseFlip:(.025 + Math.random()*.04)*sign, flipVel:0, tilt:(Math.random()-.5)*.6, active:i < heroCount });
   }
   const meanRadius = balls.reduce((s,b)=>s+b.radius,0)/balls.length; let shapeScale = 1;
 
@@ -1234,7 +1331,10 @@ function createScene(ballColor, canvas, container, onReady){
   };
   assignHeartTargets();
 
-  const scatterTop = (withVel) => { for (const b of balls){
+  const park = b => { b.active = false; b.meshGroup.visible = false; b.position.set(0, viewportHeight*4, 0); b.velocity.set(0,0,0); b.meshGroup.position.copy(b.position); };
+  const dropIn = (b, spread) => { b.active = true; b.meshGroup.visible = true; b.position.set((Math.random()-.5)*viewportWidth*.95, viewportHeight/2 + b.radius + .3 + Math.random()*spread, (Math.random()-.5)*3); b.velocity.set(0,-.015,0); b.meshGroup.position.copy(b.position); };
+  balls.forEach(b => { if (!b.active) park(b); });
+  const scatterTop = (withVel) => { for (const b of balls){ if (!b.active) continue;
     b.position.set((Math.random()-.5)*viewportWidth*.95, viewportHeight/2 + b.radius + .4 + Math.random()*viewportHeight*1.3, (Math.random()-.5)*3);
     b.meshGroup.position.copy(b.position); b.velocity.set(0, withVel ? -(.03 + Math.random()*.05) : 0, 0); } };
   scatterTop(false);
@@ -1275,7 +1375,9 @@ function createScene(ballColor, canvas, container, onReady){
     const floorY = -viewportHeight/2 + .05, topY = viewportHeight/2;
     const rain = heroF > .5;
 
+    if (heroF < .6) for (const b of balls) if (!b.active) dropIn(b, viewportHeight*.9);
     for (const b of balls){
+      if (!b.active) continue;
       if (heroF > .01) {
         b.velocity.y -= b.fall * heroF * lerp(1.8,1,entranceT);
         b.velocity.x += Math.sin(time*.8 + b.id*1.7) * .0009 * heroF;
@@ -1289,9 +1391,10 @@ function createScene(ballColor, canvas, container, onReady){
         diffVec.subVectors(b.position, mouseWorld3D); const rawDist = diffVec.length(); const down = mousePos.isDown;
         const R = down ? params.mouseRepelRadius*1.4 : params.mouseRepelRadius, F = down ? params.mouseRepelForce*1.7 : params.mouseRepelForce;
         if (rawDist < R && rawDist > .0001) { const ratio = rawDist/R; const sf = 1 - ratio*ratio*(3-2*ratio); const push = sf*F*(1+mouseSpeed*3.2);
-          diffVec.normalize(); diffVec.z *= .12; diffVec.normalize(); b.velocity.addScaledVector(diffVec,push); b.flipVel += push*.4*b.sign; }
+          diffVec.normalize(); diffVec.z *= .12; diffVec.normalize(); b.velocity.addScaledVector(diffVec,push); b.flipVel += push*.12*b.sign; }
       }
       b.velocity.multiplyScalar(damping); b.position.addScaledVector(b.velocity,1);
+      if (rain && b.position.y < floorY - b.radius - .4 && b.id >= heroCount && heroF > .9) { park(b); continue; }
       if (rain && b.position.y < floorY - b.radius - .4) { b.position.set((Math.random()-.5)*viewportWidth*.95, topY + b.radius + .3 + Math.random()*1.6, (Math.random()-.5)*3); b.velocity.set(0,-.015,0); b.meshGroup.position.copy(b.position); }
       const c = b.isGlass ? curPal.glass : curPal[b.role];
       const op = flyF > .001 ? 1 - smoothstep(camZ-2.6, camZ-.3, b.position.z) : 1;
@@ -1299,27 +1402,27 @@ function createScene(ballColor, canvas, container, onReady){
       const targetVis = b.radius * (1 - (1-shapeScale)*shapeF); b.visualScale += (targetVis-b.visualScale)*.12; b.sphere.scale.setScalar(b.visualScale);
       // flipping
       const spinTarget = b.baseFlip * (.25 + .75*heroF) * (1-shapeF) + flyF*.22*b.sign;
-      b.flipVel += (spinTarget - b.flipVel) * .035 + b.velocity.length()*.04*dropF*b.sign;
-      b.flipVel = Math.max(-.35, Math.min(.35, b.flipVel));
+      b.flipVel += (spinTarget - b.flipVel) * .05 + Math.min(.004, b.velocity.length()*.02)*dropF*b.sign;
+      b.flipVel = Math.max(-.2, Math.min(.2, b.flipVel));
       if (shapeF > .01) { const near = Math.round(b.flip/Math.PI)*Math.PI; b.flip = lerp(b.flip, near, .08*shapeF); b.flipVel *= 1 - .2*shapeF; }
       b.flip += b.flipVel;
     }
 
-    const collideScale = .28 * (1 - .93*shapeF) * (1 - flyF);
+    const collideScale = .28 * (1 - .93*shapeF) * (1 - flyF) * (1 - .55*heroF);
+    const act = balls.filter(b => b.active);
     if (collideScale > .001) for (let step=0; step<4; step++){
-      for (let i=0;i<balls.length;i++) for (let j=i+1;j<balls.length;j++){
-        const b1 = balls[i], b2 = balls[j]; collideDiff.subVectors(b2.position,b1.position); const dist = collideDiff.length(); const minDist = b1.visualScale + b2.visualScale;
+      for (let i=0;i<act.length;i++) for (let j=i+1;j<act.length;j++){
+        const b1 = act[i], b2 = act[j]; collideDiff.subVectors(b2.position,b1.position); const dist = collideDiff.length(); const minDist = b1.visualScale + b2.visualScale;
         if (dist < minDist && dist > .001) { const overlap = minDist - dist; collideDiff.multiplyScalar(1/dist); const tm = b1.mass + b2.mass;
           b1.position.addScaledVector(collideDiff, -overlap*(b2.mass/tm)*collideScale); b2.position.addScaledVector(collideDiff, overlap*(b1.mass/tm)*collideScale);
           relVel.subVectors(b2.velocity,b1.velocity); const van = relVel.dot(collideDiff);
-          if (van < -.0001) { const imp = -(1+params.bounciness)*van/(1/b1.mass + 1/b2.mass); b1.velocity.addScaledVector(collideDiff,-imp/b1.mass); b2.velocity.addScaledVector(collideDiff,imp/b2.mass);
-            b1.flipVel -= imp*.3*b1.sign/b1.mass*.01; b2.flipVel += imp*.3*b2.sign/b2.mass*.01; } }
+          if (van < -.0001) { const imp = -(1+params.bounciness)*van/(1/b1.mass + 1/b2.mass); b1.velocity.addScaledVector(collideDiff,-imp/b1.mass); b2.velocity.addScaledVector(collideDiff,imp/b2.mass); } }
       }
     }
 
     const xBound = viewportWidth/2 - .2, zBound = 2, restitution = .30 + .35*dropF;
     const contain = flyF < .5, zContain = flyF < .02, floorOn = !rain;
-    for (const b of balls){
+    for (const b of act){
       const r = b.visualScale;
       if (contain) {
         if (b.position.x < -xBound - r) { b.position.x = -xBound - r; b.velocity.x *= params.rebound; }
@@ -1328,7 +1431,7 @@ function createScene(ballColor, canvas, container, onReady){
           if (dropF > .3) { b.velocity.x *= .86; b.velocity.z *= .86; b.flipVel *= .8; } }
       }
       if (zContain) { if (b.position.z < -zBound) { b.position.z = -zBound; b.velocity.z *= params.rebound; } else if (b.position.z > zBound) { b.position.z = zBound; b.velocity.z *= params.rebound; } }
-      qFlip.setFromAxisAngle(b.axis, b.flip); qTilt.setFromAxisAngle(Y, b.tilt*(1-shapeF) + Math.sin(time*.3 + b.id)*.15);
+      qFlip.setFromAxisAngle(b.axis, b.flip); qTilt.setFromAxisAngle(Y, b.tilt*(1-shapeF) + Math.sin(time*.3 + b.id)*.12*(1-shapeF));
       b.meshGroup.quaternion.copy(qTilt).multiply(qFlip); b.meshGroup.position.copy(b.position);
     }
     renderer.render(sceneT,camera);
@@ -1363,7 +1466,7 @@ requestAnimationFrame(loaderTick);
 
 /* ============ boot ============ */
 let miniViewer = null;
-renderThemes(); renderAll(); applyBg(true);
+renderThemes(); renderAll(); applyBg(true); initGoogle();
 await Promise.race([Promise.all([document.fonts.load('700 100px Raleway'), document.fonts.load('700 32px "JetBrains Mono"')]), new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
 try { scene = createScene(theme().b, $('#gl'), $('#stage'), () => { ready = true; }); } catch (e) { ready = true; }
 try { miniViewer = chipViewer($('#miniChip')); miniViewer.set('24','HOURS',theme().b); } catch {}
