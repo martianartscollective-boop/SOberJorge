@@ -69,10 +69,13 @@ export const token = () => crypto.randomUUID().replace(/-/g, '');
 export const validEmail = (e) => typeof e === 'string' && e.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 export const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
+// The logo coin, served from the site (it follows the admin logo settings).
+const LOGO_URL = `${(process.env.SITE_URL || 'https://www.daywon.space').replace(/\/$/, '')}/api/icon?n=192`;
+
 // Plain, discreet email layout: nothing in the subject or preview says what the reminder is about.
 export const layout = (title, bodyHtml) => `<!DOCTYPE html><html><body style="margin:0;background:#eef2ff;font-family:Helvetica,Arial,sans-serif;color:#1a1a1a">
 <div style="max-width:480px;margin:0 auto;padding:40px 24px">
-<div style="font-weight:900;letter-spacing:4px;font-size:14px;margin-bottom:28px">DAY WON</div>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin-bottom:28px"><tr><td style="padding-right:10px;vertical-align:middle"><img src="${LOGO_URL}" width="36" height="36" alt="" style="display:block;border:0;border-radius:50%"></td><td style="font-weight:900;letter-spacing:4px;font-size:14px;vertical-align:middle">DAY WON</td></tr></table>
 <div style="background:#fff;border-radius:20px;padding:28px">
 <h1 style="font-size:22px;font-weight:600;margin:0 0 12px">${title}</h1>${bodyHtml}</div></div></body></html>`;
 

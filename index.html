@@ -39,7 +39,7 @@ a{color:inherit}
 svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 #bg{position:fixed;inset:0;z-index:-10;background:radial-gradient(circle at center,#fff 0%,#ecefff 35%,#c2d1ff 100%);transition:background 1.2s cubic-bezier(.65,0,.35,1)}
-#stage{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity .6s ease}
+#stage{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:0;pointer-events:none;transition:opacity .6s ease}
 #stage.calm,#stage.off{opacity:0}
 #stage canvas{width:100%;height:100%;display:block;pointer-events:none}
 
@@ -76,7 +76,9 @@ header nav a{text-decoration:none;transition:opacity .3s}header nav a:hover{opac
 header nav a.on{opacity:1}
 @media(max-width:767px){
   header,header.scrolled{height:auto;flex-wrap:wrap;padding:10px 16px 0;row-gap:8px}
-  header .mark{order:1;min-height:44px}header .hr{order:2}
+  header .mark{order:1;min-height:44px}header .hr{order:2;gap:6px;flex-wrap:nowrap}
+  header .pill{padding-left:12px;gap:8px;font-size:12px;white-space:nowrap;max-width:9.5em;overflow:hidden}
+  header .gbtn{width:38px;height:38px}
   header nav{display:flex;order:3;flex:0 0 calc(100% + 32px);margin:0 -16px;gap:0;background:#fff;border-top:1px solid #edf0f7;box-shadow:0 10px 22px -16px rgba(14,42,197,.45)}
   header nav a{flex:1 1 auto;text-align:center;padding:12px 4px 11px;font:600 13px var(--font-raleway);color:#525252;white-space:nowrap;border-bottom:2px solid transparent}
   header nav a.on{color:var(--ink);border-bottom-color:var(--ink)}
@@ -135,7 +137,7 @@ html.locked,html.locked body{overflow:hidden}
 @media(min-width:768px){.onbHead .h2{font-size:clamp(56px,5.2vw,76px)}}.onbHead .p{margin-top:18px}
 .onbTime{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:8px 14px;border-radius:99px;background:#fff;font:600 13px var(--font-raleway);color:var(--ink);box-shadow:0 8px 20px -12px rgba(14,42,197,.4)}
 .onbTime i{width:8px;height:8px;border-radius:50%;background:#22c55e}
-.onbLinks{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px}
+.onbLinks{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:10px}
 #onb #quiz{opacity:1;transform:none;filter:none}
 @media(min-width:768px){#onb{padding:130px 48px 70px}}
 @media(min-width:1024px){.onbIn{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:60px;align-items:start}}
@@ -363,6 +365,32 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
 .toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,30px);opacity:0;background:#0a0a0a;color:#fff;padding:12px 18px;border-radius:99px;font:600 13px var(--font-raleway);transition:all .5s var(--ease);pointer-events:none;max-width:calc(100% - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* phones: no live blur over the moving chips (it flickers on iPhone); solid frosted panels instead */
+@media(max-width:767px),(pointer:coarse){
+  .glass,.stat>div{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.84)}
+  .stat{background:rgba(255,255,255,.6)}
+  header,header.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.94)}
+  .gbtn,.pill{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.7)}
+}
+/* start page: only "Get help now" in the bar */
+html.locked header nav a:not([data-go=help]){display:none}
+html.locked header nav a[data-go=help]{flex:1 1 100%;color:var(--ink);font-weight:700}
+.startBtn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:600 12px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;padding:12px 18px;min-height:44px}
+.startBtn svg{width:14px;height:14px}
+.onbRes{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;min-height:54px;margin-top:20px;border-radius:99px;border:2px solid var(--ink);background:#fff;font:700 16px var(--font-raleway);color:var(--ink)}
+.onbRes svg{width:18px;height:18px}
+.rem{margin:4px 0 2px}
+.rem input{width:20px;height:20px}
+.langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 6px}
+.langs button{min-height:46px;border-radius:14px;border:1px solid #e5e7f0;background:#fff;font:600 14px var(--font-raleway);text-align:left;padding:0 14px}
+.langs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#langBtn{font:700 10px var(--font-mono);letter-spacing:.04em;position:relative}
+#langBtn b{position:absolute;bottom:-4px;right:-4px;background:var(--ink);color:#fff;border-radius:99px;padding:1px 4px;font:700 8px var(--font-mono);text-transform:uppercase}
+.goog-te-banner-frame,body>.skiptranslate,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}
+body{top:0!important}
+.xl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(0,0,0,.06)}
+.xl small{font:500 12px/1.4 var(--font-raleway);color:#525252}
+.day textarea{min-height:150px}
 /* first-screen help */
 .sos{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;text-shadow:none;max-width:34rem}
 .sos>b{flex-basis:100%;font:10px var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:#404040;margin:0 0 2px 2px}
@@ -448,7 +476,7 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
 </div>
 
 <header>
-  <a class="mark" href="#top" data-go="s1" aria-label="Day Won">DAY W<span class="o" aria-hidden="true"><b>1</b></span>N</a>
+  <a class="mark" href="#top" data-go="s1" aria-label="Day Won" translate="no">DAY W<span class="o" aria-hidden="true"><b>1</b></span>N</a>
   <nav>
     <a href="#story" data-go="s2">Your story</a>
     <a href="#plan" data-go="s3">Your plan</a>
@@ -456,6 +484,7 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
     <a href="#help" data-go="help">Get help now</a>
   </nav>
   <div class="hr">
+    <button class="gbtn" id="langBtn" aria-label="Language" translate="no"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><b id="langCode" hidden></b></button>
     <button class="gbtn" id="openDrawer" aria-label="Studio controls">
       <svg class="i" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
     </button>
@@ -466,11 +495,12 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
 <div id="onb" aria-label="Start here">
   <div class="onbIn">
     <div class="onbHead">
-      <div class="label">[ Start here ]</div>
+      <button class="startBtn" id="onbStart" type="button">[ Start here ]<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button>
       <h2 class="h2" id="onbH">Get your steps<br>right now.</h2>
       <p class="p">Answer a few questions and your plan appears right away: meetings and helplines near you, and one step for each day. Nothing leaves this device. You can save it with a private account at the end.</p>
       <span class="onbTime"><i></i>Takes 3–5 minutes</span>
-      <div class="onbLinks"><button class="link" id="onbSkip" type="button">I just want to check out resources</button><button class="link" id="onbSign" type="button">I already have an account</button></div>
+      <button class="onbRes" id="onbSkip" type="button">I just want to check out resources<svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+      <div class="onbLinks"><button class="link" id="onbSign" type="button">I already have an account</button><button class="link" id="onbLang" type="button">Language</button></div>
       <div class="sos sosBox" style="margin-top:22px"></div>
     </div>
     <div id="onbSlot"></div>
@@ -530,6 +560,7 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
         <button data-t="apps" title="Block your apps">Apps</button>
       </div>
       <div class="pbody native" id="pbody"></div>
+      <div class="xl" id="xlRow" hidden><button class="ghost" id="xlBtn" type="button">Download my plan (.xlsx)</button><small>Open it in Excel, or upload it to Google Sheets.</small></div>
     </div>
   </div>
 </section>
@@ -834,10 +865,11 @@ function renderAuth(){
       ${gPending ? `<input type="hidden" name="u" value="${esc(gPending.uname)}">` : `<label class="f"><span>Username (any name, not your real one)</span><input name="u" autocomplete="username" required minlength="3" maxlength="40"></label>`}
       <label class="f"><span>Password</span><input name="p" type="password" autocomplete="${c?'new-password':'current-password'}" required minlength="6"></label>
       ${c ? `<label class="f"><span>Confirm password</span><input name="p2" type="password" autocomplete="new-password" required></label>` : ''}
+      <label class="check rem"><input type="checkbox" name="remember"> Keep me signed in on this device</label>
       <p class="msg" id="authMsg"></p>
       <button class="cta" type="submit">${c?'Create private account':'Unlock my plan'}<span class="orb">${IC.chev}</span></button>
     </form>
-    <p class="fine">Saved only in this browser, locked with your password. No email, no real name. If you forget the password, the plan can't be recovered.</p>`;
+    <p class="fine">Saved only in this browser, locked with your password. No email, no real name. If you forget the password, the plan can't be recovered. "Keep me signed in" is for a phone or computer that's only yours: Lock or Quick exit turns it off.</p>`;
   el.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { authMode = b.dataset.m; renderAuth(); });
   el.querySelector('#gBtn')?.addEventListener('click', google);
   const gw = el.querySelector('#gWrap'); if (gw) try { window.google.accounts.id.renderButton(gw, {theme:'outline', size:'large', shape:'pill', text:'continue_with', width:Math.min(336, el.clientWidth - 44)}); } catch {}
@@ -863,7 +895,9 @@ function renderAuth(){
         Object.assign(S, {user:id, key, salt, profile:data.profile, log:data.log||{}, history:data.history||[], meta:{...freshMeta(), ...(data.meta||{})}});
         if (data.theme && data.theme !== S.theme) setTheme(data.theme, false);
       }
-      S.guest = false; gPending = null; afterAuth();
+      S.guest = false; gPending = null;
+      if (f.get('remember')) remember(); else forget();
+      afterAuth();
     } catch (err) { msg.className = 'msg'; msg.textContent = err.message; btn.disabled = false; }
   };
 }
@@ -885,7 +919,7 @@ async function onGoogle(r){
 }
 function afterAuth(){ closeOnb(); renderAll(); if (S.user) recordVisit();
   if (S.user && S.profile && CFG.dailyCheckin && S.meta.checkin !== today()) showToday(); else go(S.profile ? 's3' : 's2'); }
-function lock(){ closeToday(true); Object.assign(S,{user:null,key:null,salt:null,guest:false,profile:null,log:{},history:[],meta:freshMeta()}); authMode='signin'; renderAll(); }
+function lock(){ forget(); closeToday(true); Object.assign(S,{user:null,key:null,salt:null,guest:false,profile:null,log:{},history:[],meta:freshMeta()}); authMode='signin'; renderAll(); }
 
 /* quick exit */
 const quickExit = () => { lock(); $('#cover').classList.add('on'); document.title = 'Reading list'; closeModal(); closeDlg(); };
@@ -924,7 +958,7 @@ function renderQuiz(){
       <div class="q"><span>How often, lately?</span>${OPT('freq',[['daily','Every day'],['most','Most days'],['weekends','Weekends'],['binges','In binges']])}</div>
       <div class="q"><span>On a day you use, how many hours does it take, using and getting over it?</span>${OPT('hours',[['1','About 1'],['2','2–3'],['5','4–6'],['8','Most of the day']])}</div>
       <div class="q" id="qDrinks"><span>Drinks in a typical week <em>(one drink = a beer, a glass of wine or a shot)</em></span>${OPT('drinks',[['lt7','Under 7'],['7','7–14'],['15','15–25'],['25','More than 25']])}</div>
-      <label class="f"><span>Day 1 of your plan (your sober date)</span><input type="date" name="start"></label>
+      <label class="f"><span>Day 1 of your plan (your sober date). Already sober? Pick the day you stopped and you'll get a chip for every day since.</span><input type="date" name="start"></label>
       <div class="q"><span>How long a plan?</span>${OPT('length',LENGTHS)}</div>
     </div>
     <div class="qstep">
@@ -949,7 +983,7 @@ function renderQuiz(){
     <div class="qnav"><button type="button" class="ghost" id="qBack">Back</button><button type="submit" class="cta" id="qNext">Next<span class="orb">${IC.chev}</span></button></div>
     </form>`;
   const f = el.querySelector('#qForm');
-  const p0 = S.profile || {country:'US',age:'26',addictions:[],years:'1to3',freq:'most',start:today(),length:'30',support:[],treatment:'never',attempts:'first',mental:[],triggers:[],riskTime:[],style:'both',format:'both'};
+  const p0 = S.profile || {country:'US',age:'26',addictions:[],years:'1to3',freq:'most',start:today(),length:'30',hours:'2',support:[],treatment:'never',attempts:'first',mental:[],triggers:[],riskTime:[],style:'both',format:'both'};
   const p = {length:'30', ...p0};
   ['nick','country','postal','region','city','start','supportName','spend','otherApps'].forEach(k => { if (p[k] != null && f[k]) f[k].value = p[k]; });
   el.querySelectorAll('.opts').forEach(o => {
@@ -978,7 +1012,12 @@ function renderQuiz(){
     if (qStep === 1 && !data.start) return el.querySelector('#qMsg').textContent = 'Choose your Day 1.';
     if (qStep < STEPS-1) { qStep++; show(); return; }
     const changedStart = S.profile && S.profile.start !== data.start, first = !S.profile;
+    const back = Math.max(0, diff(data.start, today()));
+    if (back > 0 && back >= planLen(data) - 6) data.length = (LENGTHS.map(x => +x[0]).find(v => v > back + 6) || 365) + '';
     S.profile = data; if (changedStart) S.log = {};
+    let added = 0;
+    if (back > 0 && (first || changedStart)) for (let i = 0; i < Math.min(back, planLen(data)); i++) if (!S.log[i]?.status) { S.log[i] = {...(S.log[i]||{}), status:'sober', auto:1}; added++; }
+    if (added) setTimeout(() => toast(`You've been sober ${added} ${added === 1 ? 'day' : 'days'}. ${added} ${added === 1 ? 'chip' : 'chips'} added.`), 3400);
     if (first) S.meta.checkin = today();
     if (!S.user) S.guest = true;
     closeOnb(); save(); renderAll(); toast(S.user ? `Your ${planLen(data)}-day plan is ready` : `Your plan is ready. Save it with a private account at the bottom of the page.`);
@@ -1206,7 +1245,7 @@ function renderDay(){
     <label class="check"><input type="checkbox" id="dDone" ${L.done?'checked':''}> I did today's step</label>
     ${open ? `<div class="seg" id="dSeg">${[['sober','Sober today'],['told','Slipped, told someone'],['slip','Slipped']].map(([v,l])=>`<button data-s="${v}" class="${L.status===v?'on':''}">${l}</button>`).join('')}</div>`
            : `<p class="fine">This chip unlocks on ${esc(fmtDate(d.date,{month:'long',day:'numeric'}))}.</p>`}
-    <label class="f" style="margin-top:8px"><span>Triggers and notes</span><textarea id="dNotes" maxlength="2000" class="native">${esc(L.notes||'')}</textarea></label>`;
+    <label class="f" style="margin-top:8px"><span>Triggers and notes</span><textarea id="dNotes" maxlength="2000" class="native" translate="no" placeholder="${esc(NOTE_EX)}">${esc(L.notes||'')}</textarea></label>`;
   const upd = (k,v) => { S.log[i] = {...(S.log[i]||{}), [k]:v}; save(); };
   c.querySelector('#dDone').onchange = e => upd('done', e.target.checked);
   c.querySelector('#dNotes').oninput = e => upd('notes', e.target.value);
@@ -1232,6 +1271,7 @@ function startOver(i, v){
   });
 }
 function renderTab(){
+  $('#xlRow').hidden = !S.profile;
   if (ptab === 'apps' && !CFG.appBlocker) ptab = 'safety';
   $$('.ptabs button').forEach(b=>{ b.classList.toggle('on',b.dataset.t===ptab); if (b.dataset.t === 'apps') b.hidden = !CFG.appBlocker; });
   if (!S.profile) return;
@@ -1257,10 +1297,11 @@ function renderChips(){
   const r = $('#dataRow');
   if (!S.profile && !S.user) { r.innerHTML = ''; return; }
   const shareHtml = st.chips ? `<div class="share" style="width:100%;border:0">${shareRow()}</div>` : '';
-  r.innerHTML = `${S.profile?`<button class="ghost" id="cpPlan">${IC.copy}Copy plan as text</button><button class="ghost" data-go="s2">${IC.edit}Edit answers</button>`:''}
+  r.innerHTML = `${S.profile?`<button class="ghost" id="xlBtn2">Download plan (.xlsx)</button><button class="ghost" id="cpPlan">${IC.copy}Copy plan as text</button><button class="ghost" data-go="s2">${IC.edit}Edit answers</button>`:''}
     <button class="ghost" id="remind">${IC.bell}Daily reminder</button>${S.user?`<button class="ghost" id="cpBackup">${IC.copy}Copy backup code</button><button class="ghost" id="restore">Restore from code</button><button class="ghost" id="lock2">${IC.lock}Lock</button><button class="ghost warn" id="wipe">${IC.trash}Delete my data</button>`:''}${shareHtml}`;
   bindShare(r, () => st.chips);
   r.querySelector('#cpPlan')?.addEventListener('click', () => copyText(planText()));
+  r.querySelector('#xlBtn2')?.addEventListener('click', downloadXlsx);
   r.querySelector('#cpBackup')?.addEventListener('click', () => { const raw = store.get(S.user); if (!raw) return toast('Nothing saved yet'); copyText('GRD1.' + btoa(JSON.stringify({id:S.user, rec:JSON.parse(raw)}))); });
   r.querySelector('#restore')?.addEventListener('click', restoreDlg);
   r.querySelector('#remind')?.addEventListener('click', reminderDlg);
@@ -1412,6 +1453,8 @@ function closeOnb(){
   $('#onb').classList.remove('on'); document.documentElement.classList.remove('locked'); calmCheck(); smooth.sync();
 }
 $('#onbSkip').onclick = () => { closeOnb(); go('help'); };
+$('#onbStart').onclick = () => { const q = $('#quiz'), o = $('#onb'); o.scrollTo({top: Math.max(0, q.getBoundingClientRect().top + o.scrollTop - (innerWidth < 768 ? 120 : 110)), behavior:'smooth'}); setTimeout(() => q.querySelector('input[name=nick]')?.focus({preventScroll:true}), 650); };
+$('#onbLang').onclick = () => langDlg();
 $('#onbSign').onclick = () => { closeOnb(); authMode = 'signin'; renderAuth(); go('s5'); setTimeout(() => $('#authForm input[name=u]')?.focus({preventScroll:true}), 900); };
 
 /* ============ "what you get back" calculator ============ */
@@ -1421,7 +1464,7 @@ const LIFE_SRC = {
   opioids:'Sordo et al., BMJ, 2017: review of 19 studies, 122,885 people',
 };
 function calc(p){
-  const cur = C_(p).cur, wk = +p.spend || 0, hrs = {'1':1,'2':2.5,'5':5,'8':8}[p.hours] || 0;
+  const cur = C_(p).cur, wk = +p.spend || 0, hrs = {'1':1,'2':2.5,'5':5,'8':8}[p.hours] || 2.5;
   const perWeek = {daily:7, most:5, weekends:2, binges:1.5}[p.freq] || 5;
   const o = {cur, wk, year:Math.round(wk*52), five:Math.round(wk*52*5), hrs, perWeek, daysYear:Math.round(hrs*perWeek*52/24), life:[]};
   if (has(p,'alcohol')) {
@@ -1627,6 +1670,166 @@ async function shareReel(n, plat){
   });
 }
 
+/* ============ notes: grey examples that vanish when typing ============ */
+const NOTE_EX = 'For example:\n1. Got paid, cash in my pocket\n2. Argument with someone close\n3. Home alone and bored at night\n4. Drove past the old spot\n5. Stressed after work\n6. Saw it on my phone\n7. Couldn\'t sleep\n8. Felt like I\'d earned it\n9. Someone offered\n10. Craving at 9pm, called my sponsor and it passed';
+
+/* ============ stay signed in (this device only) ============
+   The password-derived key is kept in IndexedDB as a non-extractable CryptoKey: the page can use it, but can't read it out. */
+const idb = (() => { let dbp;
+  const open = () => dbp ||= new Promise((res, rej) => { const r = indexedDB.open('daywon', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const run = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => { const t = db.transaction('kv', mode); const q = fn(t.objectStore('kv')); t.oncomplete = () => res(q?.result); t.onerror = () => rej(t.error); }); };
+  return { get:k => run('readonly', s => s.get(k)), set:(k,v) => run('readwrite', s => s.put(v,k)), del:k => run('readwrite', s => s.delete(k)) }; })();
+function remember(){ if (S.user && S.key) idb.set('session', {id:S.user, key:S.key}).catch(() => toast("This browser can't keep you signed in.")); }
+function forget(){ try { idb.del('session').catch(() => {}); } catch {} }
+async function restoreSession(){
+  const ses = await Promise.race([idb.get('session'), new Promise(r => setTimeout(() => r(null), 1200))]);
+  if (!ses?.id || !ses.key) return;
+  const raw = store.get(ses.id); if (!raw) return forget();
+  const rec = JSON.parse(raw); let data; try { data = await unseal(ses.key, rec); } catch { return forget(); }
+  Object.assign(S, {user:ses.id, key:ses.key, salt:unb64(rec.salt), guest:false, profile:data.profile, log:data.log||{}, history:data.history||[], meta:{...freshMeta(), ...(data.meta||{})}});
+  if (data.theme && data.theme !== S.theme) setTheme(data.theme, false);
+  renderAll(); recordVisit();
+  if (S.profile && CFG.dailyCheckin && S.meta.checkin !== today()) showToday();
+}
+
+/* ============ download the plan as an Excel file (.xlsx, built here with no library) ============ */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zip(files){ // files: [[name, string]], stored without compression
+  const parts = [], central = []; let off = 0;
+  const u16 = v => [v & 255, (v >>> 8) & 255], u32 = v => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+  for (const [name, text] of files) {
+    const nb = enc.encode(name), db = enc.encode(text), c = crc32(db);
+    const head = [...u32(0x04034b50), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(c), ...u32(db.length), ...u32(db.length), ...u16(nb.length), ...u16(0)];
+    parts.push(new Uint8Array(head), nb, db);
+    central.push(new Uint8Array([...u32(0x02014b50), ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(c), ...u32(db.length), ...u32(db.length), ...u16(nb.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), nb);
+    off += head.length + nb.length + db.length;
+  }
+  const csize = central.reduce((a, b) => a + b.length, 0);
+  return new Blob([...parts, ...central, new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(csize), ...u32(off), ...u16(0)])], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function xlsx(sheets){
+  const x = v => String(v ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const col = i => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+  const ws = sh => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+    (sh.freeze ? `<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>` : '') +
+    `<cols>${sh.widths.map((w, i) => `<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>` +
+    sh.rows.map((r, ri) => `<row r="${ri+1}">${r.map((v, ci) => { const ref = col(ci) + (ri+1), st = ri === 0 && sh.freeze ? 1 : 2;
+      return typeof v === 'number' ? `<c r="${ref}" s="${st}"><v>${v}</v></c>` : `<c r="${ref}" t="inlineStr" s="${st}"><is><t xml:space="preserve">${x(v)}</t></is></c>`; }).join('')}</row>`).join('') + `</sheetData></worksheet>`;
+  const files = [
+    ['[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+    ['_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((sh, i) => `<sheet name="${x(sh.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0E2AC5"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+    ...sheets.map((sh, i) => [`xl/worksheets/sheet${i+1}.xml`, ws(sh)]),
+  ];
+  return zip(files);
+}
+function downloadXlsx(){
+  const p = S.profile; if (!p) return toast('Answer the questions first.');
+  const pl = buildPlan(p), lab = {sober:'Sober', told:'Slipped, told someone', slip:'Slipped'};
+  const sheets = [
+    {name:'Read me', widths:[90], rows:[
+      [`Day Won: ${p.nick ? p.nick + "'s" : 'my'} ${pl.length}-day plan`], [`Made ${fmtDate(today(), {month:'long', day:'numeric', year:'numeric'})}. Day 1: ${fmtDate(p.start, {month:'long', day:'numeric', year:'numeric'})}.`], [''],
+      ['Open this file in Excel, or upload it to Google Sheets (in Google Drive: New, File upload, then open it with Google Sheets).'],
+      ['Tabs: Plan (one step a day), Safety, Numbers, Relapse plan' + (myApps(p).length ? ', Apps to block.' : '.')],
+      ['This file is not locked with your password. Keep it somewhere private.'], [''],
+      ['Need someone right now? ' + (p.country === 'US' || !p.country ? 'Call or text 988, or call SAMHSA at 1-800-662-4357 (free, 24/7).' : `${C_(p).crisis.n}${C_(p).crisis.p ? ': ' + C_(p).crisis.p : ''}. Emergency: ${C_(p).emergency}.`)]]},
+    {name:'Plan', freeze:1, widths:[6,16,60,44,40,20,10,40], rows:[['Day','Date','Today\'s step','Support','Link','How it went','Step done','Triggers and notes'],
+      ...pl.map((d, i) => [i + 1, fmtDate(d.date, {weekday:'short', month:'short', day:'numeric', year:'numeric'}), d.step, d.sup, d.url || '', lab[S.log[i]?.status] || '', S.log[i]?.done ? 'Yes' : '', S.log[i]?.notes || ''])]},
+    {name:'Safety', freeze:1, widths:[36,80], rows:[['What','What to do'], ...safetyRows(p).map(r => [r[0], r[1]])]},
+    {name:'Numbers', freeze:1, widths:[38,20,46,50], rows:[['Who','Phone','Website','When to use it'], ...numberRows(p).map(r => [r.n, r.p || '', r.u || '', r.use || ''])]},
+    {name:'Relapse plan', freeze:1, widths:[32,70,50], rows:[['When','What to do','Fill in'], ...relapseRows(p).map(r => [r[0], r[1], r[2]])]},
+  ];
+  const apps = myApps(p); if (apps.length) sheets.push({name:'Apps to block', freeze:1, widths:[26,90,10], rows:[['App','How to block it','Blocked'], ...apps.map(a => [a.n, APP_TIP[a.c], S.meta.blocked?.[a.k] ? 'Yes' : ''])]});
+  const blob = xlsx(sheets), u = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = u; a.download = `day-won-plan-${today()}.xlsx`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+  toast('Plan downloaded. Open it in Excel or upload it to Google Sheets.');
+}
+
+/* ============ language ============
+   Chrome's built-in translator runs on the device, so nothing leaves it. Other browsers can use Google Translate, after a warning. */
+const LANGS = [['en','English'],['es','Español'],['fr','Français'],['pt','Português'],['de','Deutsch'],['it','Italiano'],['vi','Tiếng Việt'],['tl','Tagalog'],['zh','中文'],['ko','한국어'],['ja','日本語'],['ar','العربية'],['hi','हिन्दी'],['ru','Русский']];
+const LT = { code:'en', tr:null, orig:new Map(), done:new WeakMap(), cache:new Map(), mo:null, q:new Set(), t:0 };
+const SKIP = 'script,style,textarea,input,select,#cover,.mark,[translate=no],.notranslate';
+function trNodes(root, out){
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n => /\p{L}/u.test(n.nodeValue) && !n.parentElement?.closest(SKIP) ? 1 : 3});
+  let n; while ((n = w.nextNode())) out.add(n);
+  if (root.querySelectorAll) [root, ...root.querySelectorAll('[placeholder],[aria-label],[title]')].forEach(el => {
+    if (el.hasAttribute?.('placeholder') || el.hasAttribute?.('aria-label') || el.hasAttribute?.('title')) if (!el.closest('#cover,.mark,#langBtn')) out.add(el); });
+}
+async function trText(src){ if (LT.cache.has(src)) return LT.cache.get(src); const p = LT.tr.translate(src).catch(() => src); LT.cache.set(src, p); return p; }
+async function trApply(items){
+  const tr = LT.tr; if (!tr) return;
+  await Promise.all([...items].map(async n => {
+    if (n.nodeType === 3) {
+      if (!n.isConnected) return; const cur = n.nodeValue; if (LT.done.get(n) === cur) return;
+      LT.orig.set(n, cur); const m = cur.match(/^(\s*)([\s\S]*?)(\s*)$/); const out = m[1] + await trText(m[2]) + m[3];
+      if (LT.tr === tr && n.nodeValue === cur) { n.nodeValue = out; LT.done.set(n, out); }
+    } else ['placeholder','aria-label','title'].forEach(async a => { const v = n.getAttribute(a); if (!v || !/\p{L}/u.test(v) || n.dataset['tr' + a.replace('-','')] === v) return;
+      n.dataset['o' + a.replace('-','')] ??= v; const out = await trText(v); if (LT.tr === tr) { n.setAttribute(a, out); n.dataset['tr' + a.replace('-','')] = out; } });
+  }));
+}
+function trWatch(){
+  if (LT.mo) return;
+  LT.mo = new MutationObserver(ms => { for (const m of ms) { if (m.type === 'characterData') LT.q.add(m.target); else m.addedNodes.forEach(n => n.nodeType === 3 ? LT.q.add(n) : n.nodeType === 1 && trNodes(n, LT.q)); }
+    clearTimeout(LT.t); LT.t = setTimeout(() => { const q = LT.q; LT.q = new Set(); trApply([...q].filter(n => n.nodeType !== 3 || (/\p{L}/u.test(n.nodeValue) && !n.parentElement?.closest(SKIP)))); }, 60); });
+  LT.mo.observe(document.body, {childList:true, subtree:true, characterData:true});
+}
+async function onDevice(code, quiet){
+  if (!('Translator' in self)) return false;
+  try {
+    const a = await Promise.race([Translator.availability({sourceLanguage:'en', targetLanguage:code}), new Promise(r => setTimeout(() => r('unavailable'), 2500))]); if (a === 'unavailable' || (quiet && a !== 'available')) return false;
+    if (a !== 'available') toast('Getting the language ready on this device…');
+    const tr = await Promise.race([Translator.create({sourceLanguage:'en', targetLanguage:code}), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 45000))]);
+    resetLang(); LT.tr = tr; LT.code = code; LT.cache.clear(); const all = new Set(); trNodes(document.body, all); await trApply(all); trWatch();
+    document.documentElement.lang = code; return true;
+  } catch { return false; }
+}
+function resetLang(){
+  LT.tr = null; LT.mo?.disconnect(); LT.mo = null;
+  LT.orig.forEach((v, n) => { if (n.isConnected) n.nodeValue = v; }); LT.orig.clear();
+  $$('[data-oplaceholder],[data-oaria-label],[data-otitle]').forEach(el => ['placeholder','aria-label','title'].forEach(a => { const k = a.replace('-',''); if (el.dataset['o' + k] != null) { el.setAttribute(a, el.dataset['o' + k]); delete el.dataset['o' + k]; delete el.dataset['tr' + k]; } }));
+  document.documentElement.lang = 'en'; LT.code = 'en';
+}
+const gCode = c => c === 'zh' ? 'zh-CN' : c;
+function googleTranslate(code){
+  document.cookie = `googtrans=/en/${gCode(code)};path=/`;
+  const sel = document.querySelector('.goog-te-combo'); if (sel) { sel.value = gCode(code); sel.dispatchEvent(new Event('change')); return; }
+  if ($('#gtEl')) return;
+  const d = document.createElement('div'); d.id = 'gtEl'; d.hidden = true; document.body.appendChild(d);
+  window.gtInit = () => { try { new google.translate.TranslateElement({pageLanguage:'en', autoDisplay:false}, 'gtEl'); } catch {} };
+  const s = document.createElement('script'); s.src = 'https://translate.google.com/translate_a/element.js?cb=gtInit';
+  s.onerror = () => toast("Translation couldn't load here. Try your browser's own Translate option."); document.head.appendChild(s);
+}
+function setLangBadge(code){ const b = $('#langCode'); b.hidden = code === 'en'; b.textContent = code; }
+async function setLang(code){
+  closeDlg();
+  const was = store.get('grounded.langMode');
+  if (code === 'en') { store.del('grounded.lang'); store.del('grounded.langMode'); setLangBadge('en');
+    if (was === 'google') { document.cookie = 'googtrans=;path=/;max-age=0'; document.cookie = `googtrans=;path=/;domain=${location.hostname};max-age=0`; document.cookie = `googtrans=;path=/;domain=.${location.hostname.replace(/^www\./,'')};max-age=0`; location.reload(); return; }
+    resetLang(); return; }
+  if (await onDevice(code)) { store.set('grounded.lang', code); store.set('grounded.langMode', 'device'); setLangBadge(code); toast('Translated on this device. Nothing was sent anywhere.'); return; }
+  dialog(`<h3>Translate with Google?</h3><p>This browser can't translate on the device, so Google Translate would do it. Google would see the words on this page, including your plan.</p><p>Your browser's own Translate option is another choice: on iPhone, tap <b>aA</b> in Safari's address bar.</p>
+    <div class="row2"><button class="ghost dark" data-y>Use Google Translate</button><button class="ghost" data-n>Cancel</button></div>`, c => {
+    c.querySelector('[data-n]').onclick = closeDlg;
+    c.querySelector('[data-y]').onclick = () => { closeDlg(); store.set('grounded.lang', code); store.set('grounded.langMode', 'google'); setLangBadge(code); googleTranslate(code); };
+  });
+}
+function langDlg(){
+  const cur = store.get('grounded.lang') || 'en';
+  dialog(`<div class="k">Language</div><h3>Choose a language</h3><div class="langs" translate="no">${LANGS.map(([c, l]) => `<button type="button" data-l="${c}" class="${c === cur ? 'on' : ''}" lang="${c}">${l}</button>`).join('')}</div>
+    <p class="fine">Translations are made by a computer, so a few words may be off. Phone numbers and links stay the same.</p><button class="link" data-x>Close</button>`, c => {
+    c.querySelectorAll('[data-l]').forEach(b => b.onclick = () => setLang(b.dataset.l)); c.querySelector('[data-x]').onclick = closeDlg; });
+}
+async function initLang(){
+  const code = store.get('grounded.lang'), mode = store.get('grounded.langMode'); if (!code || code === 'en') return;
+  setLangBadge(code);
+  if (mode === 'google') return googleTranslate(code);
+  if (!(await onDevice(code, true))) toast('Tap the globe to turn your language back on.');
+}
+
 /* ============ footer ============ */
 function renderFooter(){
   const words = ['Less noise','Day won','One day at a time','Earn your chip'];
@@ -1660,10 +1863,12 @@ function renderAll(){ renderAuth(); renderQuiz(); renderPlan(); renderChips(); r
 /* which chips float: visitors see the milestone set; signed-in people see a starter chip plus one per sober day */
 function chipSpecs(){
   if (S.user || (S.guest && S.profile)) {
-    const max = CFG.userMaxChips; if (max <= 0) return [];
-    const att = (S.history||[]).length, earned = stats().chips;
-    const days = Math.min(earned, max - 1), first = earned - days + 1;
-    return [{key:`u${att}-start`, label:'24', sub:'HOURS'}, ...Array.from({length:days}, (_,k) => { const d = first + k; return {key:`u${att}-${d}`, label:String(d), sub:d===1?'DAY':'DAYS'}; })];
+    const max = Math.max(0, CFG.userMaxChips), att = (S.history||[]).length, earned = stats().chips;
+    // one chip per sober day up to the max (30), then only the milestone chips get added: 30, 60, 90 days, 6 and 9 months, 1, 2, 5, 10+ years
+    const TH = [1,0,30,60,90,180,270,365,730,1825,3650];
+    const ms = CHIP_FACES.map((f,i) => ({f,i})).filter(({i}) => i === 1 || (i >= 2 && earned >= TH[i]));
+    const days = Math.min(earned, max);
+    return [...ms.map(({f,i}) => ({key:`u${att}-m${i}`, label:f[0], sub:f[1]})), ...Array.from({length:days}, (_,k) => ({key:`u${att}-${k+1}`, label:String(k+1), sub:k===0?'DAY':'DAYS'}))];
   }
   return CHIP_FACES.slice(0, Math.max(0, Math.min(11, CFG.visitorChips))).map(([l,u],i) => ({key:'m'+i, label:l, sub:u}));
 }
@@ -1672,12 +1877,12 @@ function syncChips(){ try { scene?.setChips(chipSpecs()); } catch {} $('#stage')
 /* hide the chips while someone is typing or filling in the questions */
 let quizInView = false;
 function calmCheck(){
-  const a = document.activeElement, typing = !!(a && a.matches?.('input,textarea,select') && !a.closest('#drawer'));
-  const calm = (CFG.hideWhileTyping && (typing || (quizInView && !!$('#qForm')))) || $('#today').classList.contains('on') || $('#onb').classList.contains('on');
+  const a = document.activeElement, typing = !!(a && a.matches?.('input,textarea,select') && a.closest('#quiz,#auth,#dlg'));
+  const calm = (CFG.hideWhileTyping && typing) || $('#today').classList.contains('on') || $('#onb').classList.contains('on');
   control.calm = calm; $('#stage').classList.toggle('calm', calm);
 }
 addEventListener('focusin', () => setTimeout(calmCheck)); addEventListener('focusout', () => setTimeout(calmCheck));
-new IntersectionObserver(es => { quizInView = es[0].isIntersecting; calmCheck(); }, {threshold:.35}).observe($('#quiz'));
+
 
 /* ============ navigation & smooth scroll ============ */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1691,7 +1896,7 @@ const smooth = (() => {
   addEventListener('scroll', () => { if (!anim) target = cur = scrollY; }, {passive:true});
   return { to(y){ target = Math.max(0, Math.min(max(), y)); if (reduce) scrollTo(0,target); else start(); }, sync(){ target = cur = scrollY; } };
 })();
-function go(id){ if (onbOpen()) return; const el = id === 'help' ? $('#help') : $('#'+id); if (el) smooth.to(el.getBoundingClientRect().top + scrollY - (id==='s1'?0:10)); }
+function go(id){ if (onbOpen()) { if (id !== 'help') return; closeOnb(); } const el = id === 'help' ? $('#help') : $('#'+id); if (el) smooth.to(el.getBoundingClientRect().top + scrollY - (id==='s1'?0:10)); }
 document.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); go(a.dataset.go); });
 
 /* reveals */
@@ -1940,7 +2145,8 @@ function createScene(ballColor, canvas, container, onReady){
   };
   simulateAndRender();
 
-  const handleResize = () => { const w = container.clientWidth, h = container.clientHeight; camera.aspect = w/h; camera.updateProjectionMatrix(); renderer.setSize(w,h); updateFrustumBounds(); assignShapeTargets(); };
+  let lastW = 0, lastH = 0;
+  const handleResize = () => { const w = container.clientWidth, h = container.clientHeight; if (w === lastW && Math.abs(h - lastH) < 160 && lastH) return; lastW = w; lastH = h; camera.aspect = w/h; camera.updateProjectionMatrix(); renderer.setSize(w,h); updateFrustumBounds(); assignShapeTargets(); };
   const ro = new ResizeObserver(handleResize); ro.observe(container);
   const onVis = () => { cancelAnimationFrame(animationFrameId); if (!document.hidden) { lastTime = clock.getElapsedTime(); simulateAndRender(); } };
   document.addEventListener('visibilitychange', onVis);
@@ -1971,7 +2177,10 @@ requestAnimationFrame(loaderTick);
 
 /* ============ boot ============ */
 let miniViewer = null;
-renderThemes(); renderAll(); applyBg(true); initGoogle(); openOnb();
+renderThemes(); renderAll(); applyBg(true); initGoogle();
+$('#xlBtn').onclick = downloadXlsx; $('#langBtn').onclick = langDlg;
+await restoreSession().catch(() => {});
+openOnb(); initLang();
 await Promise.race([Promise.all([document.fonts.load('700 100px Raleway'), document.fonts.load('700 32px "JetBrains Mono"')]), new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
 if (location.protocol.startsWith('http')) try { const r = await Promise.race([fetch('/api/settings').then(r => r.ok ? r.json() : null), new Promise(r=>setTimeout(()=>r(null),1500))]); if (r && typeof r === 'object') { CFG = {...DEFAULTS, ...r, brand:{...BRAND0, ...(r.brand||{})}}; renderAll(); } } catch {}
 applyBrand();

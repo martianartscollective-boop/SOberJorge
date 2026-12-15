@@ -1,0 +1,15 @@
+<svg version="1.2" baseProfile="tiny-ps" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Day Won</title>
+  <defs>
+    <radialGradient id="g" cx="256" cy="154" r="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5175ff"/>
+      <stop offset="0.55" stop-color="#0e2ac5"/>
+      <stop offset="1" stop-color="#020b40"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="#0e2ac5"/>
+  <circle cx="256" cy="256" r="256" fill="url(#g)"/>
+  <circle cx="256" cy="256" r="244" fill="none" stroke="#ffffff" stroke-opacity="0.32" stroke-width="24"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="8" stroke-dasharray="22 17"/>
+  <path d="M232 150h56v220h-56V215l-44 22-18-40z" fill="#ffffff"/>
+</svg>
