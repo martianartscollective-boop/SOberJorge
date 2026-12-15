@@ -1,6 +1,6 @@
-// POST /api/admin {password, action: 'get' | 'save', settings}: used by /admin.html.
+// POST /api/admin {password, action: 'get' | 'save' | 'icons', settings | icons}: used by /admin.html.
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { redis, redisReady, readSettings, cleanSettings } from './_lib/util.js';
+import { redis, redisReady, readSettings, cleanSettings, ICON_SIZES } from './_lib/util.js';
 
 const same = (a, b) => timingSafeEqual(createHash('sha256').update(String(a)).digest(), createHash('sha256').update(String(b)).digest());
 
@@ -11,8 +11,21 @@ export default async function handler(req, res) {
   if (!same(req.body?.password || '', pass)) { await new Promise((r) => setTimeout(r, 600)); return res.status(401).json({ error: 'Wrong password.' }); }
   if (!redisReady()) return res.status(503).json({ error: 'Connect Upstash Redis to this project in Vercel (Storage tab), then redeploy.' });
 
+  if (req.body.action === 'icons') {
+    // Logo PNGs drawn in the admin's browser: {'32': base64, '180': …, '192': …, '512': …, og: …}
+    const icons = req.body.icons || {};
+    for (const n of ICON_SIZES) {
+      const b = icons[n];
+      if (b === null) { await redis('DEL', `icon:${n}`); continue; }
+      if (typeof b !== 'string' || b.length > 900000 || !/^[A-Za-z0-9+/=]+$/.test(b)) continue;
+      await redis('SET', `icon:${n}`, b);
+    }
+    const settings = cleanSettings({ ...(await readSettings()), iconV: Date.now() });
+    await redis('SET', 'settings', JSON.stringify(settings));
+    return res.json({ ok: true, settings });
+  }
   if (req.body.action === 'save') {
-    const settings = cleanSettings(req.body.settings);
+    const settings = cleanSettings({ ...req.body.settings, iconV: (await readSettings()).iconV });
     await redis('SET', 'settings', JSON.stringify(settings));
     return res.json({ ok: true, settings });
   }

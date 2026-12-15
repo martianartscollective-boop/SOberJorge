@@ -4,6 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Day Won</title>
+<meta name="description" content="Earn a chip for each day you're sober. A private recovery plan built around where you live, one day at a time.">
+<meta name="theme-color" content="#0e2ac5">
+<link rel="icon" type="image/png" sizes="32x32" href="/api/icon?n=32" data-icon>
+<link rel="apple-touch-icon" href="/api/icon?n=180" data-icon>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Day Won">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Day Won">
+<meta property="og:title" content="Day Won: one day. One chip.">
+<meta property="og:description" content="Earn a chip for each day you're sober. A private recovery plan, one day at a time.">
+<meta property="og:url" content="https://www.daywon.space/">
+<meta property="og:image" content="https://www.daywon.space/api/icon?n=og">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Day Won logo: a blue Day 1 sobriety coin as the O in DAY WON">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.daywon.space/api/icon?n=og">
 <meta name="claude:search" content="Day Won, a private single-page recovery planner. A person creates a local account, answers questions about where they live and what they are stepping away from, and gets a personalised 30 to 365-day sobriety plan with local resources. Each sober day earns a 3D sobriety chip that can be shared as a story image, and falling chips fill the background. It resembles a sober-day tracker or habit tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +60,7 @@ header.scrolled{height:68px;pointer-events:auto;background:rgba(255,255,255,.6);
 body.in header{opacity:1;transform:none}
 header>*{pointer-events:auto}
 .mark{display:inline-flex;align-items:center;font:900 18px var(--font-display);letter-spacing:.25em;color:var(--ink);text-decoration:none;white-space:nowrap}
-.mark .o{position:relative;display:inline-grid;place-items:center;width:.84em;height:.84em;margin:0 .24em 0 0;border-radius:50%;background:var(--orb);color:#fff;letter-spacing:0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3),0 3px 8px -2px rgba(14,42,197,.6);animation:coin 7s ease-in-out infinite}
+.mark .o{position:relative;display:inline-grid;place-items:center;width:.84em;height:.84em;margin:0 .24em 0 0;border-radius:50%;background:var(--orb);color:var(--coin-ink,#fff);letter-spacing:0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3),0 3px 8px -2px rgba(14,42,197,.6);animation:coin 7s ease-in-out infinite}
 .mark .o b{font:800 .44em/1 var(--font-raleway)}
 .mark .o::after{content:"";position:absolute;inset:2px;border-radius:50%;border:1px dashed rgba(255,255,255,.55)}
 @keyframes coin{0%,82%{transform:rotateY(0)}91%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
@@ -193,8 +210,10 @@ body.in .rise{opacity:1;transform:none}
 .day textarea{min-height:80px;resize:vertical}
 .planR{padding:22px;display:flex;flex-direction:column}
 .ptabs{display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(255,255,255,.45);overflow-x:auto}
-.ptabs button{flex:1;white-space:nowrap;border:0;background:transparent;border-radius:99px;padding:9px 12px;font:600 13px var(--font-raleway);color:#525252;min-height:40px}
+.ptabs button{flex:1 0 auto;white-space:nowrap;border:0;background:transparent;border-radius:99px;padding:9px 10px;font:600 13px var(--font-raleway);color:#525252;min-height:40px}
 .ptabs button.on{background:var(--ink);color:#fff}
+.ptabs{scrollbar-width:none}.ptabs::-webkit-scrollbar{display:none}
+@media(max-width:560px){.planR,.planL{padding:16px}}
 .pbody{margin-top:14px;max-height:min(68vh,640px);overflow:auto;padding-right:4px;overscroll-behavior:contain}
 .rowi{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:12px;padding:14px 4px;border-bottom:1px solid rgba(0,0,0,.06);font:500 14px/1.45 var(--font-raleway)}
 .rowi:last-child{border-bottom:0}
@@ -314,6 +333,70 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
 .toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,30px);opacity:0;background:#0a0a0a;color:#fff;padding:12px 18px;border-radius:99px;font:600 13px var(--font-raleway);transition:all .5s var(--ease);pointer-events:none;max-width:calc(100% - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* first-screen help */
+.sos{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;text-shadow:none;max-width:34rem}
+.sos>b{flex-basis:100%;font:10px var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:#404040;margin:0 0 2px 2px}
+.sos>a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border-radius:99px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);font:600 13px var(--font-raleway);color:var(--ink);text-decoration:none;box-shadow:0 6px 16px -10px rgba(14,42,197,.4)}
+.sos>a.hot{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sos>a svg{width:14px;height:14px}
+.sos small{flex-basis:100%;font:500 12px/1.4 var(--font-raleway);color:#404040;margin:2px 0 0 2px}
+.sos small a{color:var(--blue);font-weight:700}
+
+/* supporter note */
+.mentor{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(14,42,197,.07);border:1px solid rgba(14,42,197,.14);font:600 14px/1.45 var(--font-raleway);color:#1a1a1a;margin:0 0 20px}
+.mentor .orb{flex:none;width:30px;height:30px}.mentor .orb svg{width:15px;height:15px}
+
+/* daily check-in */
+#today{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:28px 22px;overflow:auto;background:radial-gradient(circle at 50% 38%,#fff,#eef1ff 55%,#c8d5ff);opacity:0;pointer-events:none;transition:opacity .7s var(--ease)}
+#today.on{opacity:1;pointer-events:auto}
+.tdy{width:100%;max-width:380px;text-align:center}
+.tdy .tc{position:relative;width:116px;height:116px;margin:0 auto 26px;border-radius:50%;background:var(--orb);display:grid;place-items:center;color:var(--coin-ink,#fff);font:800 46px/1 var(--font-raleway);box-shadow:inset 0 0 0 5px rgba(255,255,255,.3),0 22px 44px -16px rgba(14,42,197,.65)}
+.tdy .tc::after{content:"";position:absolute;inset:12px;border-radius:50%;border:2px dashed rgba(255,255,255,.5)}
+#today.on .tc{animation:tflip 1.5s cubic-bezier(.2,.9,.25,1) both}
+@keyframes tflip{from{transform:perspective(700px) translateY(-90px) rotateX(900deg);opacity:0}30%{opacity:1}}
+.tdy .k{font:10px var(--font-mono);letter-spacing:.26em;text-transform:uppercase;color:var(--blue)}
+.tdy h2{font:500 46px/1 var(--font-raleway);letter-spacing:-.03em;margin:10px 0 10px;color:var(--ink)}
+.tdy .sub{font:500 16px/1.45 var(--font-raleway);color:#404040;margin:0}
+.statc{margin:24px 0 18px;padding:18px 20px;border-radius:1.3rem;background:rgba(255,255,255,.75);box-shadow:0 18px 40px -24px rgba(14,42,197,.45);text-align:left}
+.statc b{display:block;font:600 34px/1 var(--font-raleway);color:var(--ink)}
+.statc>span{display:block;font:10px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:#737373;margin-top:6px}
+.statc p{font:500 14px/1.5 var(--font-raleway);color:#262626;margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(0,0,0,.07)}
+.statc small{display:block;font:10px/1.4 var(--font-mono);color:#8a8a8a;margin-top:6px}
+.breath{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 20px;font:500 14px var(--font-raleway);color:#525252}
+.breath i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#c9d4ff,#5175ff);animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.55);opacity:.55}45%,55%{transform:scale(1.15);opacity:1}}
+.tq{font:600 17px var(--font-raleway);color:var(--ink);margin:0 0 12px}
+.tdy .row2{justify-content:center}
+.tdy .link{margin-top:14px}
+
+/* calculator */
+.calc{margin:28px auto 0;max-width:46rem;padding:22px;text-align:left}
+.calc .k,.dcard .k{font:10px var(--font-mono);letter-spacing:.22em;text-transform:uppercase;color:var(--blue)}
+.calc h3{font:600 24px/1.15 var(--font-raleway);margin:6px 0 0;color:var(--ink)}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 4px}
+.cg div{background:rgba(255,255,255,.6);border-radius:16px;padding:14px}
+.cg b{display:block;font:600 24px/1.1 var(--font-raleway);color:var(--ink)}
+.cg span{display:block;font:10px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:#737373;margin-top:6px}
+.cg small{display:block;font:500 12px/1.45 var(--font-raleway);color:#525252;margin-top:8px}
+.csrc{font:11px/1.55 var(--font-mono);color:#6b6b6b;margin:12px 0 0}
+
+/* app blocking */
+.honest{background:rgba(14,42,197,.07);border-radius:14px;padding:12px 14px;font:500 13px/1.5 var(--font-raleway);color:#262626;margin:0 0 12px}
+.apps .tabs{margin:0 0 10px}
+.apps ol{margin:0 0 6px;padding-left:20px;font:500 14px/1.55 var(--font-raleway);color:#333}
+.apps ol li{margin-bottom:6px}
+.apps h5{font:10px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:#737373;margin:18px 0 8px;font-weight:400;display:flex;justify-content:space-between}
+.app{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid rgba(0,0,0,.06)}
+.app input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:#0e2ac5}
+.app b{display:block;font:700 14px var(--font-raleway);color:var(--ink)}
+.app span{display:block;font:500 13px/1.45 var(--font-raleway);color:#525252;margin-top:2px}
+.app.done b{text-decoration:line-through;text-decoration-color:rgba(14,42,197,.5)}
+.apps a{color:var(--blue);font-weight:600}
+
+/* reel */
+.dcard video{display:block;width:auto;max-width:100%;max-height:50svh;margin:6px auto 14px;border-radius:18px;background:#eef2ff;box-shadow:0 18px 40px -20px rgba(14,42,197,.5)}
+.dcard .qbar{margin:16px 0 4px}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.rise{opacity:1;transform:none;filter:none}}
 </style>
 </head>
@@ -362,6 +445,7 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
       <div class="eyebrow rise d1">[ Private recovery plan ]</div>
       <h1 class="h1 rise d2">One day. One chip.</h1>
       <p class="heroP rise d3">A 30-day to one-year plan built around where you live, what you're stepping away from and the hours that are hardest. It stays on this device.</p>
+      <div class="sos rise d3" id="sos"></div>
       <div class="cue rise d3"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>Scroll</div>
     </div>
     <div class="glass live rise d3" id="auth"></div>
@@ -397,9 +481,10 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
     <div class="glass planL live reveal" data-d=".15" id="planL"></div>
     <div class="glass planR live reveal" data-d=".25">
       <div class="ptabs" role="tablist">
-        <button class="on" data-t="safety">Safety and routine</button>
-        <button data-t="numbers">Numbers and websites</button>
-        <button data-t="relapse">Relapse prevention</button>
+        <button class="on" data-t="safety" title="Safety and routine">Safety</button>
+        <button data-t="numbers" title="Numbers and websites">Numbers</button>
+        <button data-t="relapse" title="Relapse prevention">Relapse</button>
+        <button data-t="apps" title="Block your apps">Apps</button>
       </div>
       <div class="pbody native" id="pbody"></div>
     </div>
@@ -413,6 +498,7 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
     <h2 class="h2 reveal" data-d=".12">And then,<br>weightless.</h2>
     <p class="p reveal" data-d=".24">Every sober day lands in your case as a chip and joins the ones floating behind this page. A slip starts the count over, and your plan starts over with it.</p>
     <div class="big reveal" data-d=".3" id="big"></div>
+    <div class="glass calc reveal" data-d=".32" id="calc" hidden></div>
     <div class="case reveal" data-d=".35" id="case"></div>
     <div class="dataRow reveal" data-d=".4" id="dataRow"></div>
   </div>
@@ -465,6 +551,8 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
   <div class="glass mcard dcard" id="dlgCard"></div>
 </div>
 
+<div id="today" role="dialog" aria-modal="true" aria-label="Today"><div class="tdy" id="tdy"></div></div>
+
 <div class="toast" id="toast"></div>
 
 <script type="module">
@@ -473,7 +561,11 @@ import * as THREE from 'three';
 /* ============ constants & data ============ */
 const GOOGLE_CLIENT_ID = ''; // set this when hosting on your own domain to enable Google sign-in
 // Chip settings. The admin page (/admin.html) overrides these for everyone; edit them here to change the built-in defaults.
-const DEFAULTS = { enabled:true, visitorChips:11, userMaxChips:30, chipSize:1, fallSpeed:1, hideWhileTyping:true };
+const BRAND0 = { c1:'#5175ff', c2:'#0e2ac5', c3:'#020b40', ink:'#ffffff', text:'1' };
+const DEFAULTS = { enabled:true, visitorChips:11, userMaxChips:30, chipSize:1, fallSpeed:1, hideWhileTyping:true,
+  dailyCheckin:true, calculator:true, appBlocker:true, reels:true,
+  supporterNote:"It's strongly recommended to do this with a peer mentor, sponsor, partner or someone who supports you. Sit down together for these questions if you can.",
+  brand:BRAND0, iconV:0 };
 let CFG = {...DEFAULTS};
 const CHIP_FACES = [['1','DAY'],['24','HOURS'],['30','DAYS'],['60','DAYS'],['90','DAYS'],['6','MONTHS'],['9','MONTHS'],['1','YEAR'],['2','YEARS'],['5','YEARS'],['10+','YEARS']];
 const $ = s => document.querySelector(s);
@@ -488,6 +580,7 @@ const IC = {
   trash:'<svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
   bell:'<svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
   edit:'<svg class="i" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  users:'<svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
 };
 
 const COUNTRIES = {
@@ -625,7 +718,8 @@ const today = () => ymd(new Date());
 const fmtDate = (s,o={weekday:'short',month:'short',day:'numeric'}) => parse(s).toLocaleDateString('en-US',o);
 
 /* ============ state & storage ============ */
-const S = { user:null, key:null, salt:null, guest:false, profile:null, log:{}, history:[], theme:'roseGold' };
+function freshMeta(){ return {visits:[], checkin:'', blocked:{}}; }
+const S = { user:null, key:null, salt:null, guest:false, profile:null, log:{}, history:[], meta:freshMeta(), theme:'roseGold' };
 const store = {
   get(k){ try { return localStorage.getItem(k); } catch { return null; } },
   set(k,v){ try { localStorage.setItem(k,v); return true; } catch { return false; } },
@@ -641,7 +735,7 @@ const seal = async obj => { const iv = crypto.getRandomValues(new Uint8Array(12)
 const unseal = async (key,rec) => JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(rec.iv)},key,unb64(rec.ct))));
 let saveT = 0;
 const save = () => { if (!S.key || !S.user) return; clearTimeout(saveT); saveT = setTimeout(async () => {
-  const rec = await seal({profile:S.profile, log:S.log, history:S.history, theme:S.theme});
+  const rec = await seal({profile:S.profile, log:S.log, history:S.history, meta:S.meta, theme:S.theme});
   if (!store.set(S.user, JSON.stringify(rec))) toast('This browser blocked saving. Copy a backup code from the Chips section.');
 }, 300); };
 let themeSaved = store.get('grounded.theme'); if (THEMES.find(t=>t.id===themeSaved)) S.theme = themeSaved;
@@ -667,11 +761,13 @@ function renderAuth(){
       <div class="kpis"><div><b>${st.chips}</b><span>Chips</span></div><div><b>${st.streak}</b><span>Streak</span></div><div><b>${st.money}</b><span>Kept</span></div></div>
       <div class="row2">
         <button class="ghost dark" data-go="${S.profile?'s3':'s2'}">${S.profile?'Open my plan':'Start my plan'}</button>
+        ${S.user && S.profile && CFG.dailyCheckin ? `<button class="ghost" id="todayBtn">Today</button>` : ''}
         ${S.profile ? `<button class="ghost" id="remind1">${IC.bell}Reminder</button>` : ''}
         ${S.guest ? `<button class="ghost" id="toCreate">Save with an account</button>` : `<button class="ghost" id="lockBtn">${IC.lock}Lock</button>`}
       </div></div>`;
     el.querySelector('#lockBtn')?.addEventListener('click', lock);
     el.querySelector('#remind1')?.addEventListener('click', reminderDlg);
+    el.querySelector('#todayBtn')?.addEventListener('click', showToday);
     el.querySelector('#toCreate')?.addEventListener('click', () => { S.guest = false; authMode='create'; renderAuth(); });
     return;
   }
@@ -690,7 +786,7 @@ function renderAuth(){
     <p class="fine">Saved only in this browser, locked with your password. No email, no real name. If you forget the password, the plan can't be recovered.</p>
     <button class="link" id="guestBtn" type="button">Just look around without saving</button>`;
   el.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { authMode = b.dataset.m; renderAuth(); });
-  el.querySelector('#guestBtn').onclick = () => { S.guest = true; S.profile = null; S.log = {}; S.history = []; afterAuth(); };
+  el.querySelector('#guestBtn').onclick = () => { S.guest = true; S.profile = null; S.log = {}; S.history = []; S.meta = freshMeta(); afterAuth(); };
   el.querySelector('#gBtn')?.addEventListener('click', google);
   const gw = el.querySelector('#gWrap'); if (gw) try { window.google.accounts.id.renderButton(gw, {theme:'outline', size:'large', shape:'pill', text:'continue_with', width:Math.min(336, el.clientWidth - 44)}); } catch {}
   if (gPending) { const b = document.createElement('button'); b.type = 'button'; b.className = 'link'; b.textContent = 'Use a different account'; b.onclick = () => { gPending = null; renderAuth(); }; el.appendChild(b); }
@@ -706,13 +802,13 @@ function renderAuth(){
       const id = await userId(u); const raw = store.get(id);
       if (c) {
         if (raw) throw new Error('That username is already used on this device. Sign in instead.');
-        S.salt = crypto.getRandomValues(new Uint8Array(16)); S.key = await derive(p, S.salt); S.user = id; S.profile = null; S.log = {}; S.history = [];
+        S.salt = crypto.getRandomValues(new Uint8Array(16)); S.key = await derive(p, S.salt); S.user = id; S.profile = null; S.log = {}; S.history = []; S.meta = freshMeta();
         if (!store.set(id, JSON.stringify(await seal({profile:null,log:{},theme:S.theme})))) toast('This browser blocks saving. Your plan lasts until you close the page, unless you copy a backup code.');
       } else {
         if (!raw) throw new Error('No account with that username on this device.');
         const rec = JSON.parse(raw); const salt = unb64(rec.salt); const key = await derive(p, salt);
         let data; try { data = await unseal(key, rec); } catch { throw new Error('Wrong password.'); }
-        Object.assign(S, {user:id, key, salt, profile:data.profile, log:data.log||{}, history:data.history||[]});
+        Object.assign(S, {user:id, key, salt, profile:data.profile, log:data.log||{}, history:data.history||[], meta:{...freshMeta(), ...(data.meta||{})}});
         if (data.theme && data.theme !== S.theme) setTheme(data.theme, false);
       }
       S.guest = false; gPending = null; afterAuth();
@@ -735,8 +831,9 @@ async function onGoogle(r){
     gPending = {uname}; authMode = exists ? 'signin' : 'create'; renderAuth(); $('#authForm input[name=p]')?.focus();
   } catch { toast('Google sign-in failed. Use a private username instead.'); }
 }
-function afterAuth(){ renderAll(); go(S.profile ? 's3' : 's2'); }
-function lock(){ Object.assign(S,{user:null,key:null,salt:null,guest:false,profile:null,log:{},history:[]}); authMode='signin'; renderAll(); }
+function afterAuth(){ renderAll(); if (S.user) recordVisit();
+  if (S.user && S.profile && CFG.dailyCheckin && S.meta.checkin !== today()) showToday(); else go(S.profile ? 's3' : 's2'); }
+function lock(){ closeToday(true); Object.assign(S,{user:null,key:null,salt:null,guest:false,profile:null,log:{},history:[],meta:freshMeta()}); authMode='signin'; renderAll(); }
 
 /* quick exit */
 const quickExit = () => { lock(); $('#cover').classList.add('on'); document.title = 'Reading list'; closeModal(); closeDlg(); };
@@ -765,6 +862,7 @@ function renderQuiz(){
     <div class="qbar"><i id="qBar"></i></div>
     <form id="qForm" novalidate>
     <div class="qstep on">
+      ${CFG.supporterNote ? `<div class="mentor"><span class="orb">${IC.users}</span><span>${esc(CFG.supporterNote)}</span></div>` : ''}
       <h3>Where you are</h3><p>So the plan points to meetings, clinics and helplines you can actually reach.</p>
       <label class="f"><span>What should we call you? (optional, a nickname is fine)</span><input name="nick" maxlength="30" autocomplete="off"></label>
       <div class="two">
@@ -780,6 +878,8 @@ function renderQuiz(){
       <div class="q"><span>Addictions <em>(pick all that apply)</em></span>${OPT('addictions',Object.entries(ADD).map(([k,v])=>[k,v.l]),true)}</div>
       <div class="q"><span>How long has it been a problem?</span>${OPT('years',[['lt1','Under a year'],['1to3','1–3 years'],['3to10','3–10 years'],['10p','Over 10 years']])}</div>
       <div class="q"><span>How often, lately?</span>${OPT('freq',[['daily','Every day'],['most','Most days'],['weekends','Weekends'],['binges','In binges']])}</div>
+      <div class="q"><span>On a day you use, how many hours does it take, using and getting over it?</span>${OPT('hours',[['1','About 1'],['2','2–3'],['5','4–6'],['8','Most of the day']])}</div>
+      <div class="q" id="qDrinks"><span>Drinks in a typical week <em>(one drink = a beer, a glass of wine or a shot)</em></span>${OPT('drinks',[['lt7','Under 7'],['7','7–14'],['15','15–25'],['25','More than 25']])}</div>
       <label class="f"><span>Day 1 of your plan (your sober date)</span><input type="date" name="start"></label>
       <div class="q"><span>How long a plan?</span>${OPT('length',LENGTHS)}</div>
     </div>
@@ -798,6 +898,8 @@ function renderQuiz(){
       <div class="q"><span>Your riskiest time of day</span>${OPT('riskTime',[['mornings','Mornings'],['afternoons','Afternoons'],['evenings','Evenings'],['late nights','Late nights']])}</div>
       <div class="q"><span>Meeting style</span>${OPT('style',[['12step','12-step'],['secular','Non-12-step'],['both','Both'],['unsure','Not sure']])}</div>
       <div class="q"><span>Meetings</span>${OPT('format',[['inperson','In person'],['online','Online'],['both','Both']])}</div>
+      ${CFG.appBlocker ? `<div class="q"><span>Apps you use for it <em>(we'll show you how to block them)</em></span>${OPT('apps',APPS.map(a=>[a.k,a.n]),true)}</div>
+      <label class="f"><span>Other apps or sites (optional, separate with commas)</span><input name="otherApps" maxlength="200" autocomplete="off"></label>` : ''}
     </div>
     <p class="msg" id="qMsg"></p>
     <div class="qnav"><button type="button" class="ghost" id="qBack">Back</button><button type="submit" class="cta" id="qNext">Next<span class="orb">${IC.chev}</span></button></div>
@@ -805,7 +907,7 @@ function renderQuiz(){
   const f = el.querySelector('#qForm');
   const p0 = S.profile || {country:'US',age:'26',addictions:[],years:'1to3',freq:'most',start:today(),length:'30',support:'none',treatment:'never',attempts:'first',mental:[],triggers:[],riskTime:'evenings',style:'both',format:'both'};
   const p = {length:'30', ...p0};
-  ['nick','country','postal','region','city','start','supportName','spend'].forEach(k => { if (p[k] != null) f[k].value = p[k]; });
+  ['nick','country','postal','region','city','start','supportName','spend','otherApps'].forEach(k => { if (p[k] != null && f[k]) f[k].value = p[k]; });
   el.querySelectorAll('.opts').forEach(o => {
     const v = p[o.dataset.name], multi = o.hasAttribute('data-multi');
     o.querySelectorAll('button').forEach(b => { if (multi ? (v||[]).includes(b.dataset.v) : v === b.dataset.v) b.classList.add('on');
@@ -813,6 +915,8 @@ function renderQuiz(){
   });
   const labels = () => { const c = COUNTRIES[f.country.value]; el.querySelector('#postalL').textContent = c.postal; el.querySelector('#regionL').textContent = c.region; };
   f.country.onchange = labels; labels();
+  const drinks = () => { el.querySelector('#qDrinks').style.display = el.querySelector('[data-name=addictions] [data-v=alcohol].on') ? '' : 'none'; };
+  el.querySelectorAll('[data-name=addictions] button').forEach(b => b.addEventListener('click', drinks)); drinks();
   f.postal.oninput = () => { if (f.country.value === 'US') { const st = zipState(f.postal.value); if (st && !f.region.dataset.typed) f.region.value = st; } };
   f.region.oninput = () => f.region.dataset.typed = 1;
   const show = () => { el.querySelectorAll('.qstep').forEach((s,i)=>s.classList.toggle('on', i===qStep));
@@ -826,16 +930,22 @@ function renderQuiz(){
     if (qStep === 1 && !data.addictions.length) return el.querySelector('#qMsg').textContent = 'Pick at least one.';
     if (qStep === 1 && !data.start) return el.querySelector('#qMsg').textContent = 'Choose your Day 1.';
     if (qStep < STEPS-1) { qStep++; show(); return; }
-    const changedStart = S.profile && S.profile.start !== data.start;
+    const changedStart = S.profile && S.profile.start !== data.start, first = !S.profile;
     S.profile = data; if (changedStart) S.log = {};
-    save(); renderAll(); toast(`Your ${planLen(data)}-day plan is ready`); go('s3');
+    if (first) S.meta.checkin = today();
+    save(); renderAll(); toast(`Your ${planLen(data)}-day plan is ready`);
+    if (first && CFG.calculator) dialog(calcHtml(data) + `<button class="cta" data-x>See my plan<span class="orb">${IC.chev}</span></button>`, c => c.querySelector('[data-x]').onclick = () => { closeDlg(); go('s3'); });
+    else go('s3');
   };
 }
 function readQuiz(f){
   const o = {};
   ['nick','country','postal','region','city','start','supportName'].forEach(k => o[k] = f[k].value.trim());
+  o.otherApps = f.otherApps ? f.otherApps.value.trim() : (S.profile?.otherApps || '');
   o.spend = Math.max(0, Number(f.spend.value) || 0);
   f.querySelectorAll('.opts').forEach(g => { const on = [...g.querySelectorAll('.on')].map(b=>b.dataset.v); o[g.dataset.name] = g.hasAttribute('data-multi') ? on : on[0] || ''; });
+  if (!f.querySelector('[data-name=apps]')) o.apps = S.profile?.apps || [];
+  if (!o.addictions.includes('alcohol')) o.drinks = '';
   return o;
 }
 const ZIP = [[5,5,'New York'],[6,9,'Puerto Rico'],[10,27,'Massachusetts'],[28,29,'Rhode Island'],[30,38,'New Hampshire'],[39,49,'Maine'],[50,59,'Vermont'],[60,69,'Connecticut'],[70,89,'New Jersey'],[100,149,'New York'],[150,196,'Pennsylvania'],[197,199,'Delaware'],[200,205,'District of Columbia'],[206,219,'Maryland'],[220,246,'Virginia'],[247,268,'West Virginia'],[270,289,'North Carolina'],[290,299,'South Carolina'],[300,319,'Georgia'],[320,349,'Florida'],[350,369,'Alabama'],[370,385,'Tennessee'],[386,397,'Mississippi'],[398,399,'Georgia'],[400,427,'Kentucky'],[430,459,'Ohio'],[460,479,'Indiana'],[480,499,'Michigan'],[500,528,'Iowa'],[530,549,'Wisconsin'],[550,567,'Minnesota'],[570,577,'South Dakota'],[580,588,'North Dakota'],[590,599,'Montana'],[600,629,'Illinois'],[630,658,'Missouri'],[660,679,'Kansas'],[680,693,'Nebraska'],[700,714,'Louisiana'],[716,729,'Arkansas'],[730,749,'Oklahoma'],[750,799,'Texas'],[800,816,'Colorado'],[820,831,'Wyoming'],[832,838,'Idaho'],[840,847,'Utah'],[850,865,'Arizona'],[870,884,'New Mexico'],[885,885,'Texas'],[889,898,'Nevada'],[900,961,'California'],[967,968,'Hawaii'],[970,979,'Oregon'],[980,994,'Washington'],[995,999,'Alaska']];
@@ -1069,12 +1179,14 @@ function startOver(i, v){
   });
 }
 function renderTab(){
-  $$('.ptabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===ptab));
+  if (ptab === 'apps' && !CFG.appBlocker) ptab = 'safety';
+  $$('.ptabs button').forEach(b=>{ b.classList.toggle('on',b.dataset.t===ptab); if (b.dataset.t === 'apps') b.hidden = !CFG.appBlocker; });
   if (!S.profile) return;
   const p = S.profile, body = $('#pbody');
   if (ptab === 'safety') body.innerHTML = safetyRows(p).map(([a,b,c])=>`<div class="rowi"><b><i class="${c}"></i>${esc(a)}</b><div>${esc(b)}</div></div>`).join('');
   if (ptab === 'numbers') body.innerHTML = numberRows(p).map(x=>`<div class="rowi"><b><i class="${x.c}"></i>${esc(x.n)}</b><div>${x.p?`<span class="ph">${esc(x.p)}</span><br>`:''}${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'').slice(0,60))}${x.u.length>70?'…':''}</a><br>`:''}${esc(x.use||'')}</div></div>`).join('');
   if (ptab === 'relapse') body.innerHTML = relapseRows(p).map(([a,b,c,col])=>`<div class="rowi"><b><i class="${col}"></i>${esc(a)}</b><div>${esc(b)}<q>${esc(c)}</q></div></div>`).join('');
+  if (ptab === 'apps') renderApps(body, p);
 }
 $$('.ptabs button').forEach(b => b.onclick = () => { ptab = b.dataset.t; renderTab(); });
 
@@ -1143,7 +1255,7 @@ function restoreDlg(){
     c.querySelector('[data-y]').onclick = async () => { const m = c.querySelector('#rm');
       try { const o = JSON.parse(atob(c.querySelector('#rc').value.trim().replace(/^GRD1\./,''))); const salt = unb64(o.rec.salt); const key = await derive(c.querySelector('#rp').value, salt);
         let data; try { data = await unseal(key,o.rec); } catch { throw new Error('Wrong password for this code.'); }
-        store.set(o.id, JSON.stringify(o.rec)); Object.assign(S,{user:o.id,key,salt,profile:data.profile,log:data.log||{},history:data.history||[],guest:false}); closeDlg(); renderAll(); toast('Restored');
+        store.set(o.id, JSON.stringify(o.rec)); Object.assign(S,{user:o.id,key,salt,profile:data.profile,log:data.log||{},history:data.history||[],meta:{...freshMeta(), ...(data.meta||{})},guest:false}); closeDlg(); renderAll(); toast('Restored');
       } catch (e) { m.textContent = e.message.startsWith('Wrong') ? e.message : "That code doesn't look right."; } };
   });
 }
@@ -1167,8 +1279,11 @@ $('#chipModal').addEventListener('click', e => { if (e.target.id === 'chipModal'
 
 /* ============ share to stories ============ */
 const PLATS = [['instagram','Instagram','https://www.instagram.com/'],['snapchat','Snapchat','https://www.snapchat.com/'],['tiktok','TikTok','https://www.tiktok.com/upload'],['facebook','Facebook','https://www.facebook.com/'],['more','More…','']];
-const shareRow = () => `<span>Share to your story</span><div class="row2">${PLATS.map(([k,l])=>`<button type="button" data-share="${k}">${l}</button>`).join('')}</div>`;
-const bindShare = (root, getN) => root.querySelectorAll('[data-share]').forEach(b => b.onclick = () => shareStory(getN(), b.dataset.share));
+const canReel = () => CFG.reels && typeof MediaRecorder !== 'undefined' && !!HTMLCanvasElement.prototype.captureStream;
+const shareRow = () => `<span>Share a story (photo)</span><div class="row2">${PLATS.map(([k,l])=>`<button type="button" data-share="${k}">${l}</button>`).join('')}</div>` +
+  (canReel() ? `<span style="margin-top:14px">Post a reel (video: your chip flips)</span><div class="row2">${PLATS.map(([k,l])=>`<button type="button" data-reel="${k}">${l}</button>`).join('')}</div>` : '');
+const bindShare = (root, getN) => { root.querySelectorAll('[data-share]').forEach(b => b.onclick = () => shareStory(getN(), b.dataset.share));
+  root.querySelectorAll('[data-reel]').forEach(b => b.onclick = () => shareReel(getN(), b.dataset.reel)); };
 function storyImage(n){
   const P = getDynamicColors(theme().b), hx = c => '#' + c.getHexString();
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const g = c.getContext('2d');
@@ -1204,6 +1319,238 @@ async function shareStory(n, plat){
   if (link) { const a = document.createElement('a'); a.href = link; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
 }
 
+/* ============ brand (logo coin colors, set in /admin.html) ============ */
+function applyBrand(){
+  const b = {...BRAND0, ...(CFG.brand||{})}, r = document.documentElement.style;
+  r.setProperty('--orb', `radial-gradient(circle at 50% 30%,${b.c1} 0%,${b.c2} 55%,${b.c3} 100%)`); r.setProperty('--coin-ink', b.ink);
+  $$('.mark .o b').forEach(x => x.textContent = b.text);
+  if (CFG.iconV) $$('link[data-icon]').forEach(l => l.href = l.getAttribute('href').replace(/&v=\d+$/, '') + '&v=' + CFG.iconV);
+}
+
+/* ============ first-screen help: 988 and a real person ============ */
+const telOf = s => 'tel:' + String(s).replace(/[^\d+]/g, '');
+function renderSos(){
+  const p = S.profile, C = p ? C_(p) : COUNTRIES.US, us = !p || p.country === 'US', person = C.lines?.find(l => l.p);
+  $('#sos').innerHTML = `<b>Need someone right now?</b>` + (us
+    ? `<a class="hot" href="tel:988">${IC.phone}Call 988</a><a href="sms:988">Text 988</a><a href="https://988lifeline.org/chat/" target="_blank" rel="noopener">Chat</a><a href="tel:18006624357">${IC.phone}Talk to a person</a>
+       <small>988 Lifeline and SAMHSA's free helpline (1-800-662-4357) answer 24/7. A real person picks up. Outside the US? <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a></small>`
+    : `${/\d/.test(C.crisis.p||'') ? `<a class="hot" href="${telOf(C.crisis.p)}">${IC.phone}Call ${esc(C.crisis.p)}</a>` : ''}${person ? `<a href="${telOf(person.p)}">${IC.phone}Talk to a person</a>` : ''}<a href="https://findahelpline.com" target="_blank" rel="noopener">Find a helpline</a>
+       <small>${esc(C.crisis.n)}${person ? ` and ${esc(person.n)} (${esc(person.p)})` : ''}. Emergency: ${esc(C.emergency)}.</small>`);
+}
+
+/* ============ "what you get back" calculator ============ */
+const LIFE_SRC = {
+  alcohol:'Wood et al., The Lancet, 2018: 599,912 current drinkers in 19 countries',
+  nicotine:'Jha et al., New England Journal of Medicine, 2013: 216,917 US adults',
+  opioids:'Sordo et al., BMJ, 2017: review of 19 studies, 122,885 people',
+};
+function calc(p){
+  const cur = C_(p).cur, wk = +p.spend || 0, hrs = {'1':1,'2':2.5,'5':5,'8':8}[p.hours] || 0;
+  const perWeek = {daily:7, most:5, weekends:2, binges:1.5}[p.freq] || 5;
+  const o = {cur, wk, year:Math.round(wk*52), five:Math.round(wk*52*5), hrs, perWeek, daysYear:Math.round(hrs*perWeek*52/24), life:[]};
+  if (has(p,'alcohol')) {
+    const m = {'7':['~6 months','about 7 to 14 drinks (100 to 200 g of alcohol)'], '15':['1–2 years','about 15 to 25 drinks (200 to 350 g)'], '25':['4–5 years','over 25 drinks (more than 350 g)']}[p.drinks];
+    o.life.push(m ? {k:'Alcohol', v:m[0], d:`Estimated years of life back. At age 40, people drinking ${m[1]} a week had about this much shorter life expectancy than people drinking under 7.`, s:'alcohol'}
+      : {k:'Alcohol', v:p.drinks==='lt7'?'Lowest risk':'?', d:p.drinks==='lt7' ? 'Under 7 drinks a week was the lowest-risk group in the study, so there is no years figure for you.' : 'Answer "Drinks in a typical week" in Your story to see an estimate.', s:'alcohol'});
+  }
+  if (has(p,'nicotine')) {
+    const v = {u18:'~10 years', '18':'~10 years', '26':'9–10 years', '41':'4–9 years', '60':'~4 years'}[p.age] || '4–10 years';
+    o.life.push({k:'Smoking', v, d:'Estimated years of life back for people who quit cigarettes, by the age they quit: about 10 years before 35, 9 years at 35 to 44, 6 at 45 to 54 and 4 at 55 to 64.', s:'nicotine'});
+  }
+  if (has(p,'opioids')) o.life.push({k:'Opioids', v:'⅓ to ½ the risk', d:'There is no reliable years figure. Staying in methadone or buprenorphine treatment cut the risk of dying to between a third and a half of the risk out of treatment.', s:'opioids'});
+  return o;
+}
+function calcHtml(p){
+  const c = calc(p), f = v => c.cur + v.toLocaleString('en-US'), srcs = [...new Set(c.life.map(l => l.s))].map(k => LIFE_SRC[k]);
+  return `<div class="k">If you start today · Estimated</div><h3>What you get back</h3>
+    <div class="cg">
+      <div><b>${c.year ? f(c.year) : '—'}</b><span>Money a year</span><small>${c.year ? `${f(c.five)} over 5 years. From the ${f(c.wk)} a week you told us, × 52.` : 'Add what it cost you a week in Your story to see this.'}</small></div>
+      <div><b>${c.hrs ? c.daysYear + ' days' : '—'}</b><span>Time a year</span><small>${c.hrs ? `About ${c.hrs} hours a day, ${c.perWeek} days a week, added up into whole days.` : 'Answer the hours question in Your story to see this.'}</small></div>
+      ${c.life.map(l => `<div><b>${esc(l.v)}</b><span>${esc(l.k)} · life</span><small>${esc(l.d)}</small></div>`).join('')}
+    </div>
+    <p class="csrc">${srcs.length ? 'Sources: ' + srcs.map(esc).join('; ') + '. ' : ''}${c.life.length ? 'Life figures are averages from large studies, not a promise for any one person.' : "For what you picked, there's no reliable years-of-life figure, so we don't show one."} Money and time are simple math from your answers.</p>`;
+}
+function renderCalc(){
+  const el = $('#calc'), on = !!(S.profile && CFG.calculator); el.hidden = !on;
+  el.innerHTML = on ? calcHtml(S.profile) : '';
+}
+
+/* ============ app blocking guide ============ */
+const APPS = [
+  {k:'cashapp',n:'Cash App',c:'pay'},{k:'venmo',n:'Venmo',c:'pay'},{k:'paypal',n:'PayPal',c:'pay'},{k:'crypto',n:'Crypto apps',c:'crypto'},
+  {k:'kalshi',n:'Kalshi',c:'market',w:'kalshi.com'},{k:'polymarket',n:'Polymarket',c:'market',w:'polymarket.com'},
+  {k:'draftkings',n:'DraftKings',c:'book',w:'draftkings.com'},{k:'fanduel',n:'FanDuel',c:'book',w:'fanduel.com'},{k:'prizepicks',n:'PrizePicks',c:'book',w:'prizepicks.com'},{k:'betmgm',n:'BetMGM',c:'book',w:'betmgm.com'},{k:'casino',n:'Casino or sweepstakes apps',c:'book'},
+  {k:'youtube',n:'YouTube',c:'feed',w:'youtube.com'},{k:'tiktok',n:'TikTok',c:'feed',w:'tiktok.com'},{k:'instagram',n:'Instagram',c:'feed',w:'instagram.com'},{k:'reddit',n:'Reddit',c:'feed',w:'reddit.com'},{k:'x',n:'X (Twitter)',c:'feed',w:'x.com'},
+  {k:'snapchat',n:'Snapchat',c:'chat'},{k:'telegram',n:'Telegram',c:'chat'},{k:'discord',n:'Discord',c:'chat'},
+  {k:'onlyfans',n:'OnlyFans',c:'adult',w:'onlyfans.com'},{k:'dating',n:'Dating apps',c:'dating'},
+  {k:'games',n:'Games (Steam, Roblox…)',c:'game'},{k:'delivery',n:'Delivery apps',c:'delivery'},
+];
+const APP_TIP = {
+  pay:'Payment apps have no gambling or spending block. Delete it, or let your supporter hold the login for a while. Lock any linked card in the app.',
+  crypto:'Crypto is often a back door to betting. Move what you can out, then delete the app.',
+  market:'A betting-style prediction market. Delete the app, block the website, then ask its support team to close your account or self-exclude you.',
+  book:'Use self-exclusion in your account settings (it locks you out for months or years), then delete the app and block the website.',
+  feed:'Set a 1-minute daily limit, or delete it for your first 30 days. Block the website too.',
+  chat:'If you used it to buy or to meet up: block and delete those contacts first, then delete the app.',
+  adult:'Delete the app and the account, then turn on the adult-website filter in the steps above.',
+  dating:'Delete the accounts, not just the apps.',
+  game:'Set a daily limit and remove saved payment cards from the store.',
+  delivery:'Delete it, or remove saved cards so ordering takes effort.',
+  other:'Delete it, or set a 1-minute daily limit with the steps above.',
+};
+let appDev = null;
+function myApps(p){
+  return [...(p.apps||[]).map(k => APPS.find(a => a.k === k)).filter(Boolean),
+    ...String(p.otherApps||'').split(',').map(x => x.trim()).filter(Boolean).slice(0,12).map(n => ({k:'o:' + n.toLowerCase(), n, c:'other'}))];
+}
+function renderApps(body, p){
+  const dev = appDev || (/Android/i.test(navigator.userAgent) ? 'android' : 'ios'), mine = myApps(p), blocked = S.meta.blocked || {};
+  const sites = mine.filter(a => a.w).map(a => a.w);
+  const gamb = has(p,'gambling') || mine.some(a => ['market','book','crypto'].includes(a.c)), adult = has(p,'sex') || mine.some(a => a.c === 'adult');
+  const steps = dev === 'ios' ? [
+    'Delete the apps you can: press and hold the icon, then Remove App, Delete App.',
+    'For apps you need to keep: Settings, Screen Time, App Limits, Add Limit. Pick the apps, set 1 minute, and turn on Block at End of Limit.',
+    'Stop reinstalls: Settings, Screen Time, Content & Privacy Restrictions, then App Store Purchases (iTunes & App Store Purchases on older iPhones). Set Installing Apps to Don\'t Allow.',
+    `Block websites: in Content & Privacy Restrictions, open Web Content (inside App Store, Media, Web & Games on newer iPhones), choose Limit Adult Websites, then add sites under Never Allow${sites.length ? ': ' + sites.join(', ') : ''}.`,
+    'Hand over the key: turn on Lock Screen Time Settings (or Use Screen Time Passcode) and let your supporter type a passcode you don\'t know.',
+  ] : [
+    'Delete the apps you can: press and hold the icon, then Uninstall.',
+    'For apps you need to keep: Settings, Digital Wellbeing & parental controls, Dashboard. Tap the app, then App timer, and set 1 minute.',
+    `Block websites${sites.length ? ' (' + sites.join(', ') + ')' : ''} with a blocker app such as BlockSite${gamb ? ', or BetBlocker for every gambling site at once' : ''}.`,
+    adult ? 'Filter adult sites everywhere: Settings, Network & internet, Private DNS. Choose Private DNS provider hostname and type family.cloudflare-dns.com.' : 'Turn off notifications for apps you keep: Settings, Notifications, App notifications.',
+    'Hand over the key: let your supporter set the PIN for any blocker app or Google Play parental controls.',
+  ];
+  const done = mine.filter(a => blocked[a.k]).length;
+  body.innerHTML = `<div class="apps">
+    <p class="honest">A website can't switch apps off on your phone, so here's how to do it in about 5 minutes. It works best when your supporter keeps the passcode. When Day Won becomes an app, it will block them for you.</p>
+    <div class="tabs"><button data-dev="ios" class="${dev==='ios'?'on':''}">iPhone</button><button data-dev="android" class="${dev==='android'?'on':''}">Android</button></div>
+    <ol>${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    <h5><span>Your apps</span>${mine.length ? `<span>${done} of ${mine.length} blocked</span>` : ''}</h5>
+    ${mine.length ? mine.map(a => `<label class="app ${blocked[a.k]?'done':''}"><input type="checkbox" data-app="${esc(a.k)}" ${blocked[a.k]?'checked':''}><div><b>${esc(a.n)}</b><span>${esc(APP_TIP[a.c])}</span></div></label>`).join('')
+      : `<p class="fine">Pick the apps you use in Your story (last step) and they'll show up here to check off.</p><button class="ghost" data-go="s2" style="margin-top:8px">${IC.edit}Add my apps</button>`}
+    ${gamb ? `<h5><span>Gambling, on every device</span></h5><ol>
+      <li><a href="https://betblocker.org" target="_blank" rel="noopener">BetBlocker</a> (free) or <a href="https://gamban.com" target="_blank" rel="noopener">Gamban</a> (paid) block thousands of betting apps and sites at once.</li>
+      <li>Many banks and card apps can block gambling payments. Search your bank's app for "gambling".</li></ol>` : ''}
+  </div>`;
+  body.querySelectorAll('[data-dev]').forEach(b => b.onclick = () => { appDev = b.dataset.dev; renderApps(body, p); });
+  body.querySelectorAll('[data-app]').forEach(i => i.onchange = () => { S.meta.blocked = {...(S.meta.blocked||{}), [i.dataset.app]:i.checked}; if (!i.checked) delete S.meta.blocked[i.dataset.app]; save(); renderApps(body, p); if (i.checked) toast(`${mine.find(a=>a.k===i.dataset.app)?.n} blocked. One less door.`); });
+}
+
+/* ============ daily check-in when someone comes back ============ */
+function recordVisit(){ const t = today(), v = S.meta.visits || []; if (!v.includes(t)) { S.meta.visits = [...v, t].slice(-400); save(); } }
+function returnStreak(){ const v = new Set(S.meta.visits || []); let n = 0, d = today(); while (v.has(d)) { n++; d = addDays(d, -1); } return n; }
+function showToday(){
+  const p = S.profile; if (!p) return;
+  S.meta.checkin = today(); save();
+  const st = stats(), t = diff(p.start, today()), L = st.len, rs = returnStreak(), dayNo = Math.min(Math.max(t + 1, 1), L);
+  const ask = (t - 1 >= 0 && t - 1 < L && !S.log[t-1]?.status) ? t - 1 : (t >= 0 && t < L && !S.log[t]?.status) ? t : null;
+  const c = p.hours ? calc(p) : null, hoursBack = c ? Math.round(st.chips * c.hrs * c.perWeek / 7) : 0;
+  const picks = [
+    st.streak ? [st.streak, st.streak === 1 ? 'Day sober in a row' : 'Days sober in a row'] : null,
+    rs > 1 ? [rs, 'Days in a row you came back'] : null,
+    st.moneyN ? [st.money, 'Kept so far'] : null,
+    hoursBack ? [hoursBack + ' h', 'Of your time back'] : null,
+    st.chips ? [st.chips, st.chips === 1 ? 'Chip earned' : 'Chips earned'] : null,
+  ].filter(Boolean);
+  const pick = picks.length ? picks[dayNo % picks.length] : [dayNo, 'Day of ' + L];
+  const f = factFor(dayNo);
+  $('#tdy').innerHTML = `
+    <div class="tc">${dayNo}</div>
+    <div class="k">${esc(fmtDate(today(), {weekday:'long', month:'long', day:'numeric'}))}</div>
+    <h2>Day ${dayNo}.</h2>
+    <p class="sub">${rs > 1 ? `Welcome back${p.nick ? ', ' + esc(p.nick) : ''}. You've shown up ${rs} days in a row.` : `Welcome back${p.nick ? ', ' + esc(p.nick) : ''}. You're here, and that counts.`}</p>
+    <div class="statc"><b>${esc(pick[0])}</b><span>${esc(pick[1])}</span><p>${esc(f.t)}<small>${f.k === 'stat' ? 'Real statistic' : 'Did you know'} · ${esc(f.s)}</small></p></div>
+    <div class="breath"><i></i>One slow breath before you go on.</div>
+    ${ask !== null ? `<p class="tq">${ask === t ? 'Sober so far today?' : 'Were you sober yesterday?'}</p>
+      <div class="row2"><button class="ghost dark" data-y>Yes</button><button class="ghost" data-n>No, I slipped</button></div>
+      <button class="link" data-x>Not now, open my plan</button>`
+      : `<button class="cta" data-x>Open my plan<span class="orb">${IC.chev}</span></button>`}`;
+  $('#today').classList.add('on'); calmCheck();
+  const box = $('#tdy');
+  box.querySelector('[data-x]').onclick = () => { closeToday(); go('s3'); };
+  box.querySelector('[data-y]')?.addEventListener('click', () => { S.log[ask] = {...(S.log[ask]||{}), status:'sober'}; save(); closeToday(); selDay = ask; renderAll(); go('s3'); earn(ask + 1); });
+  box.querySelector('[data-n]')?.addEventListener('click', () => { closeToday(); go('s3'); startOver(ask, 'slip'); });
+}
+function closeToday(quiet){ $('#today').classList.remove('on'); if (!quiet) calmCheck(); }
+
+/* ============ reels: the chip flips, recorded as a video ============ */
+function coinFace(n, back){
+  const P = getDynamicColors(theme().b), hx = c => '#' + c.getHexString(), R0 = 330, W = 720, c = document.createElement('canvas'); c.width = c.height = W; const g = c.getContext('2d'), cx = W/2, cy = W/2;
+  const cg = g.createRadialGradient(cx-90,cy-120,40,cx,cy,R0); cg.addColorStop(0,hx(P.light)); cg.addColorStop(.6,hx(P.medium)); cg.addColorStop(1,hx(P.deep));
+  g.fillStyle = cg; g.beginPath(); g.arc(cx,cy,R0,0,7); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 22; g.beginPath(); g.arc(cx,cy,R0-24,0,7); g.stroke();
+  g.lineWidth = 4; [R0-70,R0-150].forEach(r=>{ g.beginPath(); g.arc(cx,cy,r,0,7); g.stroke(); });
+  g.fillStyle = 'rgba(255,255,255,.85)'; g.font = '700 30px Raleway, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const txt = back ? 'DAY WON  •  DAY WON  •  DAY WON  •  ' : 'ONE DAY AT A TIME  •  ONE DAY AT A TIME  •  ';
+  for (let i=0;i<txt.length;i++){ const a = i/txt.length*Math.PI*2 - Math.PI/2; g.save(); g.translate(cx+Math.cos(a)*(R0-110), cy+Math.sin(a)*(R0-110)); g.rotate(a+Math.PI/2); g.fillText(txt[i],0,0); g.restore(); }
+  g.fillStyle = '#fff';
+  if (back) { g.font = '900 92px "Space Grotesk", sans-serif'; g.fillText('DAY', cx, cy-52); g.fillText('WON', cx, cy+52); }
+  else { g.font = `700 ${String(n).length>2?150:190}px Raleway, sans-serif`; g.fillText(String(n), cx, cy-14); g.font = '700 44px "JetBrains Mono", monospace'; g.fillText(n===1?'DAY':'DAYS', cx, cy+110); }
+  return {img:c, deep:hx(P.deep), bg:[hx(P.pastel), hx(P.light)]};
+}
+async function makeReel(n, onProgress){
+  const W = 720, H = 1280, k = W/1080, D = 5200, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const front = coinFace(n, false), back = coinFace(n, true);
+  const bgc = document.createElement('canvas'); bgc.width = W; bgc.height = H; const bg = bgc.getContext('2d');
+  const gr = bg.createRadialGradient(W/2,H*.45,60*k,W/2,H*.45,1300*k); gr.addColorStop(0,'#ffffff'); gr.addColorStop(.45,front.bg[0]); gr.addColorStop(1,front.bg[1]); bg.fillStyle = gr; bg.fillRect(0,0,W,H);
+  const ease = x => 1 - Math.pow(1 - x, 3), clamp = x => Math.max(0, Math.min(1, x));
+  const line1 = `Day ${n}.`, line2 = n === 1 ? 'The first one is won.' : 'Another day won.';
+  function frame(ms){
+    const t = ms / 1000; g.drawImage(bgc, 0, 0); g.save(); g.scale(k, k);
+    const land = 1.9, drop = clamp(t / land), y = -420 + (800 + 420) * ease(drop) + (t > land ? Math.sin((t - land) * 2.2) * 10 * Math.exp(-(t - land) * .6) : 0);
+    const ang = 8 * Math.PI * ease(clamp(t / 2.3)), cs = Math.cos(ang), sn = Math.sin(ang), R0 = 330;
+    // shadow on the "floor"
+    g.fillStyle = `rgba(10,20,80,${.08 + .14 * ease(drop)})`; g.beginPath(); g.ellipse(540, 1190, 260 * (.4 + .6 * ease(drop)), 34, 0, 0, 7); g.fill();
+    // edge, then face, squashed by the flip
+    g.save(); g.translate(540, y); g.scale(1, Math.max(Math.abs(cs), .02));
+    g.fillStyle = front.deep; g.beginPath(); g.arc(0, 26 * Math.sign(cs || 1) * Math.min(1, Math.abs(sn) * 3), R0, 0, 7); g.fill();
+    g.drawImage(cs >= 0 ? front.img : back.img, -360, -360, 720, 720); g.restore();
+    // words
+    const a = ease(clamp((t - 2.0) / .8));
+    g.globalAlpha = a; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#0a0a0a'; g.font = '500 150px Raleway, sans-serif'; g.fillText(line1, 540, 1400 + 40 * (1 - a));
+    g.fillStyle = '#262626'; g.font = '500 76px Raleway, sans-serif'; g.fillText(line2, 540, 1520 + 40 * (1 - a));
+    g.globalAlpha = 1; g.fillStyle = '#0a0a0a'; g.font = '900 52px "Space Grotesk", sans-serif'; g.fillText('DAY WON', 540, 1780);
+    g.font = '500 30px "JetBrains Mono", monospace'; g.fillStyle = '#525252'; g.fillText('ONE DAY AT A TIME', 540, 1840);
+    g.restore();
+  }
+  frame(0);
+  const mime = ['video/mp4;codecs=avc1.42E01E','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m => MediaRecorder.isTypeSupported?.(m)) || '';
+  const rec = new MediaRecorder(c.captureStream(30), mime ? {mimeType:mime, videoBitsPerSecond:5e6} : {videoBitsPerSecond:5e6}), chunks = [];
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  const stopped = new Promise(r => rec.onstop = r);
+  rec.start(250);
+  await new Promise(done => { const t0 = performance.now(); const tick = () => { const ms = performance.now() - t0; frame(Math.min(ms, D)); onProgress?.(ms / D);
+    if (ms < D) requestAnimationFrame(tick); else done(); }; requestAnimationFrame(tick); });
+  rec.stop(); await stopped;
+  const type = (rec.mimeType || mime || 'video/webm').split(';')[0];
+  return new File([new Blob(chunks, {type})], `day-won-${n}.${type.includes('mp4') ? 'mp4' : 'webm'}`, {type});
+}
+async function shareReel(n, plat){
+  if (!n) return;
+  const name = (PLATS.find(x=>x[0]===plat)||[])[1] || 'your app', link = (PLATS.find(x=>x[0]===plat)||[])[2];
+  closeModal();
+  dialog(`<div class="k">Reel</div><h3>Flipping your chip…</h3><p>Recording a 5-second video. Keep this page open.</p><div class="qbar"><i id="rbar" style="width:0"></i></div>`);
+  let file;
+  try { file = await makeReel(n, x => { const b = $('#rbar'); if (b) b.style.width = Math.min(100, x * 100) + '%'; }); }
+  catch { closeDlg(); toast("This browser can't record video. Sharing a photo instead."); return shareStory(n, plat); }
+  const url = URL.createObjectURL(file), text = `Day ${n}. ${n===1?'The first one is won.':'Another day won.'}`;
+  const where = plat === 'more' ? 'any app' : name, kind = plat === 'snapchat' ? 'Spotlight or Story' : plat === 'more' ? 'post' : 'Reel';
+  dialog(`<div class="k">Reel ready</div><h3>Day ${n}, flipped.</h3><video src="${url}" autoplay loop muted playsinline></video>
+    <div class="row2"><button class="ghost dark" data-s>Share to ${esc(where)}</button><button class="ghost" data-d>Save video</button></div>
+    <p class="fine">In ${esc(where)}, choose it from your camera roll as a ${kind}.${file.type.includes('webm') ? ' This browser made a .webm video. If the app won\'t take it, make the reel on your phone.' : ''}</p>
+    <button class="link" data-x>Close</button>`, box => {
+    const save = () => { const a = document.createElement('a'); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); };
+    box.querySelector('[data-d]').onclick = () => { save(); toast('Video saved'); };
+    box.querySelector('[data-s]').onclick = async () => {
+      if (navigator.canShare?.({files:[file]})) { try { await navigator.share({files:[file], text}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+      save(); toast(`Video saved. In ${where}, post it from your camera roll.`);
+      if (link) { const a = document.createElement('a'); a.href = link; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+    };
+    box.querySelector('[data-x]').onclick = () => { closeDlg(); setTimeout(() => URL.revokeObjectURL(url), 1000); };
+  });
+}
+
 /* ============ footer ============ */
 function renderFooter(){
   const words = ['Less noise','Day won','One day at a time','Earn your chip'];
@@ -1232,7 +1579,7 @@ $('#openDrawer').onclick = openDrawer; $('#closeDrawer').onclick = closeDrawer; 
 $('#resetTheme').onclick = () => setTheme('roseGold');
 
 /* ============ render all ============ */
-function renderAll(){ renderAuth(); renderQuiz(); renderPlan(); renderChips(); renderFooter(); observeReveals(); syncChips(); calmCheck(); }
+function renderAll(){ renderAuth(); renderQuiz(); renderPlan(); renderChips(); renderCalc(); renderSos(); renderFooter(); observeReveals(); syncChips(); calmCheck(); }
 
 /* which chips float: visitors see the milestone set; signed-in people see a starter chip plus one per sober day */
 function chipSpecs(){
@@ -1250,7 +1597,7 @@ function syncChips(){ try { scene?.setChips(chipSpecs()); } catch {} $('#stage')
 let quizInView = false;
 function calmCheck(){
   const a = document.activeElement, typing = !!(a && a.matches?.('input,textarea,select') && !a.closest('#drawer'));
-  const calm = CFG.hideWhileTyping && (typing || (quizInView && !!$('#qForm')));
+  const calm = (CFG.hideWhileTyping && (typing || (quizInView && !!$('#qForm')))) || $('#today').classList.contains('on');
   control.calm = calm; $('#stage').classList.toggle('calm', calm);
 }
 addEventListener('focusin', () => setTimeout(calmCheck)); addEventListener('focusout', () => setTimeout(calmCheck));
@@ -1548,7 +1895,8 @@ requestAnimationFrame(loaderTick);
 let miniViewer = null;
 renderThemes(); renderAll(); applyBg(true); initGoogle();
 await Promise.race([Promise.all([document.fonts.load('700 100px Raleway'), document.fonts.load('700 32px "JetBrains Mono"')]), new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
-if (location.protocol.startsWith('http')) try { const r = await Promise.race([fetch('/api/settings').then(r => r.ok ? r.json() : null), new Promise(r=>setTimeout(()=>r(null),1500))]); if (r && typeof r === 'object') CFG = {...DEFAULTS, ...r}; } catch {}
+if (location.protocol.startsWith('http')) try { const r = await Promise.race([fetch('/api/settings').then(r => r.ok ? r.json() : null), new Promise(r=>setTimeout(()=>r(null),1500))]); if (r && typeof r === 'object') { CFG = {...DEFAULTS, ...r, brand:{...BRAND0, ...(r.brand||{})}}; renderAll(); } } catch {}
+applyBrand();
 try { scene = createScene(theme().b, $('#gl'), $('#stage'), () => { ready = true; }); syncChips(); } catch (e) { ready = true; }
 try { miniViewer = chipViewer($('#miniChip')); miniViewer.set('24','HOURS',theme().b); const miniObs = new IntersectionObserver(es => miniViewer.run(es[0].isIntersecting)); miniObs.observe($('#miniChip')); } catch {}
 setTimeout(() => { ready = true; }, 6000);

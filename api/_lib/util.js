@@ -5,20 +5,40 @@ const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_
 export const redisReady = () => Boolean(REDIS_URL && REDIS_TOKEN);
 export const configured = () => Boolean(redisReady() && process.env.RESEND_API_KEY && process.env.REMINDER_FROM);
 
-// Site-wide chip settings, edited from /admin.html.
-export const DEFAULT_SETTINGS = { enabled: true, visitorChips: 11, userMaxChips: 30, chipSize: 1, fallSpeed: 1, hideWhileTyping: true };
+// Site-wide settings, edited from /admin.html.
+export const DEFAULT_BRAND = { c1: '#5175ff', c2: '#0e2ac5', c3: '#020b40', ink: '#ffffff', text: '1' };
+export const DEFAULT_SETTINGS = {
+  enabled: true, visitorChips: 11, userMaxChips: 30, chipSize: 1, fallSpeed: 1, hideWhileTyping: true,
+  dailyCheckin: true, calculator: true, appBlocker: true, reels: true,
+  supporterNote: "It's strongly recommended to do this with a peer mentor, sponsor, partner or someone who supports you. Sit down together for these questions if you can.",
+  brand: DEFAULT_BRAND, iconV: 0,
+};
 const num = (v, lo, hi, d) => { const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
+const bool = (v, d) => (v !== undefined ? Boolean(v) : d);
+const hex = (v, d) => (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : d);
+const D = DEFAULT_SETTINGS;
 export const cleanSettings = (o = {}) => ({
-  enabled: o.enabled !== undefined ? Boolean(o.enabled) : DEFAULT_SETTINGS.enabled,
-  visitorChips: Math.round(num(o.visitorChips, 0, 11, DEFAULT_SETTINGS.visitorChips)),
-  userMaxChips: Math.round(num(o.userMaxChips, 0, 30, DEFAULT_SETTINGS.userMaxChips)),
-  chipSize: num(o.chipSize, 0.5, 1.5, DEFAULT_SETTINGS.chipSize),
-  fallSpeed: num(o.fallSpeed, 0.3, 2, DEFAULT_SETTINGS.fallSpeed),
-  hideWhileTyping: o.hideWhileTyping !== undefined ? Boolean(o.hideWhileTyping) : DEFAULT_SETTINGS.hideWhileTyping,
+  enabled: bool(o.enabled, D.enabled),
+  visitorChips: Math.round(num(o.visitorChips, 0, 11, D.visitorChips)),
+  userMaxChips: Math.round(num(o.userMaxChips, 0, 30, D.userMaxChips)),
+  chipSize: num(o.chipSize, 0.5, 1.5, D.chipSize),
+  fallSpeed: num(o.fallSpeed, 0.3, 2, D.fallSpeed),
+  hideWhileTyping: bool(o.hideWhileTyping, D.hideWhileTyping),
+  dailyCheckin: bool(o.dailyCheckin, D.dailyCheckin),
+  calculator: bool(o.calculator, D.calculator),
+  appBlocker: bool(o.appBlocker, D.appBlocker),
+  reels: bool(o.reels, D.reels),
+  supporterNote: typeof o.supporterNote === 'string' ? o.supporterNote.trim().slice(0, 300) : D.supporterNote,
+  brand: {
+    c1: hex(o.brand?.c1, DEFAULT_BRAND.c1), c2: hex(o.brand?.c2, DEFAULT_BRAND.c2), c3: hex(o.brand?.c3, DEFAULT_BRAND.c3),
+    ink: hex(o.brand?.ink, DEFAULT_BRAND.ink),
+    text: typeof o.brand?.text === 'string' && o.brand.text.trim() ? o.brand.text.trim().slice(0, 3) : DEFAULT_BRAND.text,
+  },
+  iconV: Math.round(num(o.iconV, 0, 1e13, 0)),
 });
 export async function readSettings() {
-  if (!redisReady()) return { ...DEFAULT_SETTINGS };
-  try { return cleanSettings(JSON.parse((await redis('GET', 'settings')) || '{}')); } catch { return { ...DEFAULT_SETTINGS }; }
+  if (!redisReady()) return cleanSettings({});
+  try { return cleanSettings(JSON.parse((await redis('GET', 'settings')) || '{}')); } catch { return cleanSettings({}); }
 }
 
 export async function redis(...command) {
@@ -60,3 +80,7 @@ export const button = (href, label) => `<p style="margin:24px 0 8px"><a href="${
 
 export const page = (res, title, msg, status = 200) => res.status(status).setHeader('Content-Type', 'text/html; charset=utf-8')
   .send(layout(escapeHtml(title), `<p style="font-size:15px;line-height:1.5;color:#404040">${escapeHtml(msg)}</p><p><a href="/" style="color:#0e2ac5;font-weight:600">Back to Day Won</a></p>`));
+
+// Logo images. The static files in /icons are the defaults; the admin page can replace them.
+export const ICON_SIZES = ['32', '180', '192', '512', 'og'];
+export const ICON_FILES = { 32: 'icon-32.png', 180: 'apple-touch-icon.png', 192: 'icon-192.png', 512: 'icon-512.png', og: 'og-image.jpg' };

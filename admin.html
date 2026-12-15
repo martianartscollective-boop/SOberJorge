@@ -5,15 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Day Won admin</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@900&family=JetBrains+Mono:wght@400;700&family=Raleway:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/api/icon?n=32">
+<script src="/brand.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@900&family=JetBrains+Mono:wght@400;500;700&family=Raleway:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#0a0a0a;--blue:#0e2ac5}
+:root{color-scheme:light;--ink:#0a0a0a;--blue:#0e2ac5;--orb:radial-gradient(circle at 50% 30%,#5175ff,#0e2ac5 55%,#020b40)}
 *{box-sizing:border-box}
 html{background:#dfe6ff}
 body{margin:0;min-height:100vh;background:radial-gradient(circle at center,#fff 0%,#ecefff 35%,#c2d1ff 100%) fixed;font:500 15px/1.5 Raleway,sans-serif;color:#1a1a1a;padding:40px 20px}
 main{max-width:560px;margin:0 auto}
 .mark{font:900 18px "Space Grotesk",sans-serif;letter-spacing:.25em;display:flex;align-items:center;gap:0}
-.o{display:inline-grid;place-items:center;width:.84em;height:.84em;margin:0 .24em 0 0;border-radius:50%;background:radial-gradient(circle at 50% 30%,#5175ff,#0e2ac5 55%,#020b40);color:#fff;letter-spacing:0}
+.o{display:inline-grid;background:var(--orb)!important;place-items:center;width:.84em;height:.84em;margin:0 .24em 0 0;border-radius:50%;background:radial-gradient(circle at 50% 30%,#5175ff,#0e2ac5 55%,#020b40);color:#fff;letter-spacing:0}
 .o b{font:800 .44em/1 Raleway}
 h1{font:600 30px/1.1 Raleway;margin:28px 0 6px}
 .sub{color:#525252;margin:0 0 24px}
@@ -37,13 +39,23 @@ button.ghost{background:#fff;color:var(--ink);border:1px solid #dfe3f5}
 .stats span{font:10px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#737373}
 a{color:var(--blue);font-weight:700}
 [hidden]{display:none!important}
+h2{font:700 13px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px;color:#404040}
+textarea{width:100%;min-height:90px;border-radius:14px;border:1px solid #dfe3f5;padding:10px 14px;font:500 15px/1.45 Raleway;resize:vertical}
+.colors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-bottom:16px}
+.colors label{margin:0;display:flex;align-items:center;gap:10px;font-weight:700}
+.colors input[type=color]{width:44px;height:44px;border:1px solid #dfe3f5;border-radius:12px;padding:2px;background:#fff}
+input[type=text]{width:100%;min-height:46px;border-radius:14px;border:1px solid #dfe3f5;padding:10px 14px;font-size:16px}
+.prev{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;margin:8px 0 16px}
+.prev figure{margin:0;text-align:center;font:10px "JetBrains Mono",monospace;color:#737373;letter-spacing:.08em;text-transform:uppercase}
+.prev canvas{display:block;margin:0 auto 6px;border-radius:12px;box-shadow:0 8px 20px -10px rgba(14,42,197,.4)}
+#pOg{width:100%;max-width:320px;height:auto}
 </style>
 </head>
 <body>
 <main>
-  <div class="mark">DAY W<span class="o"><b>1</b></span>N</div>
+  <div class="mark">DAY W<span class="o"><b id="markT">1</b></span>N</div>
   <h1>Admin</h1>
-  <p class="sub">Chip settings for everyone who visits. Changes show up within about a minute.</p>
+  <p class="sub">Settings for everyone who visits. Changes show up within about a minute.</p>
 
   <form class="card" id="login">
     <label><span>Admin password</span><input type="password" id="pw" autocomplete="current-password" required></label>
@@ -53,14 +65,40 @@ a{color:var(--blue);font-weight:700}
 
   <section id="panel" hidden>
     <form class="card" id="form">
+      <h2>Chips</h2>
       <div class="tog"><input type="checkbox" id="enabled"><span>Show floating chips</span></div>
       <label><span>Chips for visitors <output id="o1"></output></span><input type="range" id="visitorChips" min="0" max="11" step="1"><small>Out of the 11 milestone chips: 1 day, 24 hours, 30, 60 and 90 days, 6 and 9 months, 1, 2, 5 and 10+ years.</small></label>
       <label><span>Most chips for signed-in people <output id="o2"></output></span><input type="range" id="userMaxChips" min="0" max="30" step="1"><small>They start with one chip and get one more for each sober day, up to this number. A slip resets it.</small></label>
       <label><span>Chip size <output id="o3"></output></span><input type="range" id="chipSize" min="0.5" max="1.5" step="0.05"></label>
       <label><span>Falling speed <output id="o4"></output></span><input type="range" id="fallSpeed" min="0.3" max="2" step="0.05"></label>
       <div class="tog"><input type="checkbox" id="hideWhileTyping"><span>Hide chips while people type or answer questions</span></div>
+      <h2 style="margin-top:26px">Features</h2>
+      <div class="tog"><input type="checkbox" id="dailyCheckin"><span>Daily check-in screen when people come back</span></div>
+      <div class="tog"><input type="checkbox" id="calculator"><span>"What you get back" calculator</span></div>
+      <div class="tog"><input type="checkbox" id="appBlocker"><span>App blocking guide (Apps tab)</span></div>
+      <div class="tog"><input type="checkbox" id="reels"><span>Coin-flip reel videos when sharing</span></div>
+      <label><span>Note at the start of the questions</span><textarea id="supporterNote" maxlength="300"></textarea><small>Shown above the first question. Leave empty to hide it.</small></label>
       <div class="row"><button>Save</button><button type="button" class="ghost" id="reset">Back to defaults</button><a href="/" target="_blank" rel="noopener">View site ↗</a></div>
       <p class="msg" id="smsg"></p>
+    </form>
+    <form class="card" id="logoForm">
+      <h2>Logo</h2>
+      <p style="margin:0 0 14px;color:#525252">The coin in DAY W<b>O</b>N. It's also the browser tab icon, the phone home-screen icon and the picture people see when the link is shared.</p>
+      <div class="colors">
+        <label><input type="color" id="c1">Highlight</label>
+        <label><input type="color" id="c2">Main</label>
+        <label><input type="color" id="c3">Edge</label>
+        <label><input type="color" id="ink">Number</label>
+      </div>
+      <label><span>Text on the coin</span><input type="text" id="btext" maxlength="3"><small>Up to 3 characters.</small></label>
+      <div class="prev">
+        <figure><canvas id="p32" width="32" height="32"></canvas>Tab</figure>
+        <figure><canvas id="p180" width="180" height="180" style="width:90px;height:90px"></canvas>Phone</figure>
+        <figure style="flex:1"><canvas id="pOg" width="1200" height="630"></canvas>Shared link</figure>
+      </div>
+      <div class="row"><button>Save logo</button><button type="button" class="ghost" id="logoReset">Back to the original</button></div>
+      <p class="msg" id="lgmsg"></p>
+      <small>Phones and social apps keep old icons for a while. Shared links can take a day or more to show a new picture.</small>
     </form>
     <div class="card">
       <strong>Email reminders</strong>
@@ -71,22 +109,52 @@ a{color:var(--blue);font-weight:700}
 <script>
 {
 const $ = s => document.querySelector(s);
-const DEFAULTS = { enabled:true, visitorChips:11, userMaxChips:30, chipSize:1, fallSpeed:1, hideWhileTyping:true };
+const B = window.DayWonBrand;
+const BRAND = { c1:'#5175ff', c2:'#0e2ac5', c3:'#020b40', ink:'#ffffff', text:'1' };
+const DEFAULTS = { enabled:true, visitorChips:11, userMaxChips:30, chipSize:1, fallSpeed:1, hideWhileTyping:true,
+  dailyCheckin:true, calculator:true, appBlocker:true, reels:true,
+  supporterNote:"It's strongly recommended to do this with a peer mentor, sponsor, partner or someone who supports you. Sit down together for these questions if you can." };
 const fields = ['visitorChips','userMaxChips','chipSize','fallSpeed'], outs = {visitorChips:'o1',userMaxChips:'o2',chipSize:'o3',fallSpeed:'o4'};
-let password = '';
+const toggles = ['enabled','hideWhileTyping','dailyCheckin','calculator','appBlocker','reels'];
+let password = '', current = null;
 const api = async body => { const r = await fetch('/api/admin', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({password, ...body})});
   const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Something went wrong.'); return j; };
 const show = () => fields.forEach(f => { const v = +$('#'+f).value; $('#'+outs[f]).textContent = f === 'chipSize' || f === 'fallSpeed' ? v.toFixed(2) + '×' : v; });
-const fill = s => { fields.forEach(f => $('#'+f).value = s[f]); $('#enabled').checked = s.enabled; $('#hideWhileTyping').checked = s.hideWhileTyping; show(); };
+const fill = s => { current = s; fields.forEach(f => $('#'+f).value = s[f]); toggles.forEach(t => $('#'+t).checked = s[t] !== false); $('#supporterNote').value = s.supporterNote ?? ''; show(); };
+const brand = () => ({ c1:$('#c1').value, c2:$('#c2').value, c3:$('#c3').value, ink:$('#ink').value, text:$('#btext').value.trim() || '1' });
+const fillBrand = b => { b = {...BRAND, ...(b||{})}; ['c1','c2','c3','ink'].forEach(k => $('#'+k).value = b[k]); $('#btext').value = b.text; preview(); };
+function preview(){
+  const b = brand();
+  document.documentElement.style.setProperty('--orb', `radial-gradient(circle at 50% 30%,${b.c1},${b.c2} 55%,${b.c3})`);
+  $('#markT').textContent = b.text; $('#markT').style.color = b.ink;
+  [['p32',32,{}],['p180',180,{bg:true,pad:.1}]].forEach(([id,n,o]) => { const c = $('#'+id), g = c.getContext('2d'); g.clearRect(0,0,n,n); g.drawImage(B.icon(n,b,o),0,0); });
+  $('#pOg').getContext('2d').drawImage(B.preview(b),0,0);
+}
+['c1','c2','c3','ink','btext'].forEach(k => $('#'+k).addEventListener('input', preview));
 fields.forEach(f => $('#'+f).addEventListener('input', show));
 $('#login').onsubmit = async e => { e.preventDefault(); password = $('#pw').value; $('#lmsg').textContent = '';
-  try { const j = await api({action:'get'}); fill(j.settings); $('#sc').textContent = j.stats.confirmed; $('#sp').textContent = j.stats.pending; $('#login').hidden = true; $('#panel').hidden = false; }
+  try { const j = await api({action:'get'}); fill(j.settings); fillBrand(j.settings.brand); $('#sc').textContent = j.stats.confirmed; $('#sp').textContent = j.stats.pending; $('#login').hidden = true; $('#panel').hidden = false; }
   catch (err) { $('#lmsg').textContent = /fetch|Load failed|NetworkError/i.test(err.message) ? 'The admin service is not reachable. It only works on your Vercel site.' : err.message; } };
+const collect = () => { const s = {...current, supporterNote:$('#supporterNote').value}; toggles.forEach(t => s[t] = $('#'+t).checked); fields.forEach(f => s[f] = +$('#'+f).value); return s; };
 $('#form').onsubmit = async e => { e.preventDefault(); const m = $('#smsg'); m.className = 'msg'; m.textContent = 'Saving…';
-  const settings = {enabled:$('#enabled').checked, hideWhileTyping:$('#hideWhileTyping').checked}; fields.forEach(f => settings[f] = +$('#'+f).value);
-  try { const j = await api({action:'save', settings}); fill(j.settings); m.className = 'msg ok'; m.textContent = 'Saved. Visitors see it within about a minute.'; }
+  try { const j = await api({action:'save', settings:collect()}); fill(j.settings); m.className = 'msg ok'; m.textContent = 'Saved. Visitors see it within about a minute.'; }
   catch (err) { m.className = 'msg err'; m.textContent = err.message; } };
-$('#reset').onclick = () => { fill(DEFAULTS); $('#smsg').textContent = 'Defaults loaded. Press Save to keep them.'; };
+$('#reset').onclick = () => { fill({...current, ...DEFAULTS}); $('#smsg').textContent = 'Defaults loaded. Press Save to keep them.'; };
+const png = c => c.toDataURL('image/png').split(',')[1], jpg = c => c.toDataURL('image/jpeg', .9).split(',')[1];
+async function saveLogo(b, original){
+  const m = $('#lgmsg'); m.className = 'msg'; m.textContent = 'Saving…';
+  try {
+    await document.fonts.load('800 100px Raleway'); await document.fonts.load('900 100px "Space Grotesk"');
+    await api({action:'save', settings:{...collect(), brand:b}});
+    const icons = original ? {32:null,180:null,192:null,512:null,og:null} : {
+      32: png(B.icon(32,b)), 180: png(B.icon(180,b,{bg:true,pad:.1})), 192: png(B.icon(192,b,{bg:true,pad:.1})), 512: png(B.icon(512,b,{bg:true,pad:.1})), og: jpg(B.preview(b)) };
+    const j = await api({action:'icons', icons}); fill(j.settings);
+    m.className = 'msg ok'; m.textContent = original ? 'Back to the original logo.' : 'Logo saved everywhere: tab icon, phone icon and shared-link picture.';
+  } catch (err) { m.className = 'msg err'; m.textContent = err.message; }
+}
+$('#logoForm').onsubmit = e => { e.preventDefault(); saveLogo(brand(), false); };
+$('#logoReset').onclick = () => { fillBrand(BRAND); saveLogo({...BRAND}, true); };
+fillBrand(BRAND);
 }
 </script>
 </body>
