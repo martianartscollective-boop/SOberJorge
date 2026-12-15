@@ -72,6 +72,17 @@ header nav a{text-decoration:none;transition:opacity .3s}header nav a:hover{opac
 .pill{display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 20px;border-radius:99px;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);border-top-color:rgba(255,255,255,.9);border-bottom-color:rgba(255,255,255,.85);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.7),0 8px 30px rgba(0,0,0,.04);font:500 13px var(--font-raleway);text-decoration:none;color:var(--ink)}
 .orb{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--orb);color:#fff;transition:transform .3s}
 .pill:hover .orb{transform:scale(1.05)}
+/* mobile: section tabs sit in a solid bar under the logo row */
+header nav a.on{opacity:1}
+@media(max-width:767px){
+  header,header.scrolled{height:auto;flex-wrap:wrap;padding:10px 16px 0;row-gap:8px}
+  header .mark{order:1;min-height:44px}header .hr{order:2}
+  header nav{display:flex;order:3;flex:0 0 calc(100% + 32px);margin:0 -16px;gap:0;background:#fff;border-top:1px solid #edf0f7;box-shadow:0 10px 22px -16px rgba(14,42,197,.45)}
+  header nav a{flex:1 1 auto;text-align:center;padding:12px 4px 11px;font:600 13px var(--font-raleway);color:#525252;white-space:nowrap;border-bottom:2px solid transparent}
+  header nav a.on{color:var(--ink);border-bottom-color:var(--ink)}
+  html{scroll-padding-top:120px}
+  #s1{padding-top:150px!important}
+}
 @media(min-width:768px){header{height:96px;padding:0 48px}header.scrolled{height:72px}.mark{font-size:20px}header nav{display:flex}.gbtn{width:44px;height:44px}.pill{padding-left:24px;font-size:14px}.hr{gap:12px}}
 
 /* sections */
@@ -109,7 +120,25 @@ body.in .rise{opacity:1;transform:none}
 /* glass panels */
 .glass{border-radius:1.6rem;background:rgba(255,255,255,.34);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.8),0 20px 50px -18px rgba(14,42,197,.25);position:relative}
 .glass::before{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent)}
-#auth{width:100%;max-width:380px;padding:22px}
+#auth{width:100%;max-width:440px;padding:22px}
+.saveHead h3{font:600 24px/1.15 var(--font-raleway);margin:0 0 6px;color:var(--ink)}
+
+/* account at the bottom */
+#s5{min-height:auto;display:flex;align-items:center;padding-top:40px;padding-bottom:150px}
+
+/* questions first: full-screen start */
+html.locked,html.locked body{overflow:hidden}
+#onb{position:fixed;inset:0;z-index:28;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:radial-gradient(circle at 50% 30%,#fff 0%,#ecefff 40%,#c2d1ff 100%);padding:150px 20px 70px;opacity:0;pointer-events:none;transition:opacity .6s var(--ease)}
+#onb.on{opacity:1;pointer-events:auto}
+.onbIn{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.onbHead .h2{margin-top:16px}
+@media(min-width:768px){.onbHead .h2{font-size:clamp(56px,5.2vw,76px)}}.onbHead .p{margin-top:18px}
+.onbTime{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:8px 14px;border-radius:99px;background:#fff;font:600 13px var(--font-raleway);color:var(--ink);box-shadow:0 8px 20px -12px rgba(14,42,197,.4)}
+.onbTime i{width:8px;height:8px;border-radius:50%;background:#22c55e}
+.onbLinks{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px}
+#onb #quiz{opacity:1;transform:none;filter:none}
+@media(min-width:768px){#onb{padding:130px 48px 70px}}
+@media(min-width:1024px){.onbIn{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:60px;align-items:start}}
 .tabs{display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(255,255,255,.45);margin-bottom:16px}
 .tabs button{flex:1;border:0;background:transparent;border-radius:99px;padding:9px 10px;font:600 13px var(--font-raleway);color:#525252}
 .tabs button.on{background:var(--ink);color:#fff}
@@ -242,9 +271,10 @@ body.in .rise{opacity:1;transform:none}
 #s4 .p{margin-left:auto;margin-right:auto;max-width:28rem}
 @media(min-width:768px){#s4 .h2{font-size:88px}}
 .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:44px 0 0}
-@media(min-width:720px){.big{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:720px){.big{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .big div{padding:20px 16px;border-radius:1.3rem}
 .big b{display:block;font:600 clamp(30px,5vw,46px)/1 var(--font-raleway);color:var(--ink)}
+.big b small{font-size:.5em;font-weight:600;letter-spacing:0}
 .big span{display:block;margin-top:8px;font:10px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:#525252}
 .case{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:28px auto 0;max-width:40rem;min-height:44px}
 .case i{width:40px;height:40px;border-radius:50%;background:var(--orb);color:#fff;font:700 13px/40px var(--font-raleway);font-style:normal;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25),0 8px 18px -6px rgba(14,42,197,.6);animation:pop .7s var(--ease) both}
@@ -433,8 +463,22 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
   </div>
 </header>
 
+<div id="onb" aria-label="Start here">
+  <div class="onbIn">
+    <div class="onbHead">
+      <div class="label">[ Start here ]</div>
+      <h2 class="h2" id="onbH">Get your steps<br>right now.</h2>
+      <p class="p">Answer a few questions and your plan appears right away: meetings and helplines near you, and one step for each day. Nothing leaves this device. You can save it with a private account at the end.</p>
+      <span class="onbTime"><i></i>Takes 3–5 minutes</span>
+      <div class="onbLinks"><button class="link" id="onbSkip" type="button">I just want to check out resources</button><button class="link" id="onbSign" type="button">I already have an account</button></div>
+      <div class="sos sosBox" style="margin-top:22px"></div>
+    </div>
+    <div id="onbSlot"></div>
+  </div>
+</div>
+
 <main>
-<!-- 01 HERO + SIGN UP -->
+<!-- 01 HERO -->
 <section id="s1">
   <div class="heroRow">
     <div class="heroL live">
@@ -445,10 +489,9 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
       <div class="eyebrow rise d1">[ Private recovery plan ]</div>
       <h1 class="h1 rise d2">One day. One chip.</h1>
       <p class="heroP rise d3">A 30-day to one-year plan built around where you live, what you're stepping away from and the hours that are hardest. It stays on this device.</p>
-      <div class="sos rise d3" id="sos"></div>
+      <div class="sos sosBox rise d3" id="sos"></div>
       <div class="cue rise d3"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>Scroll</div>
     </div>
-    <div class="glass live rise d3" id="auth"></div>
   </div>
 </section>
 
@@ -501,6 +544,18 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
     <div class="glass calc reveal" data-d=".32" id="calc" hidden></div>
     <div class="case reveal" data-d=".35" id="case"></div>
     <div class="dataRow reveal" data-d=".4" id="dataRow"></div>
+  </div>
+</section>
+
+<!-- 05 ACCOUNT (optional, after the questions) -->
+<section id="s5">
+  <div class="grid12">
+    <div class="c5 live">
+      <div class="label reveal">[ 05 — Keep it ]</div>
+      <h2 class="h2 reveal" data-d=".1">Make it yours.<br>Keep it quiet.</h2>
+      <p class="p reveal" data-d=".2">An account is optional. It locks your plan, chips and notes on this device with a password, under any username you like. No email, no real name.</p>
+    </div>
+    <div class="c7 live"><div class="glass reveal" data-d=".2" id="auth"></div></div>
   </div>
 </section>
 </main>
@@ -752,27 +807,26 @@ const copyText = async (t) => { try { await navigator.clipboard.writeText(t); to
 let authMode = 'create', gReady = false, gPending = null;
 function renderAuth(){
   const el = $('#auth');
-  if (S.user || S.guest) {
+  if (S.user) {
     const st = stats();
     el.innerHTML = `<div class="welcome">
-      ${S.guest ? `<span class="guestTag">Guest · nothing is saved</span>` : ''}
-      <h3>${S.profile?.nick ? 'Welcome back, ' + esc(S.profile.nick) + '.' : (S.guest ? 'Looking around.' : 'Welcome back.')}</h3>
+      <h3>${S.profile?.nick ? 'Welcome back, ' + esc(S.profile.nick) + '.' : 'Welcome back.'}</h3>
       <p class="fine" style="margin:0">${S.profile ? `Day ${Math.min(Math.max(st.dayNo,0),st.len) || 1} of ${st.len}. Mark today when it's done.` : 'Answer a few questions and your 30 days appear.'}</p>
       <div class="kpis"><div><b>${st.chips}</b><span>Chips</span></div><div><b>${st.streak}</b><span>Streak</span></div><div><b>${st.money}</b><span>Kept</span></div></div>
       <div class="row2">
         <button class="ghost dark" data-go="${S.profile?'s3':'s2'}">${S.profile?'Open my plan':'Start my plan'}</button>
         ${S.user && S.profile && CFG.dailyCheckin ? `<button class="ghost" id="todayBtn">Today</button>` : ''}
         ${S.profile ? `<button class="ghost" id="remind1">${IC.bell}Reminder</button>` : ''}
-        ${S.guest ? `<button class="ghost" id="toCreate">Save with an account</button>` : `<button class="ghost" id="lockBtn">${IC.lock}Lock</button>`}
+        <button class="ghost" id="lockBtn">${IC.lock}Lock</button>
       </div></div>`;
     el.querySelector('#lockBtn')?.addEventListener('click', lock);
     el.querySelector('#remind1')?.addEventListener('click', reminderDlg);
     el.querySelector('#todayBtn')?.addEventListener('click', showToday);
-    el.querySelector('#toCreate')?.addEventListener('click', () => { S.guest = false; authMode='create'; renderAuth(); });
     return;
   }
   const c = authMode === 'create';
   el.innerHTML = `
+    ${S.profile && c ? `<div class="saveHead"><h3>Save your plan</h3><p class="fine" style="margin:0 0 14px">Your plan is ready but not saved yet. Lock it on this device so it's here next time.</p></div>` : !c ? `<div class="saveHead"><h3>Welcome back</h3><p class="fine" style="margin:0 0 14px">Unlock the plan you saved on this device.</p></div>` : ''}
     <div class="tabs"><button class="${c?'on':''}" data-m="create">Create account</button><button class="${c?'':'on'}" data-m="signin">Sign in</button></div>
     ${gPending ? `<div class="gTag">${IC.lock}<span>Signed in with Google. ${c ? 'Now make a password' : 'Now enter your password'} to ${c?'lock':'unlock'} your plan on this device.</span></div>` : gReady ? `<div id="gWrap"></div>` : `<button class="google" id="gBtn" type="button"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>`}
     <div class="or">or stay anonymous</div>
@@ -783,10 +837,8 @@ function renderAuth(){
       <p class="msg" id="authMsg"></p>
       <button class="cta" type="submit">${c?'Create private account':'Unlock my plan'}<span class="orb">${IC.chev}</span></button>
     </form>
-    <p class="fine">Saved only in this browser, locked with your password. No email, no real name. If you forget the password, the plan can't be recovered.</p>
-    <button class="link" id="guestBtn" type="button">Just look around without saving</button>`;
+    <p class="fine">Saved only in this browser, locked with your password. No email, no real name. If you forget the password, the plan can't be recovered.</p>`;
   el.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { authMode = b.dataset.m; renderAuth(); });
-  el.querySelector('#guestBtn').onclick = () => { S.guest = true; S.profile = null; S.log = {}; S.history = []; S.meta = freshMeta(); afterAuth(); };
   el.querySelector('#gBtn')?.addEventListener('click', google);
   const gw = el.querySelector('#gWrap'); if (gw) try { window.google.accounts.id.renderButton(gw, {theme:'outline', size:'large', shape:'pill', text:'continue_with', width:Math.min(336, el.clientWidth - 44)}); } catch {}
   if (gPending) { const b = document.createElement('button'); b.type = 'button'; b.className = 'link'; b.textContent = 'Use a different account'; b.onclick = () => { gPending = null; renderAuth(); }; el.appendChild(b); }
@@ -802,8 +854,8 @@ function renderAuth(){
       const id = await userId(u); const raw = store.get(id);
       if (c) {
         if (raw) throw new Error('That username is already used on this device. Sign in instead.');
-        S.salt = crypto.getRandomValues(new Uint8Array(16)); S.key = await derive(p, S.salt); S.user = id; S.profile = null; S.log = {}; S.history = []; S.meta = freshMeta();
-        if (!store.set(id, JSON.stringify(await seal({profile:null,log:{},theme:S.theme})))) toast('This browser blocks saving. Your plan lasts until you close the page, unless you copy a backup code.');
+        S.salt = crypto.getRandomValues(new Uint8Array(16)); S.key = await derive(p, S.salt); S.user = id; if (!S.profile) { S.log = {}; S.history = []; S.meta = freshMeta(); }
+        if (!store.set(id, JSON.stringify(await seal({profile:S.profile, log:S.log, history:S.history, meta:S.meta, theme:S.theme})))) toast('This browser blocks saving. Your plan lasts until you close the page, unless you copy a backup code.');
       } else {
         if (!raw) throw new Error('No account with that username on this device.');
         const rec = JSON.parse(raw); const salt = unb64(rec.salt); const key = await derive(p, salt);
@@ -822,7 +874,7 @@ function google(){
 function initGoogle(){
   if (!GOOGLE_CLIENT_ID) return;
   const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
-  s.onload = () => { try { window.google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID, callback:onGoogle, auto_select:false, cancel_on_tap_outside:true}); gReady = true; if (!S.user && !S.guest) renderAuth(); } catch {} };
+  s.onload = () => { try { window.google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID, callback:onGoogle, auto_select:false, cancel_on_tap_outside:true}); gReady = true; if (!S.user) renderAuth(); } catch {} };
   document.head.appendChild(s);
 }
 async function onGoogle(r){
@@ -831,7 +883,7 @@ async function onGoogle(r){
     gPending = {uname}; authMode = exists ? 'signin' : 'create'; renderAuth(); $('#authForm input[name=p]')?.focus();
   } catch { toast('Google sign-in failed. Use a private username instead.'); }
 }
-function afterAuth(){ renderAll(); if (S.user) recordVisit();
+function afterAuth(){ closeOnb(); renderAll(); if (S.user) recordVisit();
   if (S.user && S.profile && CFG.dailyCheckin && S.meta.checkin !== today()) showToday(); else go(S.profile ? 's3' : 's2'); }
 function lock(){ closeToday(true); Object.assign(S,{user:null,key:null,salt:null,guest:false,profile:null,log:{},history:[],meta:freshMeta()}); authMode='signin'; renderAll(); }
 
@@ -848,17 +900,9 @@ const OPT = (name, list, multi) => `<div class="opts" data-name="${name}" ${mult
 const STEPS = 4; let qStep = 0;
 function renderQuiz(){
   const el = $('#quiz');
-  if (!S.user && !S.guest) {
-    el.innerHTML = `<div class="lock"><span class="guestTag">${IC.lock} Locked</span><h3>Your story starts with a private account.</h3>
-      <p class="fine" style="margin:0 0 16px">Make one at the top with any username. Nothing leaves this browser. Or look around without saving.</p>
-      <div class="row2"><button class="ghost dark" data-go="s1">Create an account</button><button class="ghost" id="qGuest">Look around</button></div></div>`;
-    el.querySelector('#qGuest').onclick = () => { S.guest = true; afterAuth(); };
-    return;
-  }
   const C = Object.entries(COUNTRIES).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('');
   el.innerHTML = `
-    ${S.guest ? `<span class="guestTag">Guest · nothing is saved</span>` : ''}
-    <div class="qtop"><span id="qCount">Step 1 of 4</span><span>${S.profile ? 'Editing your answers' : 'About 3 minutes'}</span></div>
+    <div class="qtop"><span id="qCount">Step 1 of 4</span><span>${S.profile ? 'Editing your answers' : '3–5 minutes'}</span></div>
     <div class="qbar"><i id="qBar"></i></div>
     <form id="qForm" novalidate>
     <div class="qstep on">
@@ -885,7 +929,7 @@ function renderQuiz(){
     </div>
     <div class="qstep">
       <h3>Your life right now</h3><p>Nobody sees this but you.</p>
-      <div class="q"><span>Who's in your corner?</span>${OPT('support',[['partner','A partner'],['family','Family'],['friend','A friend'],['sponsor','A sponsor or coach'],['none','Nobody yet']])}</div>
+      <div class="q"><span>Who's in your corner? <em>(pick all that apply)</em></span>${OPT('support',[['partner','A partner'],['family','Family'],['friend','A friend'],['sponsor','A sponsor or coach'],['none','Nobody yet']],true)}</div>
       <label class="f"><span>Their first name (optional)</span><input name="supportName" maxlength="30" autocomplete="off"></label>
       <div class="q"><span>Treatment</span>${OPT('treatment',[['now','In treatment now'],['past','Used to be'],['never','Never']])}</div>
       <div class="q"><span>Have you tried to quit before?</span>${OPT('attempts',[['first','This is my first try'],['few','Once or twice'],['many','Many times']])}</div>
@@ -895,7 +939,7 @@ function renderQuiz(){
     <div class="qstep">
       <h3>Your triggers and style</h3><p>We'll flag the days and hours that need a plan.</p>
       <div class="q"><span>What usually sets it off? <em>(pick all that apply)</em></span>${OPT('triggers',Object.entries(TRIG).map(([k,v])=>[k,v[0]]),true)}</div>
-      <div class="q"><span>Your riskiest time of day</span>${OPT('riskTime',[['mornings','Mornings'],['afternoons','Afternoons'],['evenings','Evenings'],['late nights','Late nights']])}</div>
+      <div class="q"><span>Your riskiest times of day <em>(pick all that apply)</em></span>${OPT('riskTime',[['mornings','Mornings'],['afternoons','Afternoons'],['evenings','Evenings'],['late nights','Late nights']],true)}</div>
       <div class="q"><span>Meeting style</span>${OPT('style',[['12step','12-step'],['secular','Non-12-step'],['both','Both'],['unsure','Not sure']])}</div>
       <div class="q"><span>Meetings</span>${OPT('format',[['inperson','In person'],['online','Online'],['both','Both']])}</div>
       ${CFG.appBlocker ? `<div class="q"><span>Apps you use for it <em>(we'll show you how to block them)</em></span>${OPT('apps',APPS.map(a=>[a.k,a.n]),true)}</div>
@@ -905,13 +949,16 @@ function renderQuiz(){
     <div class="qnav"><button type="button" class="ghost" id="qBack">Back</button><button type="submit" class="cta" id="qNext">Next<span class="orb">${IC.chev}</span></button></div>
     </form>`;
   const f = el.querySelector('#qForm');
-  const p0 = S.profile || {country:'US',age:'26',addictions:[],years:'1to3',freq:'most',start:today(),length:'30',support:'none',treatment:'never',attempts:'first',mental:[],triggers:[],riskTime:'evenings',style:'both',format:'both'};
+  const p0 = S.profile || {country:'US',age:'26',addictions:[],years:'1to3',freq:'most',start:today(),length:'30',support:[],treatment:'never',attempts:'first',mental:[],triggers:[],riskTime:[],style:'both',format:'both'};
   const p = {length:'30', ...p0};
   ['nick','country','postal','region','city','start','supportName','spend','otherApps'].forEach(k => { if (p[k] != null && f[k]) f[k].value = p[k]; });
   el.querySelectorAll('.opts').forEach(o => {
     const v = p[o.dataset.name], multi = o.hasAttribute('data-multi');
-    o.querySelectorAll('button').forEach(b => { if (multi ? (v||[]).includes(b.dataset.v) : v === b.dataset.v) b.classList.add('on');
-      b.onclick = () => { if (!multi) o.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.toggle('on', multi ? !b.classList.contains('on') : true); }; });
+    o.querySelectorAll('button').forEach(b => { if (multi ? arr(v).includes(b.dataset.v) : v === b.dataset.v) b.classList.add('on');
+      b.onclick = () => { if (!multi) o.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+        else if (b.dataset.v === 'none') o.querySelectorAll('button').forEach(x=>{ if (x !== b) x.classList.remove('on'); });
+        else o.querySelector('[data-v=none]')?.classList.remove('on');
+        b.classList.toggle('on', multi ? !b.classList.contains('on') : true); }; });
   });
   const labels = () => { const c = COUNTRIES[f.country.value]; el.querySelector('#postalL').textContent = c.postal; el.querySelector('#regionL').textContent = c.region; };
   f.country.onchange = labels; labels();
@@ -933,8 +980,12 @@ function renderQuiz(){
     const changedStart = S.profile && S.profile.start !== data.start, first = !S.profile;
     S.profile = data; if (changedStart) S.log = {};
     if (first) S.meta.checkin = today();
-    save(); renderAll(); toast(`Your ${planLen(data)}-day plan is ready`);
-    if (first && CFG.calculator) dialog(calcHtml(data) + `<button class="cta" data-x>See my plan<span class="orb">${IC.chev}</span></button>`, c => c.querySelector('[data-x]').onclick = () => { closeDlg(); go('s3'); });
+    if (!S.user) S.guest = true;
+    closeOnb(); save(); renderAll(); toast(S.user ? `Your ${planLen(data)}-day plan is ready` : `Your plan is ready. Save it with a private account at the bottom of the page.`);
+    const saveBtn = S.user ? '' : `<button class="link" data-save style="display:block;margin:10px auto 0">Save it with a private account</button>`;
+    if (first && CFG.calculator) dialog(calcHtml(data) + `<button class="cta" data-x>See my steps<span class="orb">${IC.chev}</span></button>${saveBtn}`, c => {
+      c.querySelector('[data-x]').onclick = () => { closeDlg(); go('s3'); };
+      c.querySelector('[data-save]')?.addEventListener('click', () => { closeDlg(); go('s5'); }); });
     else go('s3');
   };
 }
@@ -953,10 +1004,12 @@ const zipState = z => { if (!/^\d{5}/.test(z)) return ''; const n = +z.slice(0,3
 
 /* ============ plan generator ============ */
 const has = (p,a) => p.addictions.includes(a);
+const arr = v => Array.isArray(v) ? v : v ? [v] : [];
+const risks = p => { const r = arr(p.riskTime); return r.length ? r.join(' and ') : 'evenings'; };
 const C_ = p => COUNTRIES[p.country] || COUNTRIES.OTHER;
 const locStr = p => [p.city, p.region, p.postal, p.country !== 'OTHER' ? C_(p).name : ''].filter(Boolean).join(', ');
 const maps = (q,p) => 'https://www.google.com/maps/search/' + encodeURIComponent(q + (locStr(p) ? ' near ' + locStr(p) : ''));
-const who = p => { const n = p.supportName; return ({partner:n||'your partner',family:n||'your family',friend:n||'your friend',sponsor:n||'your sponsor or coach'})[p.support] || ''; };
+const who = p => { const n = p.supportName, s = ['partner','sponsor','family','friend'].find(x => arr(p.support).includes(x)); return ({partner:n||'your partner',family:n||'your family',friend:n||'your friend',sponsor:n||'your sponsor or coach'})[s] || ''; };
 function fellowships(p){
   const own = []; p.addictions.forEach(a => ADD[a].fel.forEach(x => { if (!own.find(y=>y.n===x.n)) own.push(x); }));
   if (p.style === 'secular' || !own.length) return SECULAR.slice();
@@ -1009,7 +1062,7 @@ function buildPlan(p){
     `Write three lists for ${words}: what you'll stop, what's risky, what's healthy.`,
     'Write your chain: feeling, first step, use. Pick an exit at each link.',
     p.style === 'secular' ? 'Ask someone after a meeting for their phone number.' : 'Ask someone at a meeting for a phone number, or to be a temporary sponsor.',
-    `Plan your riskiest hours (${p.riskTime||'evenings'}) for the rest of the week, hour by hour.`,
+    `Plan your riskiest hours (${risks(p)}) for the rest of the week, hour by hour.`,
     'Fill the boredom gap: book three activities of 30+ minutes this week.',
     'Set a sleep routine: same bedtime, phone charging outside the bedroom.',
     'Move for 30 minutes. A long walk counts.',
@@ -1064,13 +1117,13 @@ function safetyRows(p){
   if (has(p,'alcohol') || has(p,'benzos')) r.push(['Shakes, sweats, racing heart or seeing things after stopping','Get medical care the same day','red']);
   if (has(p,'benzos')) r.push(['Thinking of stopping benzos or sleeping pills','Taper only with a doctor. Never stop suddenly.','red']);
   if (has(p,'opioids')) r.push(['Someone won\'t wake up or is barely breathing',`Give naloxone, call ${C.emergency}, stay with them`,'red']);
-  if (has(p,'sex')) { r.push(['Possible HIV exposure in the last 72 hours','Ask a clinic or ER for PEP right away','yellow']); if (p.support==='partner') r.push(['Until you both have results','Use condoms, and be honest about the risk','yellow']); }
+  if (has(p,'sex')) { r.push(['Possible HIV exposure in the last 72 hours','Ask a clinic or ER for PEP right away','yellow']); if (arr(p.support).includes('partner')) r.push(['Until you both have results','Use condoms, and be honest about the risk','yellow']); }
   if (p.age === 'u18') r.push(['You\'re under 18','Talk to a trusted adult or school counselor. Youth helplines can help too.','yellow']);
-  r.push(['Every morning',`Name your riskiest hours (${p.riskTime||'evenings'}) and who you'll call`,'green']);
+  r.push(['Every morning',`Name your riskiest hours (${risks(p)}) and who you'll call`,'green']);
   r.push(['Every craving','Wait 20 minutes, eat, move, call','green']);
   r.push(['Every night','Mark today\'s chip. After a slip, tell someone and carry on','green']);
   const fams = [...new Map(p.addictions.map(a=>ADD[a].fam).filter(Boolean).map(f=>[f.n,f])).values()];
-  if (['partner','family'].includes(p.support)) r.push([`For ${w}: their own support`, fams.length ? fams.map(f=>f.n).join(', ') + ', their own counselor' + (has(p,'sex')?' and their own STI test':'') : 'Their own counselor and support group','green']);
+  if (arr(p.support).some(x => x==='partner' || x==='family')) r.push([`For ${w}: their own support`, fams.length ? fams.map(f=>f.n).join(', ') + ', their own counselor' + (has(p,'sex')?' and their own STI test':'') : 'Their own counselor and support group','green']);
   return r;
 }
 function numberRows(p){
@@ -1083,7 +1136,7 @@ function numberRows(p){
   if (C === COUNTRIES.OTHER) r.push({n:'Find A Helpline',u:'https://findahelpline.com',use:'Free helplines by country',c:'blue'});
   fellowships(p).forEach(f=>r.push({n:f.n,u:f.u,use:'Meetings, in person and online',c:'purple'}));
   const fams = [...new Map(p.addictions.map(a=>ADD[a].fam).filter(Boolean).map(f=>[f.n,f])).values()];
-  if (['partner','family'].includes(p.support)) fams.forEach(f=>r.push({n:f.n+` (for ${who(p)})`,u:f.u,use:'Their own support',c:'green'}));
+  if (arr(p.support).some(x => x==='partner' || x==='family')) fams.forEach(f=>r.push({n:f.n+` (for ${who(p)})`,u:f.u,use:'Their own support',c:'green'}));
   if (locStr(p)) {
     r.push({n:'Addiction treatment near you',u:maps('addiction treatment center',p),use:'Search near '+locStr(p),c:'orange'});
     if (has(p,'sex')) r.push({n:'STI and HIV testing near you',u:maps('STI testing clinic',p),use:'Tests and PEP',c:'orange'});
@@ -1097,7 +1150,7 @@ function relapseRows(p){
     ['The urge won\'t quit','Surf it: notice where you feel it, breathe slowly, rate it 1 to 10 every few minutes and watch it change.','"It\'s a 7. I can ride a 7."','blue'],
     ['"Just one" thinking',`Play the tape forward: the first one, then the next, then the lie, then the next morning. Say all of it out loud.`,'"One doesn\'t end at one for me."','purple'],
     ['Before any craving','Make a phone note with 3 reasons to stay sober and 3 people to call. Pin it to your home screen.','My reasons: ____','blue'],
-    ['Every morning (5 min)','Check today for risky times, places, people and money. Decide now what you\'ll do instead.',`"If it's ${(p.riskTime||'evenings').replace(/s$/,'')} and I'm alone, then I call ____."`,'blue'],
+    ['Every morning (5 min)','Check today for risky times, places, people and money. Decide now what you\'ll do instead.',`"If it's ${(arr(p.riskTime)[0]||'evenings').replace(/s$/,'')} and I'm alone, then I call ____."`,'blue'],
   ];
   p.addictions.forEach(a => { const x = ADD[a].rp; if (x) r.push([x[0],x[1],x[2],'purple']); });
   p.triggers.forEach(t => { const x = TRIG[t]; if (x) r.push([x[1],x[2],x[3],'purple']); });
@@ -1193,8 +1246,12 @@ $$('.ptabs button').forEach(b => b.onclick = () => { ptab = b.dataset.t; renderT
 /* ============ chips section ============ */
 function renderChips(){
   const st = stats(), next = [1,7,14,21,30,60,90,180,365].find(m=>m>st.chips) || 365;
-  $('#big').innerHTML = [[st.chips,'Chips earned'],[st.streak,'Day streak'],[S.profile?Math.min(Math.max(st.dayNo,0),st.len):0,'Day of '+st.len],[st.money,'Money kept']]
-    .map(([b,s])=>`<div class="glass"><b>${esc(b)}</b><span>${s}</span></div>`).join('');
+  const c = S.profile ? calc(S.profile) : null, life = c?.life.find(l => /year|month/.test(l.v));
+  const hrsBack = c ? Math.round(st.chips * c.hrs * c.perWeek / 7) : 0, short = v => esc(v).replace(' years',' <small>yrs</small>').replace(' months',' <small>mo</small>');
+  $('#big').innerHTML = [[esc(st.chips),'Chips earned'],[esc(st.streak),'Day streak'],[S.profile?Math.min(Math.max(st.dayNo,0),st.len):0,'Day of '+st.len],[esc(st.money),'Money kept'],
+    [hrsBack + ' <small>h</small>','Time back so far'],
+    life ? [short(life.v), 'Est. extra life*'] : c?.hrs ? [c.daysYear + ' <small>days</small>','Est. time back a year*'] : ['—','Est. extra life*']]
+    .map(([b,s])=>`<div class="glass"><b>${b}</b><span>${s}</span></div>`).join('');
   const tries = (S.history||[]).length;
   $('#case').innerHTML = (tries ? `<em style="width:100%">Try ${tries+1}. Best run so far: ${Math.max(st.chips, ...S.history.map(h=>h.chips||0))} ${Math.max(st.chips, ...S.history.map(h=>h.chips||0))===1?'day':'days'}.</em>` : '') + (st.earned.length ? st.earned.map((d,i)=>`<i style="animation-delay:${i*.05}s" title="Day ${d}">${d}</i>`).join('') : `<em>${S.profile ? `Your first chip is one sober day away. Next milestone: ${next} ${next===1?'day':'days'}.` : 'Your chips will collect here.'}</em>`);
   const r = $('#dataRow');
@@ -1331,12 +1388,31 @@ function applyBrand(){
 const telOf = s => 'tel:' + String(s).replace(/[^\d+]/g, '');
 function renderSos(){
   const p = S.profile, C = p ? C_(p) : COUNTRIES.US, us = !p || p.country === 'US', person = C.lines?.find(l => l.p);
-  $('#sos').innerHTML = `<b>Need someone right now?</b>` + (us
+  const html = `<b>Need someone right now?</b>` + (us
     ? `<a class="hot" href="tel:988">${IC.phone}Call 988</a><a href="sms:988">Text 988</a><a href="https://988lifeline.org/chat/" target="_blank" rel="noopener">Chat</a><a href="tel:18006624357">${IC.phone}Talk to a person</a>
        <small>988 Lifeline and SAMHSA's free helpline (1-800-662-4357) answer 24/7. A real person picks up. Outside the US? <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a></small>`
     : `${/\d/.test(C.crisis.p||'') ? `<a class="hot" href="${telOf(C.crisis.p)}">${IC.phone}Call ${esc(C.crisis.p)}</a>` : ''}${person ? `<a href="${telOf(person.p)}">${IC.phone}Talk to a person</a>` : ''}<a href="https://findahelpline.com" target="_blank" rel="noopener">Find a helpline</a>
        <small>${esc(C.crisis.n)}${person ? ` and ${esc(person.n)} (${esc(person.p)})` : ''}. Emergency: ${esc(C.emergency)}.</small>`);
+  $$('.sosBox').forEach(b => b.innerHTML = html);
 }
+
+/* ============ questions first: the start screen ============ */
+const onbOpen = () => $('#onb').classList.contains('on');
+function hasAccountHere(){ try { return Object.keys(localStorage).some(k => k.startsWith('grounded.') && k !== 'grounded.theme'); } catch { return false; } }
+function openOnb(){
+  if (S.user || S.profile) return;
+  $('#onbSlot').appendChild($('#quiz')); $('#quiz').classList.add('on');
+  const back = hasAccountHere(); $('#onbH').innerHTML = back ? 'Welcome back.<br>Start here.' : 'Get your steps<br>right now.';
+  $('#onbSign').textContent = back ? 'Sign in to my saved plan' : 'I already have an account';
+  document.documentElement.classList.add('locked'); $('#onb').classList.add('on'); $('#onb').scrollTop = 0; calmCheck();
+}
+function closeOnb(){
+  if (!onbOpen()) return;
+  $('#s2 .c7').appendChild($('#quiz'));
+  $('#onb').classList.remove('on'); document.documentElement.classList.remove('locked'); calmCheck(); smooth.sync();
+}
+$('#onbSkip').onclick = () => { closeOnb(); go('help'); };
+$('#onbSign').onclick = () => { closeOnb(); authMode = 'signin'; renderAuth(); go('s5'); setTimeout(() => $('#authForm input[name=u]')?.focus({preventScroll:true}), 900); };
 
 /* ============ "what you get back" calculator ============ */
 const LIFE_SRC = {
@@ -1561,7 +1637,7 @@ function renderFooter(){
   $('#helpLines').innerHTML = lines.map(l => { const inner = `<span><b>${esc(l.n)}${l.p?' · '+esc(l.p):''}</b><small>${esc(l.d||'')}</small></span><span class="orb">${l.u?IC.arrow:IC.phone}</span>`;
     return l.u ? `<a class="helpLine" href="${esc(l.u)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="helpLine">${inner}</div>`; }).join('') +
     `<p style="font:11px var(--font-mono);color:rgba(255,255,255,.4);margin:6px 0 0">${p?'Numbers for '+esc(C.name)+'.':'US numbers shown. Your plan switches them to your country.'}</p>`;
-  const cols = [['Your plan',[['Your story','#story','s2'],['30 days','#plan','s3'],['Chips','#chips','s4'],['Get help now','#help','help']]],
+  const cols = [['Your plan',[['Your story','#story','s2'],['30 days','#plan','s3'],['Chips','#chips','s4'],['Save your plan','#save','s5'],['Get help now','#help','help']]],
     ['Meetings',[['Alcoholics Anonymous','https://www.aa.org/find-aa'],['Narcotics Anonymous','https://www.na.org/meetingsearch/'],['Cocaine Anonymous','https://ca.org/meetings/'],['SMART Recovery','https://meetings.smartrecovery.org']]],
     ['Find help',[['Find A Helpline','https://findahelpline.com'],['FindTreatment.gov (US)','https://findtreatment.gov'],['Al-Anon (families)','https://al-anon.org'],['Gamblers Anonymous','https://www.gamblersanonymous.org']]]];
   $('#fcols').innerHTML = cols.map(([h,ls],i)=>`<div class="reveal" data-d="${i*.08}"><h5>${h}</h5><ul>${ls.map(([l,u,g])=>`<li><a href="${u}" ${g?`data-go="${g}"`:'target="_blank" rel="noopener"'}>${l}${IC.arrow}</a></li>`).join('')}</ul></div>`).join('');
@@ -1583,7 +1659,7 @@ function renderAll(){ renderAuth(); renderQuiz(); renderPlan(); renderChips(); r
 
 /* which chips float: visitors see the milestone set; signed-in people see a starter chip plus one per sober day */
 function chipSpecs(){
-  if (S.user) {
+  if (S.user || (S.guest && S.profile)) {
     const max = CFG.userMaxChips; if (max <= 0) return [];
     const att = (S.history||[]).length, earned = stats().chips;
     const days = Math.min(earned, max - 1), first = earned - days + 1;
@@ -1597,7 +1673,7 @@ function syncChips(){ try { scene?.setChips(chipSpecs()); } catch {} $('#stage')
 let quizInView = false;
 function calmCheck(){
   const a = document.activeElement, typing = !!(a && a.matches?.('input,textarea,select') && !a.closest('#drawer'));
-  const calm = (CFG.hideWhileTyping && (typing || (quizInView && !!$('#qForm')))) || $('#today').classList.contains('on');
+  const calm = (CFG.hideWhileTyping && (typing || (quizInView && !!$('#qForm')))) || $('#today').classList.contains('on') || $('#onb').classList.contains('on');
   control.calm = calm; $('#stage').classList.toggle('calm', calm);
 }
 addEventListener('focusin', () => setTimeout(calmCheck)); addEventListener('focusout', () => setTimeout(calmCheck));
@@ -1610,12 +1686,12 @@ const smooth = (() => {
   const max = () => document.documentElement.scrollHeight - innerHeight;
   const tick = () => { cur += (target - cur) * 0.09; if (Math.abs(target - cur) < 0.5) { cur = target; anim = false; } scrollTo(0, cur); if (anim) requestAnimationFrame(tick); };
   const start = () => { if (!anim) { anim = true; cur = scrollY; requestAnimationFrame(tick); } };
-  if (!reduce) addEventListener('wheel', e => { if (e.ctrlKey || e.target.closest?.('.native,#drawer,.modal,textarea,select')) return; e.preventDefault();
+  if (!reduce) addEventListener('wheel', e => { if (document.documentElement.classList.contains('locked') || e.ctrlKey || e.target.closest?.('.native,#drawer,.modal,#today,textarea,select')) return; e.preventDefault();
     target = Math.max(0, Math.min(max(), target + e.deltaY * (e.deltaMode === 1 ? 40 : 1))); start(); }, {passive:false});
   addEventListener('scroll', () => { if (!anim) target = cur = scrollY; }, {passive:true});
   return { to(y){ target = Math.max(0, Math.min(max(), y)); if (reduce) scrollTo(0,target); else start(); }, sync(){ target = cur = scrollY; } };
 })();
-function go(id){ const el = id === 'help' ? $('#help') : $('#'+id); if (el) smooth.to(el.getBoundingClientRect().top + scrollY - (id==='s1'?0:10)); }
+function go(id){ if (onbOpen()) return; const el = id === 'help' ? $('#help') : $('#'+id); if (el) smooth.to(el.getBoundingClientRect().top + scrollY - (id==='s1'?0:10)); }
 document.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); go(a.dataset.go); });
 
 /* reveals */
@@ -1635,7 +1711,9 @@ function computeProgress(){ pQueued = false;
   const secs = ['#s1','#s2','#s3','#s4'].map(s=>$(s)); const tops = secs.map(s=>s.offsetTop); tops.push(tops[3] + secs[3].offsetHeight);
   const y = scrollY, vh = innerHeight || 1; let pr = 4 + (y - tops[4]) / vh;
   for (let i=0;i<4;i++) if (y < tops[i+1]) { pr = i + (y - tops[i]) / Math.max(1, tops[i+1]-tops[i]); break; }
-  control.progress = Math.max(0, pr); applyBg(); $('header').classList.toggle('scrolled', y > 20); }
+  control.progress = Math.max(0, pr); applyBg(); $('header').classList.toggle('scrolled', y > 20);
+  const cur = ['', 's2', 's3', 's4', 'help'][Math.min(4, Math.floor(control.progress + .35))];
+  $$('header nav a').forEach(a => a.classList.toggle('on', a.dataset.go === cur)); }
 const queueP = () => { if (!pQueued) { pQueued = true; requestAnimationFrame(computeProgress); } };
 addEventListener('scroll', queueP, {passive:true}); addEventListener('resize', queueP);
 
@@ -1893,7 +1971,7 @@ requestAnimationFrame(loaderTick);
 
 /* ============ boot ============ */
 let miniViewer = null;
-renderThemes(); renderAll(); applyBg(true); initGoogle();
+renderThemes(); renderAll(); applyBg(true); initGoogle(); openOnb();
 await Promise.race([Promise.all([document.fonts.load('700 100px Raleway'), document.fonts.load('700 32px "JetBrains Mono"')]), new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
 if (location.protocol.startsWith('http')) try { const r = await Promise.race([fetch('/api/settings').then(r => r.ok ? r.json() : null), new Promise(r=>setTimeout(()=>r(null),1500))]); if (r && typeof r === 'object') { CFG = {...DEFAULTS, ...r, brand:{...BRAND0, ...(r.brand||{})}}; renderAll(); } } catch {}
 applyBrand();
