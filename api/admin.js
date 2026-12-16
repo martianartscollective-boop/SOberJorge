@@ -29,8 +29,22 @@ export default async function handler(req, res) {
     await redis('SET', 'settings', JSON.stringify(settings));
     return res.json({ ok: true, settings });
   }
+  if (req.body.action === 'tricks') {
+    const all = (await redis('HGETALL', 'tricks')) || [], list = [];
+    for (let i = 1; i < all.length; i += 2) { try { list.push(JSON.parse(all[i])); } catch {} }
+    list.sort((a, b) => (a.ok - b.ok) || b.ts - a.ts);
+    return res.json({ tricks: list.slice(0, 300) });
+  }
+  if (req.body.action === 'trick') {
+    const id = String(req.body.id || '').slice(0, 20), raw = await redis('HGET', 'tricks', id);
+    if (!raw) return res.status(404).json({ error: 'Not found.' });
+    if (req.body.op === 'delete') await redis('HDEL', 'tricks', id);
+    else await redis('HSET', 'tricks', id, JSON.stringify({ ...JSON.parse(raw), ok: req.body.op === 'approve', reports: req.body.op === 'approve' ? 0 : JSON.parse(raw).reports }));
+    return res.json({ ok: true });
+  }
   const flat = (await redis('HGETALL', 'subs')) || [];
   let confirmed = 0, pending = 0;
   for (let i = 1; i < flat.length; i += 2) { try { JSON.parse(flat[i]).confirmed ? confirmed++ : pending++; } catch {} }
-  return res.json({ settings: await readSettings(), stats: { confirmed, pending } });
+  const texts = (await redis('HLEN', 'smssubs')) || 0;
+  return res.json({ settings: await readSettings(), stats: { confirmed, pending, texts } });
 }

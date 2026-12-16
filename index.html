@@ -137,7 +137,7 @@ html.locked,html.locked body{overflow:hidden}
 @media(min-width:768px){.onbHead .h2{font-size:clamp(56px,5.2vw,76px)}}.onbHead .p{margin-top:18px}
 .onbTime{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:8px 14px;border-radius:99px;background:#fff;font:600 13px var(--font-raleway);color:var(--ink);box-shadow:0 8px 20px -12px rgba(14,42,197,.4)}
 .onbTime i{width:8px;height:8px;border-radius:50%;background:#22c55e}
-.onbLinks{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:10px}
+.onbLinks{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:10px}#onbJoined{display:contents}
 #onb #quiz{opacity:1;transform:none;filter:none}
 @media(min-width:768px){#onb{padding:130px 48px 70px}}
 @media(min-width:1024px){.onbIn{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:60px;align-items:start}}
@@ -373,8 +373,8 @@ footer{position:relative;z-index:10;background:#0a0a0a;color:#fff;border-radius:
   .gbtn,.pill{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.7)}
 }
 /* start page: only "Get help now" in the bar */
-html.locked header nav a:not([data-go=help]){display:none}
-html.locked header nav a[data-go=help]{flex:1 1 100%;color:var(--ink);font-weight:700}
+html.locked header nav a:not([data-go=help]):not([data-go=tips]){display:none}
+html.locked header nav a[data-go=help],html.locked header nav a[data-go=tips]{flex:1 1 50%;color:var(--ink);font-weight:700}
 .startBtn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:600 12px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;padding:12px 18px;min-height:44px}
 .startBtn svg{width:14px;height:14px}
 .onbRes{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;min-height:54px;margin-top:20px;border-radius:99px;border:2px solid var(--ink);background:#fff;font:700 16px var(--font-raleway);color:var(--ink)}
@@ -391,6 +391,90 @@ body{top:0!important}
 .xl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(0,0,0,.06)}
 .xl small{font:500 12px/1.4 var(--font-raleway);color:#525252}
 .day textarea{min-height:150px}
+/* urge button in the header */
+#slipBtn{position:relative;color:#c2410c}
+#slipBtn::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#f97316;box-shadow:0 0 0 2px #fff}
+@media(max-width:767px){#openDrawer{display:none}#tipsBox .ptabs{display:grid;grid-template-columns:1fr 1fr;border-radius:22px}#tipsBox .ptabs button{white-space:nowrap}}
+
+/* tips and tricks */
+#tips,#facts{min-height:auto;padding-top:120px;padding-bottom:60px}
+#tips .wrap,#facts .wrap{max-width:64rem;margin:0 auto}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:32px 0 18px}
+.tool{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.75);text-align:left;font:700 15px/1.25 var(--font-raleway);color:var(--ink);text-decoration:none;box-shadow:0 12px 28px -18px rgba(14,42,197,.45)}
+.tool small{display:block;font:500 12px/1.35 var(--font-raleway);color:#525252;margin-top:2px}
+.tool .orb{flex:none;width:38px;height:38px}
+.tool.hot{background:var(--ink);color:#fff;border-color:var(--ink)}.tool.hot small{color:rgba(255,255,255,.7)}
+.tipsBox{padding:20px}
+.tipsBox .ptabs{margin-bottom:6px}
+.tipList{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:14px}
+.tipList div{background:rgba(255,255,255,.65);border-radius:16px;padding:14px 16px}
+.tipList b{display:block;font:700 15px/1.3 var(--font-raleway);color:var(--ink);margin-bottom:4px}
+.tipList p{margin:0;font:500 14px/1.5 var(--font-raleway);color:#404040}
+.tipList .warn{background:#fff4e5}
+.addPick{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.addPick button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid rgba(0,0,0,.08);background:#fff;font:600 12px var(--font-raleway)}
+.addPick button.on{background:var(--ink);color:#fff}
+.dist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
+.dist div{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.65);border-radius:14px;padding:12px;font:600 14px/1.3 var(--font-raleway)}
+.dist div.pick{background:var(--ink);color:#fff}
+.dist i{font-style:normal;font-size:22px}
+.trick{background:rgba(255,255,255,.7);border-radius:16px;padding:14px 16px}
+.trick p{margin:0 0 10px;font:500 15px/1.5 var(--font-raleway);color:#1a1a1a}
+.trick footer,.trickBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:#737373;background:none;border-radius:0;position:static;overflow:visible}
+.trick button{border:1px solid rgba(0,0,0,.08);background:#fff;border-radius:99px;min-height:34px;padding:0 12px;font:600 12px var(--font-raleway);letter-spacing:0;text-transform:none;color:#262626}
+.trick button.rep{border:0;background:none;color:#a3a3a3;text-decoration:underline}
+.tform{margin-top:16px;padding:16px;border-radius:16px;background:rgba(14,42,197,.06)}
+.tform textarea{width:100%;min-height:90px;border-radius:14px;border:1px solid #dfe3f5;padding:10px 14px;font:500 15px/1.45 var(--font-raleway);background:#fff}
+.tform select{min-height:42px;border-radius:12px;border:1px solid #dfe3f5;background:#fff;padding:0 10px;font:600 13px var(--font-raleway)}
+/* urge timer */
+.ring{position:relative;width:200px;height:200px;margin:8px auto 10px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:600 40px var(--font-raleway);color:var(--ink)}
+.ring i{position:absolute;inset:42px;border-radius:50%;background:radial-gradient(circle,#c9d4ff,#5175ff);opacity:.35;animation:breathe 8s ease-in-out infinite}
+.uprompt{min-height:3em;text-align:center;font:600 15px/1.45 var(--font-raleway);color:#262626}
+.urgeLvl{display:flex;align-items:center;gap:10px;font:600 13px var(--font-raleway)}
+.urgeLvl input{flex:1;accent-color:#0e2ac5}
+/* fun facts */
+.miles{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.miles li{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;background:rgba(255,255,255,.75);box-shadow:0 12px 28px -20px rgba(14,42,197,.5)}
+.miles .c{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;text-align:center;font:800 13px/1 var(--font-raleway);color:var(--blue);border:2px dashed rgba(14,42,197,.35);background:#fff}
+.miles .c small{display:block;font:600 8px var(--font-mono);letter-spacing:.08em;margin-top:2px}
+.miles li.got .c{background:var(--orb);color:#fff;border:0;box-shadow:inset 0 0 0 3px rgba(255,255,255,.3)}
+.miles b{display:block;font:700 16px var(--font-raleway);color:var(--ink)}
+.miles p{margin:2px 0 0;font:500 14px/1.4 var(--font-raleway);color:#404040}
+.factCard{margin-top:18px;padding:22px;text-align:left}
+.factCard p{font:500 19px/1.45 var(--font-raleway);color:#1a1a1a;margin:10px 0 8px}
+.factCard small{display:block;font:11px/1.5 var(--font-mono);color:#737373}
+/* partner */
+#partner{position:fixed;inset:0;z-index:28;overflow-y:auto;overscroll-behavior:contain;background:radial-gradient(circle at 50% 25%,#fff 0%,#fff0f1 45%,#ffd1d5 100%);padding:150px 20px 70px;display:none}
+#partner.on{display:block}
+@media(min-width:768px){#partner{padding:130px 48px 70px}}
+.pv{max-width:900px;margin:0 auto}
+.pv .h2{margin-top:14px}
+.pvGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:22px 0}
+.pvGrid div{padding:16px;border-radius:18px;background:rgba(255,255,255,.8)}
+.pvGrid b{display:block;font:600 30px/1 var(--font-raleway);color:var(--ink)}
+.pvGrid span{font:10px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:#737373}
+.pvCard{padding:20px;border-radius:20px;background:rgba(255,255,255,.85);margin-bottom:12px}
+.pvCard h4{font:600 20px/1.25 var(--font-raleway);margin:6px 0}
+.pvDays{display:flex;flex-direction:column;gap:8px}
+.pvDays div{display:grid;grid-template-columns:84px 1fr auto;gap:10px;align-items:start;font:500 14px/1.4 var(--font-raleway);padding:8px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+.pvDays em{font-style:normal;font:10px var(--font-mono);text-transform:uppercase;letter-spacing:.1em;color:#737373}
+.pvDays .st{font:700 11px var(--font-raleway);padding:3px 8px;border-radius:99px;background:#eef1ff;color:var(--blue)}
+.pvDays .st.slip{background:#fdba74;color:#7c2d12}.pvDays .st.told{background:#fde68a;color:#713f12}
+.msgs{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.msgs div{background:#fff;border-radius:14px;padding:10px 14px;font:500 14px/1.45 var(--font-raleway)}
+.msgs small{display:block;font:10px var(--font-mono);color:#8a8a8a;margin-top:4px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.quick button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid rgba(0,0,0,.08);background:#fff;font:600 13px var(--font-raleway)}
+.optRow{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.linkBox{display:flex;gap:8px;margin:10px 0}
+.linkBox input{flex:1;min-height:44px;border-radius:12px;border:1px solid #dfe3f5;padding:0 12px;font:12px var(--font-mono);background:#fff}
+.pMsg{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.7);font:500 14px/1.45 var(--font-raleway)}
+.pMsg small{display:block;font:10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+.steps{margin:10px 0;padding-left:20px;font:500 14px/1.55 var(--font-raleway);color:#333}
+
 /* first-screen help */
 .sos{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;text-shadow:none;max-width:34rem}
 .sos>b{flex-basis:100%;font:10px var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:#404040;margin:0 0 2px 2px}
@@ -463,7 +547,7 @@ body{top:0!important}
 <div id="stage"><canvas id="gl"></canvas></div>
 
 <div id="loader" aria-live="polite">
-  <div id="ldStatus">Calibrating gravity field</div>
+  <div id="ldStatus">Every sober day counts</div>
   <div id="ldTrack"><div id="ldFill"></div></div>
   <div id="ldCount">000%</div>
 </div>
@@ -481,9 +565,11 @@ body{top:0!important}
     <a href="#story" data-go="s2">Your story</a>
     <a href="#plan" data-go="s3">Your plan</a>
     <a href="#chips" data-go="s4">Chips</a>
+    <a href="#tips" data-go="tips">Tips</a>
     <a href="#help" data-go="help">Get help now</a>
   </nav>
   <div class="hr">
+    <button class="gbtn" id="slipBtn" aria-label="Having an urge? Tips and tricks" title="Having an urge? Tips and tricks"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/></svg></button>
     <button class="gbtn" id="langBtn" aria-label="Language" translate="no"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><b id="langCode" hidden></b></button>
     <button class="gbtn" id="openDrawer" aria-label="Studio controls">
       <svg class="i" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
@@ -500,12 +586,14 @@ body{top:0!important}
       <p class="p">Answer a few questions and your plan appears right away: meetings and helplines near you, and one step for each day. Nothing leaves this device. You can save it with a private account at the end.</p>
       <span class="onbTime"><i></i>Takes 3–5 minutes</span>
       <button class="onbRes" id="onbSkip" type="button">I just want to check out resources<svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
-      <div class="onbLinks"><button class="link" id="onbSign" type="button">I already have an account</button><button class="link" id="onbLang" type="button">Language</button></div>
+      <div class="onbLinks"><button class="link" id="onbSign" type="button">I already have an account</button><button class="link" id="onbLang" type="button">Language</button><span id="onbJoined"></span></div>
       <div class="sos sosBox" style="margin-top:22px"></div>
     </div>
     <div id="onbSlot"></div>
   </div>
 </div>
+
+<div id="partner" aria-label="Partner view"><div class="pv" id="pv"></div></div>
 
 <main>
 <!-- 01 HERO -->
@@ -578,11 +666,32 @@ body{top:0!important}
   </div>
 </section>
 
-<!-- 05 ACCOUNT (optional, after the questions) -->
+<!-- 05 TIPS AND TRICKS -->
+<section id="tips">
+  <div class="wrap live">
+    <div class="label reveal">[ 05 — Tips and tricks ]</div>
+    <h2 class="h2 reveal" data-d=".1">Ride it out.<br>It passes.</h2>
+    <p class="p reveal" data-d=".2">An urge feels like it will last forever. Most rise, peak and fade within about 30 minutes if you don't feed them. Here's how to get through the next one.</p>
+    <div class="tools reveal" data-d=".25" id="tools"></div>
+    <div class="glass tipsBox reveal" data-d=".3" id="tipsBox"></div>
+  </div>
+</section>
+
+<!-- 06 FUN FACTS -->
+<section id="facts">
+  <div class="wrap live">
+    <div class="label reveal">[ 06 — Fun facts ]</div>
+    <h2 class="h2 reveal" data-d=".1">What every<br>milestone means.</h2>
+    <ol class="miles reveal" data-d=".2" id="miles"></ol>
+    <div class="glass factCard reveal" data-d=".25" id="factCard"></div>
+  </div>
+</section>
+
+<!-- 07 ACCOUNT (optional, after the questions) -->
 <section id="s5">
   <div class="grid12">
     <div class="c5 live">
-      <div class="label reveal">[ 05 — Keep it ]</div>
+      <div class="label reveal">[ 07 — Keep it ]</div>
       <h2 class="h2 reveal" data-d=".1">Make it yours.<br>Keep it quiet.</h2>
       <p class="p reveal" data-d=".2">An account is optional. It locks your plan, chips and notes on this device with a password, under any username you like. No email, no real name.</p>
     </div>
@@ -649,7 +758,7 @@ const GOOGLE_CLIENT_ID = ''; // set this when hosting on your own domain to enab
 // Chip settings. The admin page (/admin.html) overrides these for everyone; edit them here to change the built-in defaults.
 const BRAND0 = { c1:'#5175ff', c2:'#0e2ac5', c3:'#020b40', ink:'#ffffff', text:'1' };
 const DEFAULTS = { enabled:true, visitorChips:11, userMaxChips:30, chipSize:1, fallSpeed:1, hideWhileTyping:true,
-  dailyCheckin:true, calculator:true, appBlocker:true, reels:true,
+  dailyCheckin:true, calculator:true, appBlocker:true, reels:true, tips:true, partner:true,
   supporterNote:"It's strongly recommended to do this with a peer mentor, sponsor, partner or someone who supports you. Sit down together for these questions if you can.",
   brand:BRAND0, iconV:0 };
 let CFG = {...DEFAULTS};
@@ -823,6 +932,7 @@ let saveT = 0;
 const save = () => { if (!S.key || !S.user) return; clearTimeout(saveT); saveT = setTimeout(async () => {
   const rec = await seal({profile:S.profile, log:S.log, history:S.history, meta:S.meta, theme:S.theme});
   if (!store.set(S.user, JSON.stringify(rec))) toast('This browser blocked saving. Copy a backup code from the Chips section.');
+  queueShare();
 }, 300); };
 let themeSaved = store.get('grounded.theme'); if (THEMES.find(t=>t.id===themeSaved)) S.theme = themeSaved;
 
@@ -848,11 +958,14 @@ function renderAuth(){
         <button class="ghost dark" data-go="${S.profile?'s3':'s2'}">${S.profile?'Open my plan':'Start my plan'}</button>
         ${S.user && S.profile && CFG.dailyCheckin ? `<button class="ghost" id="todayBtn">Today</button>` : ''}
         ${S.profile ? `<button class="ghost" id="remind1">${IC.bell}Reminder</button>` : ''}
+        ${CFG.partner ? `<button class="ghost" id="partnerBtn">${IC.users}${S.meta.share?.id ? 'Partner' : 'Invite a partner'}</button>` : ''}
         <button class="ghost" id="lockBtn">${IC.lock}Lock</button>
-      </div></div>`;
+      </div>
+      ${partnerNote()}</div>`;
     el.querySelector('#lockBtn')?.addEventListener('click', lock);
     el.querySelector('#remind1')?.addEventListener('click', reminderDlg);
     el.querySelector('#todayBtn')?.addEventListener('click', showToday);
+    el.querySelector('#partnerBtn')?.addEventListener('click', partnerDlg);
     return;
   }
   const c = authMode === 'create';
@@ -917,7 +1030,7 @@ async function onGoogle(r){
     gPending = {uname}; authMode = exists ? 'signin' : 'create'; renderAuth(); $('#authForm input[name=p]')?.focus();
   } catch { toast('Google sign-in failed. Use a private username instead.'); }
 }
-function afterAuth(){ closeOnb(); renderAll(); if (S.user) recordVisit();
+function afterAuth(){ closeOnb(); renderAll(); if (S.user) { recordVisit(); pullPartnerMsgs(); }
   if (S.user && S.profile && CFG.dailyCheckin && S.meta.checkin !== today()) showToday(); else go(S.profile ? 's3' : 's2'); }
 function lock(){ forget(); closeToday(true); Object.assign(S,{user:null,key:null,salt:null,guest:false,profile:null,log:{},history:[],meta:freshMeta()}); authMode='signin'; renderAll(); }
 
@@ -1265,8 +1378,9 @@ function startOver(i, v){
   S.profile = {...p, start:newStart}; S.log = moved; renderPlan.first = undefined; save(); renderAll();
   dialog(`<h3>Starting over is part of it.</h3>
     <p>${v === 'told' ? 'You told someone, and that matters.' : 'Tell someone today. It makes the next try stronger.'} Your chips reset, and your plan restarts on ${esc(fmtDate(newStart,{weekday:'long',month:'long',day:'numeric'}))} as Day 1, with the dates and risky days worked out again.</p>
-    <div class="row2"><button class="ghost dark" data-ok>Start over</button><button class="ghost" data-undo>Undo, I tapped by mistake</button></div>`, c => {
+    <div class="row2"><button class="ghost dark" data-ok>Start over</button><button class="ghost" data-tips>Tips for next time</button><button class="ghost" data-undo>Undo, I tapped by mistake</button></div>`, c => {
     c.querySelector('[data-ok]').onclick = closeDlg;
+    c.querySelector('[data-tips]').onclick = () => { closeDlg(); go('tips'); };
     c.querySelector('[data-undo]').onclick = () => { const o = JSON.parse(snap); Object.assign(S, o); renderPlan.first = undefined; save(); renderAll(); closeDlg(); };
   });
 }
@@ -1313,18 +1427,23 @@ function planText(){
   const p = S.profile; return `My ${plan.length}-day plan${p.nick?' ('+p.nick+')':''}\n\n` + plan.map((d,i)=>`Day ${i+1}, ${fmtDate(d.date)}: ${d.step}\n   Support: ${d.sup}${d.url?' '+d.url:''}`).join('\n') +
     `\n\nSafety\n` + safetyRows(p).map(r=>`- ${r[0]}: ${r[1]}`).join('\n') + `\n\nNumbers\n` + numberRows(p).map(x=>`- ${x.n}${x.p?': '+x.p:''}${x.u?' '+x.u:''}`).join('\n');
 }
-function reminderDlg(){
-  const site = location.protocol.startsWith('http') ? location.origin + location.pathname : '';
-  dialog(`<h3>Daily reminder</h3>
-    <p>Pick a time. The reminder only says "Daily check-in", so nobody glancing at your phone learns more.</p>
+function reminderDlg(kind){
+  kind = kind === 'partner' ? 'partner' : 'self';
+  const site = location.protocol.startsWith('http') ? location.origin + '/' : '';
+  dialog(`<h3>${kind === 'partner' ? 'Your daily nudge' : 'Daily reminder'}</h3>
+    <p>${kind === 'partner' ? 'A short reminder each day to check in on your person.' : 'Pick a time. The reminder only says "Daily check-in", so nobody glancing at your phone learns more.'}</p>
     <div class="two"><label class="f"><span>Time</span><input id="rmT" type="time" value="20:00"></label><label class="f"><span>Reminder title</span><input id="rmN" value="Daily check-in" maxlength="40"></label></div>
     <div class="row2"><a class="ghost dark" id="rmG" target="_blank" rel="noopener">Google Calendar</a><button class="ghost" id="rmI">Apple or Outlook (.ics)</button></div>
     <p class="fine">Calendar reminders stay on your phone. Nothing is sent to us.</p>
-    <div class="share"><span>Or get an email (optional)</span>
-      <label class="f"><span>Email address</span><input id="rmE" type="email" autocomplete="email" placeholder="you@example.com"></label>
+    <div class="share"><span>Get a text, an email, or both (optional)</span>
+      <label class="f"><span>Mobile number</span><input id="rmP" type="tel" autocomplete="tel" placeholder="512 555 0123"></label>
+      <button class="ghost dark" id="rmPS">Text me once a day</button>
+      <div id="rmCodeBox" hidden style="margin-top:10px"><label class="f"><span>The 6-digit code we just texted you</span><input id="rmCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><button class="ghost dark" id="rmPV">Confirm</button></div>
+      <p class="msg" id="rmPM"></p>
+      <label class="f" style="margin-top:14px"><span>Email address</span><input id="rmE" type="email" autocomplete="email" placeholder="you@example.com"></label>
       <button class="ghost dark" id="rmS">Email me once a day</button>
-      <p class="fine">Your email is stored on our server only to send this reminder, apart from your plan, which never leaves this browser. We send a confirmation link first, and every email has an unsubscribe link.</p>
-      <p class="msg" id="rmM"></p></div>
+      <p class="msg" id="rmM"></p>
+      <p class="fine">Your number or email is stored on our server only to send these reminders. Your plan never leaves this browser. Texts just say "Daily check-in" and a link: reply STOP to stop them. Message and data rates may apply. Every email has an unsubscribe link.</p></div>
     <button class="link" data-x>Close</button>`, c => {
     const t = () => c.querySelector('#rmT').value || '20:00', n = () => c.querySelector('#rmN').value.trim() || 'Daily check-in';
     const stamp = () => { const [h,m] = t().split(':'); const d = new Date(); d.setHours(+h,+m,0,0); if (d < new Date()) d.setDate(d.getDate()+1); return d; };
@@ -1340,10 +1459,18 @@ function reminderDlg(){
     c.querySelector('#rmS').onclick = async () => { const m = c.querySelector('#rmM'), em = c.querySelector('#rmE').value.trim(); m.className = 'msg';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return m.textContent = 'Enter a valid email address.';
       m.className = 'msg ok'; m.textContent = 'Sending…';
-      try { const r = await fetch('/api/subscribe', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email:em})}); const j = await r.json().catch(()=>({}));
+      try { const r = await fetch('/api/subscribe', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email:em, kind})}); const j = await r.json().catch(()=>({}));
         if (!r.ok) throw new Error(j.error || 'Email reminders are not set up on this site yet.');
         m.textContent = 'Check your inbox and tap the confirmation link to start your reminders.';
       } catch (e) { m.className = 'msg'; m.textContent = e.message && !/fetch|Load failed|NetworkError/i.test(e.message) ? e.message : 'Email reminders are not set up on this site yet.'; } };
+    const pm = c.querySelector('#rmPM'), phone = () => c.querySelector('#rmP').value.trim();
+    const call = async body => { const r = await fetch('/api/sms', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}); const j = await r.json().catch(()=>({})); if (!r.ok) throw new Error(j.error || 'Text reminders are not set up on this site yet.'); return j; };
+    const fail = e => { pm.className = 'msg'; pm.textContent = e.message && !/fetch|Load failed|NetworkError|JSON/i.test(e.message) ? e.message : 'Text reminders are not set up on this site yet.'; };
+    c.querySelector('#rmPS').onclick = async () => { if (phone().replace(/\D/g,'').length < 8) { pm.className = 'msg'; return pm.textContent = 'Enter your mobile number.'; }
+      pm.className = 'msg ok'; pm.textContent = 'Sending a code…';
+      try { await call({op:'start', phone:phone(), kind}); c.querySelector('#rmCodeBox').hidden = false; pm.textContent = 'We texted you a code. Type it in to start.'; c.querySelector('#rmCode').focus(); } catch (e) { fail(e); } };
+    c.querySelector('#rmPV').onclick = async () => { pm.className = 'msg ok'; pm.textContent = 'Checking…';
+      try { await call({op:'verify', phone:phone(), code:c.querySelector('#rmCode').value}); c.querySelector('#rmCodeBox').hidden = true; pm.textContent = "You're set. One short text a day. Reply STOP any time."; } catch (e) { fail(e); } };
     c.querySelector('[data-x]').onclick = closeDlg;
   });
 }
@@ -1445,6 +1572,8 @@ function openOnb(){
   $('#onbSlot').appendChild($('#quiz')); $('#quiz').classList.add('on');
   const back = hasAccountHere(); $('#onbH').innerHTML = back ? 'Welcome back.<br>Start here.' : 'Get your steps<br>right now.';
   $('#onbSign').textContent = back ? 'Sign in to my saved plan' : 'I already have an account';
+  const js = joined(); $('#onbJoined').innerHTML = js.map((j,i) => `<button class="link" type="button" data-j="${i}">Open ${esc(j.name)}'s journey</button>`).join('');
+  $$('#onbJoined [data-j]').forEach(b => b.onclick = () => { const j = js[+b.dataset.j]; closeOnb(); openPartner(j.id, j.key); });
   document.documentElement.classList.add('locked'); $('#onb').classList.add('on'); $('#onb').scrollTop = 0; calmCheck();
 }
 function closeOnb(){
@@ -1830,6 +1959,271 @@ async function initLang(){
   if (!(await onDevice(code, true))) toast('Tap the globe to turn your language back on.');
 }
 
+/* ============ tips and tricks ============ */
+const TIPS_GENERAL = [
+  ['Ride the wave','Notice where you feel the urge, give it a number from 1 to 10, and breathe while you watch it. Urges rise, peak and fall like a wave, usually within about 30 minutes.'],
+  ['Wait 15 minutes','Tell yourself "not now, maybe later" and set a timer. Do one thing from the distraction list. Most of the time, "later" never comes.'],
+  ['HALT check','Are you Hungry, Angry, Lonely or Tired? Fix that first: eat, vent to someone, call someone, or rest.'],
+  ['Play the tape forward','Picture tonight, tomorrow morning and next week if you use. Then picture them if you don\'t.'],
+  ['Change the room','Leave where you are. Go outside, take a walk, or go somewhere public where using isn\'t an option.'],
+  ['Call or text someone','Your supporter, your sponsor, a meeting friend, or 988. Saying "I\'m having an urge" out loud takes away a lot of its power.'],
+  ['Cold water reset','Splash cold water on your face or hold ice for 30 seconds. It slows your heart rate fast. It\'s a skill from DBT therapy.'],
+  ['Box breathing','Breathe in for 4, hold for 4, out for 4, hold for 4. Do it 4 times.'],
+  ['Name it','Say it out loud: "This is a craving. It feels strong, and it will pass." Urges lose power when you call them what they are.'],
+  ['5-4-3-2-1','Name 5 things you see, 4 you can touch, 3 you hear, 2 you smell and 1 you taste. It pulls your mind back to right now.'],
+];
+const TIPS_FOR = {
+  alcohol:[['Hold a drink','At social things, keep a soda or seltzer with lime in your hand. Fewer people offer you one.'],['Have your line ready','"I\'m not drinking tonight" is enough. No reason needed.'],['Clear the house','Don\'t keep any alcohol at home, not even "for guests".'],['Plan your exit','Arrive with your own ride and a time to leave.'],['Withdrawal can be dangerous','Shaking, sweating, a racing heart or seeing things after stopping heavy drinking means get medical help now.','warn']],
+  opioids:[['Never use alone','If you slip, don\'t be alone. In the US, the Never Use Alone line (800-484-3731) stays on the phone and sends help if you stop answering.','warn'],['Carry naloxone','Keep Narcan with you and tell people where it is. Many pharmacies sell it without a prescription.'],['Your tolerance drops fast','After even a few days off, an old dose can kill. This is when most overdoses happen.','warn'],['Ask about medicine','Buprenorphine or methadone cut cravings and the risk of dying. Ask a doctor or call your helpline.']],
+  cocaine:[['Cut off the cash','Give your cards to someone you trust, or set daily limits. Cash in your pocket is a top trigger.'],['Skip the drink','Alcohol and cocaine go together for a lot of people. Staying off one protects you from the other.'],['Change the number','Delete dealer contacts and block them. Change your number if you need to.'],['The crash passes','Low mood and tiredness in the first weeks are normal and get better. Talk to a doctor if it\'s heavy.']],
+  meth:[['Sleep and eat','Regular meals and sleep make cravings weaker. Set alarms for both.'],['Delete the contacts','Block dealers and people you used with. Change your number if you need to.'],['Stay busy at night','Late nights are the riskiest. Plan your evenings, hour by hour, for the first month.'],['Your brain heals','Brain scans show dopamine levels recovering after about a year without meth. The fog does lift.']],
+  cannabis:[['The first two weeks are the worst','Bad sleep, irritability and strange dreams are normal withdrawal and fade, usually within a couple of weeks.'],['Replace the wind-down','Swap the evening smoke for a shower, tea, a walk or a show with someone.'],['Move in the evening','A walk or workout after dinner helps with sleep and restlessness.'],['Clear your stuff out','Throw out the gear, not just what\'s left.']],
+  benzos:[['Don\'t stop suddenly','Stopping benzos all at once can cause seizures. Taper slowly with a doctor.','warn'],['Plan for sleep','Build a sleep routine: same time every night, no screens in bed, dark room.'],['Anxiety comes back for a while','Rebound anxiety is common and fades. Breathing exercises and walks help.']],
+  nicotine:[['Cravings are short','Most nicotine cravings last only a few minutes. Delay, breathe deeply, drink water, do something.'],['Use the patch or gum','Nicotine patches, gum or lozenges make quitting much more likely to work. Many quitlines give them free.'],['Keep your mouth busy','Gum, mints, a toothpick or crunchy snacks.'],['Change the routine','If you smoked with coffee, switch to tea or move where you drink it.']],
+  gambling:[['Block it','Self-exclude on every betting app, install BetBlocker or Gamban, and turn on your bank\'s gambling block.'],['Hand over the money','Let someone you trust hold your cards or check your accounts for a while.'],['Chasing is the urge talking','"Just one more to win it back" is how losses grow. Stop and walk away.'],['Mute the games','Turn off odds alerts and betting ads, and watch games with people who don\'t bet.']],
+  sex:[['Phone out of the bedroom','Charge it in another room at night.'],['Doors open','Use devices in shared spaces, not behind closed doors.'],['Block and filter','Use a content filter and let your accountability partner hold the password.'],['Late nights and loneliness','Those are the big triggers. Plan a call, a show with someone, or sleep.']],
+  gaming:[['Grayscale mode','Turn your phone to grayscale. It makes screens a lot less pulling.'],['Out of sight','Put the console or phone in another room at set times.'],['Replace, don\'t just remove','Pick an offline hobby for the hours you used to play.'],['Remove saved cards','Take payment cards out of game stores and app stores.']],
+  other:[['Know your pattern','Write down the time, place and feeling before each urge. Patterns show up within a week.'],['Make it harder','Add steps between you and the habit: delete, block, hand over, move it away.']],
+};
+const DISTRACT = [['🚶','Walk outside for 20 minutes'],['🚿','Take a hot or cold shower'],['📞','Call or text a friend'],['🤝','Go to a meeting, online or in person'],['🍳','Cook a real meal'],['💪','20 push-ups or a workout'],['🎧','Put on a playlist and move'],['🧽','Clean one small area'],['🧩','Do a puzzle or a game (no betting)'],['📓','Write down what you feel'],['🎨','Draw, paint or make something'],['📚','Read a few pages'],['🐕','Spend time with a pet'],['🌱','Water the plants or garden'],['🙏','Pray or meditate for 5 minutes'],['🍵','Make tea and sit outside'],['🫶','Help someone with something'],['😴','Take a nap'],['🍬','Chew gum or have a mint'],['🎬','Watch something with someone']];
+let tipTab = 'general', tipAdd = null, tricks = null, tricksCat = 'all', distPick = -1;
+const ADD_LABEL = k => (ADD[k]?.l || k).replace(/ or .*/,'');
+function renderTools(){
+  const urges = (S.meta.urges || []).filter(u => u.passed).length;
+  $('#tools').innerHTML = `<button class="tool hot" data-tool="timer"><span class="orb">${IC.bell}</span><span>Start an urge timer<small>15 minutes, with breathing</small></span></button>
+    <button class="tool" data-tool="halt"><span class="orb">${IC.users}</span><span>HALT check<small>Hungry, angry, lonely or tired?</small></span></button>
+    <a class="tool" href="tel:988"><span class="orb">${IC.phone}</span><span>Talk to someone now<small>Call or text 988, any hour</small></span></a>
+    ${S.user ? `<div class="tool"><span class="orb">${esc(urges)}</span><span>Urges ridden out<small>Every one you wait out counts.</small></span></div>` : ''}`;
+  $('#tools [data-tool=timer]').onclick = () => urgeTimer();
+  $('#tools [data-tool=halt]').onclick = haltDlg;
+}
+function renderTips(){
+  if (!$('#tipsBox')) return;
+  $('#tips').hidden = !CFG.tips; $$('[data-go=tips]').forEach(a => a.hidden = !CFG.tips); $('#slipBtn').hidden = !CFG.tips;
+  renderTools();
+  const mine = S.profile?.addictions?.length ? S.profile.addictions : ['alcohol'];
+  if (!tipAdd || !TIPS_FOR[tipAdd]) tipAdd = mine.find(a => TIPS_FOR[a]) || 'alcohol';
+  const tabs = [['general','General'],['for','For your urge'],['distract','Distractions'],['tricks','User tricks']];
+  const box = $('#tipsBox');
+  let body = '';
+  if (tipTab === 'general') body = `<div class="tipList">${TIPS_GENERAL.map(([t,d]) => `<div><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div>`;
+  if (tipTab === 'for') body = `<div class="addPick">${Object.keys(TIPS_FOR).map(k => `<button data-add="${k}" class="${k===tipAdd?'on':''}">${esc(ADD_LABEL(k))}</button>`).join('')}</div>
+    <div class="tipList">${TIPS_FOR[tipAdd].map(([t,d,w]) => `<div class="${w||''}"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div>`;
+  if (tipTab === 'distract') body = `<p class="fine">The best distractions get you moving, get you outside or get you talking to someone.</p><button class="ghost dark" id="pickOne" style="margin-top:10px">Pick one for me</button>
+    <div class="dist">${DISTRACT.map(([i,t],k) => `<div class="${k===distPick?'pick':''}"><i aria-hidden="true">${i}</i>${esc(t)}</div>`).join('')}</div>`;
+  if (tipTab === 'tricks') body = tricksHtml();
+  box.innerHTML = `<div class="ptabs" role="tablist">${tabs.map(([k,l]) => `<button data-tt="${k}" class="${k===tipTab?'on':''}">${l}</button>`).join('')}</div>${body}`;
+  box.querySelectorAll('[data-tt]').forEach(b => b.onclick = () => { tipTab = b.dataset.tt; renderTips(); if (tipTab === 'tricks' && !tricks) loadTricks(); });
+  box.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { tipAdd = b.dataset.add; renderTips(); });
+  box.querySelector('#pickOne')?.addEventListener('click', () => { distPick = Math.floor(Math.random() * DISTRACT.length); renderTips(); toast(DISTRACT[distPick][1] + '. Go.'); });
+  if (tipTab === 'tricks') bindTricks(box);
+}
+function haltDlg(){
+  dialog(`<div class="k">HALT check</div><h3>Which one is it?</h3>
+    <div class="tipList"><div><b>Hungry</b><p>Eat something real, even small. Low blood sugar makes urges louder.</p></div><div><b>Angry</b><p>Walk it off, write it down, or vent to someone before you decide anything.</p></div>
+    <div><b>Lonely</b><p>Text or call one person now. Or join an online meeting: there's one every hour.</p></div><div><b>Tired</b><p>Rest, shower or lie down for 20 minutes. Everything is harder tired.</p></div></div>
+    <button class="cta" data-x style="margin-top:14px">Got it<span class="orb">${IC.chev}</span></button>`, c => c.querySelector('[data-x]').onclick = closeDlg);
+}
+function urgeTimer(mins = 15){
+  let left = mins * 60, timer = 0, before = 6, k = 0; const total = left, R = 90, C = 2 * Math.PI * R;
+  const prompts = ['Breathe in slowly… and out.', ...TIPS_GENERAL.map(t => t[1].split('. ')[0] + '.'), 'Still here. Still sober. Keep going.'];
+  dialog(`<div class="k">Urge timer</div><h3>Ride it out.</h3>
+    <div class="urgeLvl"><span>How strong?</span><input type="range" min="1" max="10" value="6" id="uBefore"><b id="uBv">6</b></div>
+    <div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="${R}" stroke="rgba(14,42,197,.12)"/><circle id="uArc" cx="100" cy="100" r="${R}" stroke="#0e2ac5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><i></i><b id="uT">${mins}:00</b></div>
+    <p class="uprompt" id="uP">${prompts[0]}</p>
+    <div class="row2" style="justify-content:center"><button class="ghost dark" data-pass>It passed</button><button class="ghost" data-call>Still strong</button></div>
+    <div class="row2" style="justify-content:center;margin-top:8px">${[5,15,30].map(m => `<button class="link" data-m="${m}">${m} min</button>`).join('')}<button class="link" data-x>Close</button></div>`, c => {
+    const stop = () => clearInterval(timer);
+    const tick = () => { left = Math.max(0, left - 1); const m = Math.floor(left / 60), s2 = left % 60;
+      const tEl = c.querySelector('#uT'); if (!tEl) return stop(); tEl.textContent = `${m}:${pad(s2)}`;
+      c.querySelector('#uArc').setAttribute('stroke-dashoffset', String(C * (1 - left / total)));
+      if (left % 30 === 0) c.querySelector('#uP').textContent = prompts[(++k) % prompts.length];
+      if (!left) { stop(); c.querySelector('#uP').textContent = 'Time. How is it now? If it passed, tap "It passed".'; } };
+    timer = setInterval(tick, 1000);
+    c.querySelector('#uBefore').oninput = e => { before = +e.target.value; c.querySelector('#uBv').textContent = before; };
+    const log = passed => { if (S.user) { S.meta.urges = [...(S.meta.urges || []), {ts:Date.now(), before, mins:Math.round((total - left) / 60), passed}].slice(-500); save(); } };
+    c.querySelector('[data-pass]').onclick = () => { stop(); log(true); closeDlg(); renderTools(); toast('Urge ridden out. That\'s a win.'); };
+    c.querySelector('[data-call]').onclick = () => { const C2 = S.profile ? C_(S.profile) : COUNTRIES.US;
+      c.querySelector('#uP').innerHTML = `Call or text someone now: your supporter, your sponsor, or <a href="tel:${esc(C2.crisis.p || '988')}">${esc(C2.crisis.n)}</a>. You don't have to do this alone.`; };
+    c.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { stop(); urgeTimer(+b.dataset.m); });
+    c.querySelector('[data-x]').onclick = () => { stop(); log(false); closeDlg(); };
+  });
+}
+
+/* user tricks: anonymous, checked before they show (unless the admin turns that off) */
+const TRICK_CATS = [['general','General'], ...Object.entries(ADD).map(([k,v]) => [k, v.l])];
+async function loadTricks(){
+  if (!location.protocol.startsWith('http')) { tricks = []; return; }
+  try { const r = await fetch('/api/tricks'); const j = await r.json(); tricks = r.ok ? (j.tricks || []) : []; if (!r.ok) tricks.err = j.error; } catch { tricks = []; tricks.err = 'User tricks are not set up on this site yet.'; }
+  if (tipTab === 'tricks') renderTips();
+}
+function tricksHtml(){
+  const list = (tricks || []).filter(t => tricksCat === 'all' || t.cat === tricksCat);
+  const catName = k => (TRICK_CATS.find(c => c[0] === k) || [0,'General'])[1];
+  return `<p class="fine">Short tricks from people in recovery. No names, no links. Tap "This helped" on the ones that work for you.</p>
+    <div class="addPick"><button data-tc="all" class="${tricksCat==='all'?'on':''}">All</button>${TRICK_CATS.map(([k,l]) => `<button data-tc="${k}" class="${tricksCat===k?'on':''}">${esc(l.replace(/ or .*/,''))}</button>`).join('')}</div>
+    <div class="tipList">${tricks === null ? '<p class="fine">Loading…</p>' : list.length ? list.map(t => `<div class="trick"><p>${esc(t.t)}</p><div class="trickBar"><span>${esc(catName(t.cat))}</span><button data-help="${esc(t.id)}">This helped · ${t.helped||0}</button><button class="rep" data-rep="${esc(t.id)}">Report</button></div></div>`).join('')
+      : `<p class="fine">${esc(tricks.err || 'No tricks here yet. Be the first to share one.')}</p>`}</div>
+    <form class="tform" id="tForm"><b style="font:700 15px var(--font-raleway)">Share your trick, anonymously</b>
+      <textarea name="t" maxlength="280" placeholder="What got you through an urge? For example: I keep a cold can of seltzer in the fridge and drink it slowly when a craving hits."></textarea>
+      <div class="row2" style="margin-top:8px;align-items:center"><select name="cat">${TRICK_CATS.map(([k,l]) => `<option value="${k}">${esc(l)}</option>`).join('')}</select><button class="ghost dark">Share</button></div>
+      <p class="msg" id="tMsg"></p><p class="fine">No names, links, usernames or phone numbers. Tricks are checked before they show up.</p></form>`;
+}
+function bindTricks(box){
+  box.querySelectorAll('[data-tc]').forEach(b => b.onclick = () => { tricksCat = b.dataset.tc; renderTips(); });
+  const post = async body => { const r = await fetch('/api/tricks', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}); const j = await r.json().catch(()=>({})); if (!r.ok) throw new Error(j.error || 'User tricks are not set up on this site yet.'); return j; };
+  box.querySelectorAll('[data-help]').forEach(b => b.onclick = async () => { try { const j = await post({op:'helped', id:b.dataset.help}); const t = tricks.find(x => x.id === b.dataset.help); if (t) t.helped = j.helped; b.textContent = `This helped · ${j.helped}`; b.disabled = true; } catch (e) { toast(e.message); } });
+  box.querySelectorAll('[data-rep]').forEach(b => b.onclick = async () => { try { await post({op:'report', id:b.dataset.rep}); b.textContent = 'Reported'; b.disabled = true; } catch (e) { toast(e.message); } });
+  box.querySelector('#tForm').onsubmit = async e => { e.preventDefault(); const f = e.target, m = box.querySelector('#tMsg'); m.className = 'msg ok'; m.textContent = 'Sharing…';
+    try { const j = await post({op:'add', text:f.t.value, cat:f.cat.value}); f.t.value = ''; m.textContent = j.pending ? 'Thank you. It will show up once it has been checked.' : 'Thank you. It\'s up.'; if (!j.pending) loadTricks(); }
+    catch (err) { m.className = 'msg'; m.textContent = /fetch|Load failed|NetworkError|JSON/i.test(err.message) ? 'User tricks are not set up on this site yet.' : err.message; } };
+}
+
+/* ============ fun facts ============ */
+const MILES = [[1,'24','HOURS','24 hours','Proving you can make it through one full day.'],[7,'7','DAYS','7 days','Your body starting to detox properly.'],[30,'30','DAYS','30 days','Breaking the daily habit cycle.'],[90,'90','DAYS','90 days','Real neurological healing beginning.'],[180,'6','MONTHS','6 months','Building genuine momentum.'],[365,'1','YEAR','1 year','Proof that you\'ve fundamentally changed.']];
+const MORE_FACTS = [
+  {t:'20 minutes after the last cigarette, heart rate and blood pressure start to drop. Within about 12 hours, carbon monoxide in the blood falls to normal.', s:'US Surgeon General; CDC'},
+  {t:'Even a short walk cuts the strength of a cigarette craving, and the effect lasts for a while after you stop walking.', s:'Taylor, Ussher and Faulkner, Addiction, 2007'},
+  {t:'Brain scans of people who stopped using methamphetamine showed their dopamine system recovering after about 14 months.', s:'Volkow et al., Journal of Neuroscience, 2001'},
+  {t:'Helping others in recovery helps you: people who helped other members in AA were more likely to stay sober a year later.', s:'Pagano et al., Journal of Studies on Alcohol, 2004'},
+  {t:'Alcohol cuts into REM sleep, the dreaming kind. Many people sleep noticeably better a few weeks after they stop drinking.', s:'Ebrahim et al., Alcoholism: Clinical and Experimental Research, 2013'},
+];
+let factIx = -1;
+function renderFacts(){
+  if (!$('#miles')) return;
+  const days = S.profile ? stats().streak : 0;
+  $('#miles').innerHTML = MILES.map(([d,n,u,t,p]) => `<li class="${S.profile && days >= d ? 'got' : ''}"><span class="c">${n}<small>${u}</small></span><span><b>${t}</b><p>${p}</p></span></li>`).join('');
+  const all = [...FACTS.filter(f => !f.fixed), ...MORE_FACTS]; if (factIx < 0) factIx = Math.floor(Math.random() * all.length);
+  const f = all[factIx % all.length];
+  $('#factCard').innerHTML = `<div class="k" style="font:10px var(--font-mono);letter-spacing:.22em;text-transform:uppercase;color:var(--blue)">Fun fact ${factIx % all.length + 1} of ${all.length}</div><p>${esc(f.t)}</p><small>Source: ${esc(f.s)}</small>
+    <button class="ghost" id="nextFact" style="margin-top:14px">Another fact</button>`;
+  $('#nextFact').onclick = () => { factIx++; renderFacts(); };
+}
+
+/* ============ partner: share the journey, end to end encrypted ============ */
+const b64u = buf => b64(buf).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64u = s => unb64(s.replace(/-/g,'+').replace(/_/g,'/') + '==='.slice((s.length + 3) % 4));
+const rand = n => b64u(crypto.getRandomValues(new Uint8Array(n)));
+const shareKey = raw => crypto.subtle.importKey('raw', unb64u(raw), 'AES-GCM', false, ['encrypt','decrypt']);
+async function boxUp(raw, obj){ const iv = crypto.getRandomValues(new Uint8Array(12)), ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, await shareKey(raw), enc.encode(JSON.stringify(obj))); const out = new Uint8Array(12 + ct.byteLength); out.set(iv); out.set(new Uint8Array(ct), 12); return b64(out); }
+async function unbox(raw, data){ const u = unb64(data); return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM', iv:u.slice(0,12)}, await shareKey(raw), u.slice(12)))); }
+const shareApi = async (body, get) => { const r = await fetch(get ? '/api/share?' + new URLSearchParams(get) : '/api/share', get ? {} : {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Partner sharing is not set up on this site yet.'); return j; };
+function shareSnap(){
+  const p = S.profile, st = stats(), sh = S.meta.share, o = sh.opts || {}, pl = buildPlan(p);
+  return { v:1, name: sh.name || p.nick || 'Your person', country:p.country, start:p.start, len:st.len, dayNo:st.dayNo, chips:st.chips, streak:st.streak, longest:st.longest,
+    tries: o.slips ? (S.history||[]).length + 1 : 0, earned: st.earned, updated: Date.now(),
+    plan: o.plan ? pl.map((d,i) => ({d:d.date, s:d.step, u:d.sup, k:d.kind, st: o.slips ? (S.log[i]?.status||'') : (S.log[i]?.status === 'sober' ? 'sober' : ''), n: o.notes ? (S.log[i]?.notes||'') : ''})) : [] };
+}
+let shareT = 0;
+function queueShare(){ if (!S.meta.share?.id || !S.profile || !CFG.partner) return; clearTimeout(shareT); shareT = setTimeout(() => pushShare().catch(() => {}), 2500); }
+async function pushShare(){ const sh = S.meta.share; const j = await shareApi({op:'put', id:sh.id, token:sh.token, data: await boxUp(sh.key, shareSnap())}); if (j.accepted && !sh.accepted) { sh.accepted = j.accepted; save(); renderAuth(); } }
+async function pullPartnerMsgs(){
+  const sh = S.meta?.share; if (!sh?.id || !location.protocol.startsWith('http')) return;
+  try { const j = await shareApi(null, {id:sh.id, msgs:1}); sh.accepted = j.accepted || sh.accepted;
+    S.partnerMsgs = (await Promise.all((j.msgs || []).map(m => unbox(sh.key, m).catch(() => null)))).filter(Boolean); renderAuth(); } catch {}
+}
+function partnerNote(){
+  const sh = S.meta.share; if (!sh?.id) return '';
+  const m = (S.partnerMsgs || [])[0];
+  return `<div class="pMsg"><small>${sh.accepted ? 'Your partner is on your team' : 'Waiting for your partner to accept'}</small>${m ? `"${esc(m.t)}"${m.from ? ` <i>— ${esc(m.from)}</i>` : ''}` : sh.accepted ? 'They see your chips and plan, and get the same daily reminders if they turned them on.' : 'Send them the invite link from the Partner button.'}</div>`;
+}
+function partnerDlg(){
+  if (!S.user) return toast('Save your plan with an account first.');
+  const sh = S.meta.share;
+  if (!sh?.id) {
+    dialog(`<div class="k">Partner</div><h3>Invite someone to your journey</h3><p>A partner, a sponsor, a friend or family member. If they accept, they see your plan and chips, get the same daily reminders, and can send you encouragement.</p>
+      <label class="f"><span>What should they see you as?</span><input id="shName" maxlength="30" value="${esc(S.profile?.nick || '')}" placeholder="Your first name or a nickname"></label>
+      <div class="optRow"><label class="check"><input type="checkbox" id="oPlan" checked> My plan and today's step</label><label class="check"><input type="checkbox" id="oSlips" checked> Slips and tries</label><label class="check"><input type="checkbox" id="oNotes"> My triggers and notes</label></div>
+      <p class="fine">Your chips and streak are always shared. Everything is locked with a key that only lives in the invite link, so not even Day Won can read it. You can stop sharing any time.</p>
+      <div class="row2"><button class="ghost dark" data-y>Make an invite link</button><button class="ghost" data-x>Cancel</button></div><p class="msg" id="shM"></p>`, c => {
+      c.querySelector('[data-x]').onclick = closeDlg;
+      c.querySelector('[data-y]').onclick = async () => { const m = c.querySelector('#shM'); m.className = 'msg ok'; m.textContent = 'Making your link…';
+        const raw = b64u(await crypto.subtle.exportKey('raw', await crypto.subtle.generateKey({name:'AES-GCM', length:256}, true, ['encrypt','decrypt'])));
+        S.meta.share = {id:rand(18), key:raw, token:rand(24), name:c.querySelector('#shName').value.trim(), created:Date.now(), opts:{plan:c.querySelector('#oPlan').checked, slips:c.querySelector('#oSlips').checked, notes:c.querySelector('#oNotes').checked}};
+        try { await pushShare(); save(); renderAuth(); partnerDlg(); } catch (e) { S.meta.share = null; m.className = 'msg'; m.textContent = /fetch|Load failed|NetworkError|JSON/i.test(e.message) ? 'Partner sharing is not set up on this site yet.' : e.message; } };
+    });
+    return;
+  }
+  const link = `${location.origin}/#join=${sh.id}.${sh.key}`;
+  const msgs = (S.partnerMsgs || []).slice(0, 5);
+  dialog(`<div class="k">Partner</div><h3>${sh.accepted ? 'Your partner is on your team' : 'Send this link to your partner'}</h3>
+    <p>${sh.accepted ? `They joined on ${esc(new Date(sh.accepted).toLocaleDateString('en-US', {month:'long', day:'numeric'}))}. They see what you chose to share, updated as you go.` : 'Send it privately, by text or in person. Anyone with the link can see what you share, so only give it to one person.'}</p>
+    <div class="linkBox"><input readonly value="${esc(link)}" translate="no"><button class="ghost dark" data-copy>Copy</button></div>
+    ${navigator.share ? `<button class="ghost" data-send>Send it…</button>` : ''}
+    ${msgs.length ? `<span class="k" style="display:block;margin-top:14px">From your partner</span><div class="msgs">${msgs.map(m => `<div>${esc(m.t)}<small>${esc(new Date(m.ts).toLocaleString('en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}))}</small></div>`).join('')}</div>` : ''}
+    <div class="row2" style="margin-top:12px"><button class="ghost warn" data-stop>Stop sharing</button><button class="ghost" data-x>Done</button></div>`, c => {
+    c.querySelector('[data-copy]').onclick = () => copyText(link);
+    c.querySelector('[data-send]')?.addEventListener('click', () => navigator.share({text:`I'd like you on my team. Open this to join my journey on Day Won:`, url:link}).catch(() => {}));
+    c.querySelector('[data-x]').onclick = closeDlg;
+    c.querySelector('[data-stop]').onclick = async () => { try { await shareApi({op:'del', id:sh.id, token:sh.token}); } catch {} S.meta.share = null; S.partnerMsgs = []; save(); closeDlg(); renderAuth(); toast('Sharing stopped. The old link no longer works.'); };
+  });
+}
+
+/* the partner's side: index.html#join=ID.KEY */
+const joined = () => { try { return JSON.parse(store.get('grounded.partners') || '[]'); } catch { return []; } };
+function closePartner(){ $('#partner').classList.remove('on'); document.documentElement.classList.remove('locked'); calmCheck(); }
+async function openPartnerFromLink(){
+  const m = location.hash.match(/^#join=([A-Za-z0-9_-]{16,48})\.([A-Za-z0-9_-]{30,60})$/); if (!m) return false;
+  history.replaceState(null, '', location.pathname); return openPartner(m[1], m[2]);
+}
+async function openPartner(id, key){
+  $('#partner').classList.add('on'); document.documentElement.classList.add('locked'); calmCheck();
+  const pv = $('#pv'); pv.innerHTML = '<p class="p">Opening…</p>';
+  let snap, accepted;
+  try { const j = await shareApi(null, {id}); snap = await unbox(key, j.data); accepted = j.accepted; }
+  catch (e) { pv.innerHTML = `<div class="label">[ Partner ]</div><h2 class="h2">This link doesn't work.</h2><p class="p">${esc(/decrypt|operation/i.test(e.message) ? 'The link looks cut off. Ask for it again.' : e.message)}</p><button class="ghost dark" id="pvBack" style="margin-top:20px">Go to Day Won</button>`;
+    pv.querySelector('#pvBack').onclick = () => { closePartner(); openOnb(); }; return true; }
+  const mine = joined().find(x => x.id === id);
+  if (!mine) {
+    pv.innerHTML = `<div class="label">[ Partner invite ]</div><h2 class="h2">${esc(snap.name)} wants you<br>on their team.</h2>
+      <p class="p">If you join, you'll see their plan, their chips and how each day went, and you can get the same daily reminders. You can send them encouragement any time.</p>
+      <p class="fine" style="max-width:34rem">It's private: their journey is locked with a key in your link. Keep the link to yourself. Nothing about you is needed: no account, no name.</p>
+      <div class="row2" style="margin-top:22px"><button class="ghost dark" id="pvJoin">Join their journey</button><button class="ghost" id="pvNo">No thanks</button></div>`;
+    pv.querySelector('#pvNo').onclick = () => { closePartner(); openOnb(); };
+    pv.querySelector('#pvJoin').onclick = async () => { try { await shareApi({op:'accept', id}); } catch {}
+      store.set('grounded.partners', JSON.stringify([...joined().filter(x => x.id !== id), {id, key, name:snap.name}])); renderPartner(id, key, snap); toast(`You joined ${snap.name}'s journey`); };
+    return true;
+  }
+  renderPartner(id, key, snap); return true;
+}
+function renderPartner(id, key, snap){
+  const pv = $('#pv'), today_ = today(), plan = snap.plan || [], ti = plan.findIndex(d => d.d === today_), d = plan[ti];
+  const lab = {sober:'Sober', told:'Slipped, told someone', slip:'Slipped'};
+  const help = d?.k === 'risk' ? 'Today is a high-risk day for them. Plan a call or time together around their hardest hours.' : snap.streak && [7,30,60,90,180,365].includes(snap.streak) ? `They hit ${snap.streak} days. Celebrate it with them today.` : 'Send a short message. "Proud of you" goes a long way.';
+  pv.innerHTML = `<div class="label">[ Partner view ]</div><h2 class="h2">You're on<br>${esc(snap.name)}'s team.</h2>
+    <div class="pvGrid"><div><b>${esc(snap.chips)}</b><span>Chips earned</span></div><div><b>${esc(snap.streak)}</b><span>Day streak</span></div><div><b>${esc(Math.min(Math.max(snap.dayNo,1), snap.len))}</b><span>Day of ${esc(snap.len)}</span></div>${snap.tries ? `<div><b>${esc(snap.tries)}</b><span>Try</span></div>` : ''}</div>
+    <div class="pvCard"><span class="k" style="font:10px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue)">How you can help today</span><h4>${esc(help)}</h4>
+      ${d ? `<p class="fine" style="margin-top:8px"><b>Their step today:</b> ${esc(d.s)}</p>` : ''}</div>
+    <div class="pvCard"><h4>Send encouragement</h4><div class="quick">${['Proud of you.','I\'m here if you need me.','One day at a time.','Want to get food later?','You\'ve got this.'].map(q => `<button data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+      <textarea id="pvMsg" maxlength="400" style="width:100%;min-height:70px;border-radius:14px;border:1px solid #e5e7f0;padding:10px 12px;font:500 15px var(--font-raleway)" placeholder="Or write your own"></textarea>
+      <div class="row2" style="margin-top:8px"><button class="ghost dark" id="pvSend">Send</button></div><p class="msg" id="pvM"></p></div>
+    <div class="pvCard"><h4>Get the same daily reminders</h4><p class="fine">A short nudge each day to check in on them, by text or email.</p><button class="ghost dark" id="pvRem" style="margin-top:10px">${IC.bell}Set up reminders</button></div>
+    ${plan.length ? `<div class="pvCard"><h4>Their plan</h4><div class="pvDays">${plan.slice(Math.max(0, ti - 3), Math.max(0, ti - 3) + 10).map(x => `<div><em>${esc(fmtDate(x.d, {month:'short', day:'numeric'}))}</em><span>${esc(x.s)}${x.n ? `<br><i style="color:#737373">${esc(x.n)}</i>` : ''}</span>${x.st ? `<span class="st ${esc(x.st)}">${esc(lab[x.st])}</span>` : '<span></span>'}</div>`).join('')}</div></div>` : ''}
+    <div class="pvCard"><h4>Support for you, too</h4><ul class="steps"><li>Celebrate the wins. Don't track every move.</li><li>If they slip: stay calm, no shame. Ask what they need.</li><li>Look after yourself: <a href="https://al-anon.org" target="_blank" rel="noopener">Al-Anon</a>, <a href="https://www.nar-anon.org" target="_blank" rel="noopener">Nar-Anon</a> and <a href="https://smartrecovery.org/family" target="_blank" rel="noopener">SMART Family & Friends</a> are for people who love someone in recovery.</li></ul></div>
+    <p class="fine">Updated ${esc(new Date(snap.updated).toLocaleString('en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}))}.</p>
+    <div class="row2" style="margin-top:14px"><button class="ghost" id="pvOwn">Use Day Won for myself</button><button class="ghost warn" id="pvLeave">Leave their journey</button></div>`;
+  pv.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { pv.querySelector('#pvMsg').value = b.dataset.q; });
+  pv.querySelector('#pvSend').onclick = async () => { const m = pv.querySelector('#pvM'), t = pv.querySelector('#pvMsg').value.trim(); if (!t) return;
+    try { await shareApi({op:'msg', id, data: await boxUp(key, {t, ts:Date.now()})}); pv.querySelector('#pvMsg').value = ''; m.className = 'msg ok'; m.textContent = 'Sent. They\'ll see it next time they open Day Won.'; } catch (e) { m.className = 'msg'; m.textContent = e.message; } };
+  pv.querySelector('#pvRem').onclick = () => reminderDlg('partner');
+  pv.querySelector('#pvOwn').onclick = () => { closePartner(); openOnb(); };
+  pv.querySelector('#pvLeave').onclick = () => { store.set('grounded.partners', JSON.stringify(joined().filter(x => x.id !== id))); closePartner(); openOnb(); toast('You left their journey.'); };
+}
+
+/* ============ get the app: install on phones, Chrome extension on computers ============ */
+let installEvt = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
+function appDlg(){
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), android = /Android/.test(navigator.userAgent);
+  dialog(`<div class="k">Get the app</div><h3>Day Won on your home screen</h3>
+    ${installEvt ? `<button class="ghost dark" data-inst style="margin:8px 0 4px">Install Day Won</button>` : ''}
+    <b style="display:block;margin-top:12px">${ios ? 'On this iPhone' : 'iPhone'}</b><ol class="steps"><li>Open daywon.space in Safari.</li><li>Tap the Share button (the square with an arrow).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>
+    <b style="display:block">${android ? 'On this Android' : 'Android'}</b><ol class="steps"><li>Open daywon.space in Chrome.</li><li>Tap the ⋮ menu.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li></ol>
+    <b style="display:block">Computer</b><ol class="steps"><li>In Chrome or Edge, click the install icon at the right of the address bar.</li><li>Or add the Day Won Chrome extension: your day count, an urge timer, daily reminders and a website blocker, one click away.</li></ol>
+    <button class="link" data-x>Close</button>`, c => {
+    c.querySelector('[data-inst]')?.addEventListener('click', async () => { installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; closeDlg(); });
+    c.querySelector('[data-x]').onclick = closeDlg; });
+}
+
 /* ============ footer ============ */
 function renderFooter(){
   const words = ['Less noise','Day won','One day at a time','Earn your chip'];
@@ -1840,7 +2234,7 @@ function renderFooter(){
   $('#helpLines').innerHTML = lines.map(l => { const inner = `<span><b>${esc(l.n)}${l.p?' · '+esc(l.p):''}</b><small>${esc(l.d||'')}</small></span><span class="orb">${l.u?IC.arrow:IC.phone}</span>`;
     return l.u ? `<a class="helpLine" href="${esc(l.u)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="helpLine">${inner}</div>`; }).join('') +
     `<p style="font:11px var(--font-mono);color:rgba(255,255,255,.4);margin:6px 0 0">${p?'Numbers for '+esc(C.name)+'.':'US numbers shown. Your plan switches them to your country.'}</p>`;
-  const cols = [['Your plan',[['Your story','#story','s2'],['30 days','#plan','s3'],['Chips','#chips','s4'],['Save your plan','#save','s5'],['Get help now','#help','help']]],
+  const cols = [['Your plan',[['Your story','#story','s2'],['30 days','#plan','s3'],['Chips','#chips','s4'],['Tips and tricks','#tips','tips'],['Save your plan','#save','s5'],['Get the app','#app','app'],['Change colors','#colors','colors'],['Get help now','#help','help']]],
     ['Meetings',[['Alcoholics Anonymous','https://www.aa.org/find-aa'],['Narcotics Anonymous','https://www.na.org/meetingsearch/'],['Cocaine Anonymous','https://ca.org/meetings/'],['SMART Recovery','https://meetings.smartrecovery.org']]],
     ['Find help',[['Find A Helpline','https://findahelpline.com'],['FindTreatment.gov (US)','https://findtreatment.gov'],['Al-Anon (families)','https://al-anon.org'],['Gamblers Anonymous','https://www.gamblersanonymous.org']]]];
   $('#fcols').innerHTML = cols.map(([h,ls],i)=>`<div class="reveal" data-d="${i*.08}"><h5>${h}</h5><ul>${ls.map(([l,u,g])=>`<li><a href="${u}" ${g?`data-go="${g}"`:'target="_blank" rel="noopener"'}>${l}${IC.arrow}</a></li>`).join('')}</ul></div>`).join('');
@@ -1858,7 +2252,7 @@ $('#openDrawer').onclick = openDrawer; $('#closeDrawer').onclick = closeDrawer; 
 $('#resetTheme').onclick = () => setTheme('roseGold');
 
 /* ============ render all ============ */
-function renderAll(){ renderAuth(); renderQuiz(); renderPlan(); renderChips(); renderCalc(); renderSos(); renderFooter(); observeReveals(); syncChips(); calmCheck(); }
+function renderAll(){ renderAuth(); renderQuiz(); renderPlan(); renderChips(); renderCalc(); renderSos(); renderTips(); renderFacts(); renderFooter(); observeReveals(); syncChips(); calmCheck(); }
 
 /* which chips float: visitors see the milestone set; signed-in people see a starter chip plus one per sober day */
 function chipSpecs(){
@@ -1896,8 +2290,9 @@ const smooth = (() => {
   addEventListener('scroll', () => { if (!anim) target = cur = scrollY; }, {passive:true});
   return { to(y){ target = Math.max(0, Math.min(max(), y)); if (reduce) scrollTo(0,target); else start(); }, sync(){ target = cur = scrollY; } };
 })();
-function go(id){ if (onbOpen()) { if (id !== 'help') return; closeOnb(); } const el = id === 'help' ? $('#help') : $('#'+id); if (el) smooth.to(el.getBoundingClientRect().top + scrollY - (id==='s1'?0:10)); }
-document.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); go(a.dataset.go); });
+function go(id){ if (onbOpen()) { if (id !== 'help' && id !== 'tips') return; closeOnb(); } if ($('#partner').classList.contains('on') && (id === 'help' || id === 'tips')) closePartner(); const el = id === 'help' ? $('#help') : $('#'+id); if (el) smooth.to(el.getBoundingClientRect().top + scrollY - (id==='s1'?0:10)); }
+document.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault();
+  if (a.dataset.go === 'app') return appDlg(); if (a.dataset.go === 'colors') return openDrawer(); go(a.dataset.go); });
 
 /* reveals */
 const revObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const d = +e.target.dataset.d || 0; e.target.style.transitionDelay = d + 's'; e.target.classList.add('on'); revObs.unobserve(e.target); } }), {threshold:.15});
@@ -1917,7 +2312,8 @@ function computeProgress(){ pQueued = false;
   const y = scrollY, vh = innerHeight || 1; let pr = 4 + (y - tops[4]) / vh;
   for (let i=0;i<4;i++) if (y < tops[i+1]) { pr = i + (y - tops[i]) / Math.max(1, tops[i+1]-tops[i]); break; }
   control.progress = Math.max(0, pr); applyBg(); $('header').classList.toggle('scrolled', y > 20);
-  const cur = ['', 's2', 's3', 's4', 'help'][Math.min(4, Math.floor(control.progress + .35))];
+  let cur = ''; for (const id of ['s2','s3','s4','tips','facts','s5','help']) { const el = id === 'help' ? $('#help') : $('#'+id); if (el && el.getBoundingClientRect().top < innerHeight * .4) cur = id; }
+  if (cur === 'facts' || cur === 's5') cur = '';
   $$('header nav a').forEach(a => a.classList.toggle('on', a.dataset.go === cur)); }
 const queueP = () => { if (!pQueued) { pQueued = true; requestAnimationFrame(computeProgress); } };
 addEventListener('scroll', queueP, {passive:true}); addEventListener('resize', queueP);
@@ -2166,7 +2562,7 @@ function loaderTick(now){
   const dt = Math.min(.05, (now-last)/1000); last = now;
   if (!ready) value += (92 - value) * 1.7 * dt; else { value += (100 - value) * 6 * dt; if (value >= 99.4) value = 100; }
   $('#ldFill').style.width = value + '%'; $('#ldCount').textContent = String(Math.floor(value)).padStart(3,'0') + '%';
-  $('#ldStatus').textContent = value < 100 ? 'Calibrating gravity field' : 'Entering orbit';
+  $('#ldStatus').textContent = value < 100 ? 'Every sober day counts' : 'One day at a time';
   if (value >= 99.9 && ready && !leaving) { leaving = true;
     setTimeout(() => $('#loader').classList.add('leaving'), 140);
     setTimeout(() => { $('#loader').remove(); control.started = true; document.body.classList.add('in'); computeProgress(); observeReveals(); }, 660);
@@ -2178,9 +2574,11 @@ requestAnimationFrame(loaderTick);
 /* ============ boot ============ */
 let miniViewer = null;
 renderThemes(); renderAll(); applyBg(true); initGoogle();
-$('#xlBtn').onclick = downloadXlsx; $('#langBtn').onclick = langDlg;
+$('#xlBtn').onclick = downloadXlsx; $('#langBtn').onclick = langDlg; $('#slipBtn').onclick = () => go('tips');
 await restoreSession().catch(() => {});
-openOnb(); initLang();
+if (!(await openPartnerFromLink())) { if (location.hash === '#tips' && CFG.tips) { history.replaceState(null, '', location.pathname); setTimeout(() => go('tips'), 300); } else openOnb(); }
+initLang(); pullPartnerMsgs();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
 await Promise.race([Promise.all([document.fonts.load('700 100px Raleway'), document.fonts.load('700 32px "JetBrains Mono"')]), new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
 if (location.protocol.startsWith('http')) try { const r = await Promise.race([fetch('/api/settings').then(r => r.ok ? r.json() : null), new Promise(r=>setTimeout(()=>r(null),1500))]); if (r && typeof r === 'object') { CFG = {...DEFAULTS, ...r, brand:{...BRAND0, ...(r.brand||{})}}; renderAll(); } } catch {}
 applyBrand();

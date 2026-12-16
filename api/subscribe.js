@@ -1,4 +1,4 @@
-// POST /api/subscribe {email}: stores a pending subscription and sends a confirmation link (double opt-in).
+// POST /api/subscribe {email, kind}: stores a pending subscription and sends a confirmation link (double opt-in).
 import { configured, redis, sendEmail, siteUrl, token, validEmail, layout, button } from './_lib/util.js';
 
 export default async function handler(req, res) {
@@ -16,7 +16,7 @@ export default async function handler(req, res) {
     if (existing && JSON.parse(existing).confirmed) return res.json({ ok: true });
 
     const t = token();
-    await redis('HSET', 'subs', email, JSON.stringify({ token: t, confirmed: false, created: Date.now() }));
+    await redis('HSET', 'subs', email, JSON.stringify({ token: t, confirmed: false, created: Date.now(), kind: req.body?.kind === 'partner' ? 'partner' : 'self' }));
     await redis('SET', `tok:${t}`, email);
     const base = siteUrl(req);
     const confirm = `${base}/api/confirm?t=${t}`;

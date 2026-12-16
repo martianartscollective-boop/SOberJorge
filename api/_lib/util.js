@@ -4,12 +4,13 @@ const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_
 
 export const redisReady = () => Boolean(REDIS_URL && REDIS_TOKEN);
 export const configured = () => Boolean(redisReady() && process.env.RESEND_API_KEY && process.env.REMINDER_FROM);
+export const smsReady = () => Boolean(redisReady() && process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN && (process.env.TWILIO_FROM || process.env.TWILIO_MESSAGING_SERVICE_SID));
 
 // Site-wide settings, edited from /admin.html.
 export const DEFAULT_BRAND = { c1: '#5175ff', c2: '#0e2ac5', c3: '#020b40', ink: '#ffffff', text: '1' };
 export const DEFAULT_SETTINGS = {
   enabled: true, visitorChips: 11, userMaxChips: 30, chipSize: 1, fallSpeed: 1, hideWhileTyping: true,
-  dailyCheckin: true, calculator: true, appBlocker: true, reels: true,
+  dailyCheckin: true, calculator: true, appBlocker: true, reels: true, tips: true, partner: true, tricksAutoPublish: false,
   supporterNote: "It's strongly recommended to do this with a peer mentor, sponsor, partner or someone who supports you. Sit down together for these questions if you can.",
   brand: DEFAULT_BRAND, iconV: 0,
 };
@@ -28,6 +29,9 @@ export const cleanSettings = (o = {}) => ({
   calculator: bool(o.calculator, D.calculator),
   appBlocker: bool(o.appBlocker, D.appBlocker),
   reels: bool(o.reels, D.reels),
+  tips: bool(o.tips, D.tips),
+  partner: bool(o.partner, D.partner),
+  tricksAutoPublish: bool(o.tricksAutoPublish, D.tricksAutoPublish),
   supporterNote: typeof o.supporterNote === 'string' ? o.supporterNote.trim().slice(0, 300) : D.supporterNote,
   brand: {
     c1: hex(o.brand?.c1, DEFAULT_BRAND.c1), c2: hex(o.brand?.c2, DEFAULT_BRAND.c2), c3: hex(o.brand?.c3, DEFAULT_BRAND.c3),
@@ -87,3 +91,27 @@ export const page = (res, title, msg, status = 200) => res.status(status).setHea
 // Logo images. The static files in /icons are the defaults; the admin page can replace them.
 export const ICON_SIZES = ['32', '180', '192', '512', 'og'];
 export const ICON_FILES = { 32: 'icon-32.png', 180: 'apple-touch-icon.png', 192: 'icon-192.png', 512: 'icon-512.png', og: 'og-image.jpg' };
+
+// Text messages through Twilio (no npm package).
+export async function sendSms(to, body) {
+  const sid = process.env.TWILIO_ACCOUNT_SID, tok = process.env.TWILIO_AUTH_TOKEN;
+  const form = new URLSearchParams({ To: to, Body: body });
+  if (process.env.TWILIO_MESSAGING_SERVICE_SID) form.set('MessagingServiceSid', process.env.TWILIO_MESSAGING_SERVICE_SID);
+  else form.set('From', process.env.TWILIO_FROM);
+  const r = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`, {
+    method: 'POST',
+    headers: { Authorization: 'Basic ' + Buffer.from(`${sid}:${tok}`).toString('base64'), 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: form,
+  });
+  if (!r.ok) { const j = await r.json().catch(() => ({})); const e = new Error(j.message || `Twilio error ${r.status}`); e.code = j.code; throw e; }
+}
+// US numbers can be typed without +1.
+export const normPhone = (v) => { let d = String(v || '').replace(/[^\d+]/g, ''); if (!d.startsWith('+')) d = d.length === 10 ? '+1' + d : d.length === 11 && d[0] === '1' ? '+' + d : '+' + d; return /^\+[1-9]\d{7,14}$/.test(d) ? d : ''; };
+
+export const clientIp = (req) => String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
+// Returns true while under the limit.
+export async function limit(key, max, seconds) {
+  const n = await redis('INCR', `rl:${key}`);
+  if (n === 1) await redis('EXPIRE', `rl:${key}`, seconds);
+  return n <= max;
+}

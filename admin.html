@@ -36,6 +36,7 @@ button.ghost{background:#fff;color:var(--ink);border:1px solid #dfe3f5}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stats div{background:#fff;border-radius:14px;padding:12px 14px}
 .stats b{display:block;font:600 26px Raleway}
+.trick{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px}.trick.wait{background:#fff8e6}.trick p{margin:0 0 4px}.trick small{color:#737373}
 .stats span{font:10px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#737373}
 a{color:var(--blue);font-weight:700}
 [hidden]{display:none!important}
@@ -77,6 +78,9 @@ input[type=text]{width:100%;min-height:46px;border-radius:14px;border:1px solid 
       <div class="tog"><input type="checkbox" id="calculator"><span>"What you get back" calculator</span></div>
       <div class="tog"><input type="checkbox" id="appBlocker"><span>App blocking guide (Apps tab)</span></div>
       <div class="tog"><input type="checkbox" id="reels"><span>Coin-flip reel videos when sharing</span></div>
+      <div class="tog"><input type="checkbox" id="tips"><span>Tips and tricks section (and the slip button at the top)</span></div>
+      <div class="tog"><input type="checkbox" id="partner"><span>Invite a partner to share the journey</span></div>
+      <div class="tog"><input type="checkbox" id="tricksAutoPublish"><span>Show new user tricks right away (off: you approve each one below first)</span></div>
       <label><span>Note at the start of the questions</span><textarea id="supporterNote" maxlength="300"></textarea><small>Shown above the first question. Leave empty to hide it.</small></label>
       <div class="row"><button>Save</button><button type="button" class="ghost" id="reset">Back to defaults</button><a href="/" target="_blank" rel="noopener">View site ↗</a></div>
       <p class="msg" id="smsg"></p>
@@ -102,7 +106,12 @@ input[type=text]{width:100%;min-height:46px;border-radius:14px;border:1px solid 
     </form>
     <div class="card">
       <strong>Email reminders</strong>
-      <div class="stats" style="margin-top:12px"><div><b id="sc">0</b><span>Confirmed</span></div><div><b id="sp">0</b><span>Waiting to confirm</span></div></div>
+      <div class="stats" style="margin-top:12px"><div><b id="sc">0</b><span>Confirmed</span></div><div><b id="sp">0</b><span>Waiting to confirm</span></div><div><b id="st">0</b><span>Text reminders</span></div></div>
+    </div>
+    <div class="card">
+      <strong>User tricks</strong>
+      <p style="margin:6px 0 12px;color:#525252;font-size:14px">Anonymous tips people shared. Approve the good ones; hide or delete the rest. A trick reported 3 times hides itself until you approve it again.</p>
+      <div id="tricks"><small>Loading…</small></div>
     </div>
   </section>
 </main>
@@ -112,15 +121,16 @@ const $ = s => document.querySelector(s);
 const B = window.DayWonBrand;
 const BRAND = { c1:'#5175ff', c2:'#0e2ac5', c3:'#020b40', ink:'#ffffff', text:'1' };
 const DEFAULTS = { enabled:true, visitorChips:11, userMaxChips:30, chipSize:1, fallSpeed:1, hideWhileTyping:true,
-  dailyCheckin:true, calculator:true, appBlocker:true, reels:true,
+  dailyCheckin:true, calculator:true, appBlocker:true, reels:true, tips:true, partner:true, tricksAutoPublish:false,
   supporterNote:"It's strongly recommended to do this with a peer mentor, sponsor, partner or someone who supports you. Sit down together for these questions if you can." };
 const fields = ['visitorChips','userMaxChips','chipSize','fallSpeed'], outs = {visitorChips:'o1',userMaxChips:'o2',chipSize:'o3',fallSpeed:'o4'};
-const toggles = ['enabled','hideWhileTyping','dailyCheckin','calculator','appBlocker','reels'];
+const toggles = ['enabled','hideWhileTyping','dailyCheckin','calculator','appBlocker','reels','tips','partner','tricksAutoPublish'];
+const offByDefault = ['tricksAutoPublish'];
 let password = '', current = null;
 const api = async body => { const r = await fetch('/api/admin', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({password, ...body})});
   const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Something went wrong.'); return j; };
 const show = () => fields.forEach(f => { const v = +$('#'+f).value; $('#'+outs[f]).textContent = f === 'chipSize' || f === 'fallSpeed' ? v.toFixed(2) + '×' : v; });
-const fill = s => { current = s; fields.forEach(f => $('#'+f).value = s[f]); toggles.forEach(t => $('#'+t).checked = s[t] !== false); $('#supporterNote').value = s.supporterNote ?? ''; show(); };
+const fill = s => { current = s; fields.forEach(f => $('#'+f).value = s[f]); toggles.forEach(t => $('#'+t).checked = offByDefault.includes(t) ? !!s[t] : s[t] !== false); $('#supporterNote').value = s.supporterNote ?? ''; show(); };
 const brand = () => ({ c1:$('#c1').value, c2:$('#c2').value, c3:$('#c3').value, ink:$('#ink').value, text:$('#btext').value.trim() || '1' });
 const fillBrand = b => { b = {...BRAND, ...(b||{})}; ['c1','c2','c3','ink'].forEach(k => $('#'+k).value = b[k]); $('#btext').value = b.text; preview(); };
 function preview(){
@@ -133,7 +143,7 @@ function preview(){
 ['c1','c2','c3','ink','btext'].forEach(k => $('#'+k).addEventListener('input', preview));
 fields.forEach(f => $('#'+f).addEventListener('input', show));
 $('#login').onsubmit = async e => { e.preventDefault(); password = $('#pw').value; $('#lmsg').textContent = '';
-  try { const j = await api({action:'get'}); fill(j.settings); fillBrand(j.settings.brand); $('#sc').textContent = j.stats.confirmed; $('#sp').textContent = j.stats.pending; $('#login').hidden = true; $('#panel').hidden = false; }
+  try { const j = await api({action:'get'}); fill(j.settings); fillBrand(j.settings.brand); $('#sc').textContent = j.stats.confirmed; $('#sp').textContent = j.stats.pending; $('#st').textContent = j.stats.texts || 0; $('#login').hidden = true; $('#panel').hidden = false; loadTricks(); }
   catch (err) { $('#lmsg').textContent = /fetch|Load failed|NetworkError/i.test(err.message) ? 'The admin service is not reachable. It only works on your Vercel site.' : err.message; } };
 const collect = () => { const s = {...current, supporterNote:$('#supporterNote').value}; toggles.forEach(t => s[t] = $('#'+t).checked); fields.forEach(f => s[f] = +$('#'+f).value); return s; };
 $('#form').onsubmit = async e => { e.preventDefault(); const m = $('#smsg'); m.className = 'msg'; m.textContent = 'Saving…';
@@ -155,6 +165,20 @@ async function saveLogo(b, original){
 $('#logoForm').onsubmit = e => { e.preventDefault(); saveLogo(brand(), false); };
 $('#logoReset').onclick = () => { fillBrand(BRAND); saveLogo({...BRAND}, true); };
 fillBrand(BRAND);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function loadTricks(){
+  const box = $('#tricks');
+  try {
+    const { tricks } = await api({action:'tricks'});
+    if (!tricks.length) { box.innerHTML = '<small>No tricks yet.</small>'; return; }
+    box.innerHTML = tricks.map(t => `<div class="trick${t.ok && (t.reports||0) < 3 ? '' : ' wait'}"><p>${esc(t.t)}</p>
+      <small>${esc(t.cat)} · ${new Date(t.ts).toLocaleDateString()} · ${t.ok ? ((t.reports||0) >= 3 ? 'hidden by reports' : 'showing') : 'waiting'} · helped ${t.helped||0} · reports ${t.reports||0}</small>
+      <div class="row" style="margin-top:6px">${t.ok && (t.reports||0) < 3 ? `<button type="button" class="ghost" data-op="hide" data-id="${esc(t.id)}">Hide</button>` : `<button type="button" data-op="approve" data-id="${esc(t.id)}">Approve</button>`}<button type="button" class="ghost" data-op="delete" data-id="${esc(t.id)}">Delete</button></div></div>`).join('');
+    box.querySelectorAll('[data-op]').forEach(b => b.onclick = async () => {
+      if (b.dataset.op === 'delete' && !confirm('Delete this trick for good?')) return;
+      try { await api({action:'trick', id:b.dataset.id, op:b.dataset.op}); loadTricks(); } catch (err) { alert(err.message); } });
+  } catch (err) { box.innerHTML = `<small>${esc(err.message)}</small>`; }
+}
 }
 </script>
 </body>
