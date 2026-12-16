@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 // Shared helpers for the reminder functions. No npm packages: Upstash Redis and Resend are called over HTTPS.
 const REDIS_URL = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
 const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
@@ -108,7 +109,8 @@ export async function sendSms(to, body) {
 // US numbers can be typed without +1.
 export const normPhone = (v) => { let d = String(v || '').replace(/[^\d+]/g, ''); if (!d.startsWith('+')) d = d.length === 10 ? '+1' + d : d.length === 11 && d[0] === '1' ? '+' + d : '+' + d; return /^\+[1-9]\d{7,14}$/.test(d) ? d : ''; };
 
-export const clientIp = (req) => String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
+// Only a one-way scrambled version of the IP is ever stored (in short-lived spam limits), never the IP itself.
+export const clientIp = (req) => createHash('sha256').update('daywon:' + String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim()).digest('hex').slice(0, 24);
 // Returns true while under the limit.
 export async function limit(key, max, seconds) {
   const n = await redis('INCR', `rl:${key}`);
