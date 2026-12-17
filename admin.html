@@ -7,6 +7,7 @@
 <title>Day Won admin</title>
 <link rel="icon" type="image/png" href="/api/icon?n=32">
 <script src="/brand.js"></script>
+<script src="/text.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@900&family=JetBrains+Mono:wght@400;500;700&family=Raleway:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#0a0a0a;--blue:#0e2ac5;--orb:radial-gradient(circle at 50% 30%,#5175ff,#0e2ac5 55%,#020b40)}
@@ -41,7 +42,7 @@ button.ghost{background:#fff;color:var(--ink);border:1px solid #dfe3f5}
 a{color:var(--blue);font-weight:700}
 [hidden]{display:none!important}
 h2{font:700 13px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px;color:#404040}
-textarea{width:100%;min-height:90px;border-radius:14px;border:1px solid #dfe3f5;padding:10px 14px;font:500 15px/1.45 Raleway;resize:vertical}
+textarea{width:100%;min-height:90px;border-radius:14px;border:1px solid #dfe3f5;padding:10px 14px;font:500 15px/1.45 Raleway,sans-serif;resize:vertical}
 .colors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-bottom:16px}
 .colors label{margin:0;display:flex;align-items:center;gap:10px;font-weight:700}
 .colors input[type=color]{width:44px;height:44px;border:1px solid #dfe3f5;border-radius:12px;padding:2px;background:#fff}
@@ -50,6 +51,14 @@ input[type=text]{width:100%;min-height:46px;border-radius:14px;border:1px solid 
 .prev figure{margin:0;text-align:center;font:10px "JetBrains Mono",monospace;color:#737373;letter-spacing:.08em;text-transform:uppercase}
 .prev canvas{display:block;margin:0 auto 6px;border-radius:12px;box-shadow:0 8px 20px -10px rgba(14,42,197,.4)}
 #pOg{width:100%;max-width:320px;height:auto}
+.words details{background:#fff;border-radius:14px;margin-bottom:8px;padding:0 14px}
+.words summary{cursor:pointer;font-weight:700;padding:12px 0;list-style-position:outside}
+.words summary em{font-style:normal;color:var(--blue);font-size:13px;margin-left:6px}
+.tx{margin:0 0 14px}.tx .k{display:flex;justify-content:space-between;gap:8px;font:11px "JetBrains Mono",monospace;color:#737373;margin-bottom:4px}
+.tx textarea{min-height:44px;font-size:15px}.tx.chg textarea{border-color:#0e2ac5;background:#f5f7ff}
+.tx button{min-height:0;padding:0;background:none;color:var(--blue);font:600 12px Raleway,sans-serif;text-decoration:underline}
+#wSearch{width:100%;min-height:42px;border-radius:14px;border:1px solid #dfe3f5;padding:8px 14px;font-size:15px;margin-bottom:12px}
+.wbar{position:sticky;bottom:10px;background:rgba(255,255,255,.92);border-radius:99px;padding:6px;box-shadow:0 10px 30px -12px rgba(14,42,197,.5);margin-top:12px}
 </style>
 </head>
 <body>
@@ -108,6 +117,13 @@ input[type=text]{width:100%;min-height:46px;border-radius:14px;border:1px solid 
       <strong>Email reminders</strong>
       <div class="stats" style="margin-top:12px"><div><b id="sc">0</b><span>Confirmed</span></div><div><b id="sp">0</b><span>Waiting to confirm</span></div><div><b id="st">0</b><span>Text reminders</span></div></div>
     </div>
+    <form class="card words" id="words">
+      <h2>Words on the site</h2>
+      <p style="margin:0 0 12px;color:#525252">Reword anything: headings, questions, tips, HALT check, share text, link preview, reminder emails and texts. Facts and numbers from research aren't here, on purpose. A blue box is changed; "Original" puts the first wording back. Keep anything in {curly brackets} as is: it's filled in automatically. In tips and distractions, an empty box hides that one.</p>
+      <input id="wSearch" type="search" placeholder="Search, like: HALT or one chip">
+      <div id="wList"></div>
+      <div class="row wbar"><button>Save wording</button><span class="msg" id="wmsg" style="margin:0 8px"></span></div>
+    </form>
     <div class="card">
       <strong>User tricks</strong>
       <p style="margin:6px 0 12px;color:#525252;font-size:14px">Anonymous tips people shared. Approve the good ones; hide or delete the rest. A trick reported 3 times hides itself until you approve it again.</p>
@@ -130,7 +146,7 @@ let password = '', current = null;
 const api = async body => { const r = await fetch('/api/admin', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({password, ...body})});
   const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Something went wrong.'); return j; };
 const show = () => fields.forEach(f => { const v = +$('#'+f).value; $('#'+outs[f]).textContent = f === 'chipSize' || f === 'fallSpeed' ? v.toFixed(2) + '×' : v; });
-const fill = s => { current = s; fields.forEach(f => $('#'+f).value = s[f]); toggles.forEach(t => $('#'+t).checked = offByDefault.includes(t) ? !!s[t] : s[t] !== false); $('#supporterNote').value = s.supporterNote ?? ''; show(); };
+const fill = s => { current = s; renderWords(s.text || {}); fields.forEach(f => $('#'+f).value = s[f]); toggles.forEach(t => $('#'+t).checked = offByDefault.includes(t) ? !!s[t] : s[t] !== false); $('#supporterNote').value = s.supporterNote ?? ''; show(); };
 const brand = () => ({ c1:$('#c1').value, c2:$('#c2').value, c3:$('#c3').value, ink:$('#ink').value, text:$('#btext').value.trim() || '1' });
 const fillBrand = b => { b = {...BRAND, ...(b||{})}; ['c1','c2','c3','ink'].forEach(k => $('#'+k).value = b[k]); $('#btext').value = b.text; preview(); };
 function preview(){
@@ -145,7 +161,7 @@ fields.forEach(f => $('#'+f).addEventListener('input', show));
 $('#login').onsubmit = async e => { e.preventDefault(); password = $('#pw').value; $('#lmsg').textContent = '';
   try { const j = await api({action:'get'}); fill(j.settings); fillBrand(j.settings.brand); $('#sc').textContent = j.stats.confirmed; $('#sp').textContent = j.stats.pending; $('#st').textContent = j.stats.texts || 0; $('#login').hidden = true; $('#panel').hidden = false; loadTricks(); }
   catch (err) { $('#lmsg').textContent = /fetch|Load failed|NetworkError/i.test(err.message) ? 'The admin service is not reachable. It only works on your Vercel site.' : err.message; } };
-const collect = () => { const s = {...current, supporterNote:$('#supporterNote').value}; toggles.forEach(t => s[t] = $('#'+t).checked); fields.forEach(f => s[f] = +$('#'+f).value); return s; };
+const collect = () => { const s = {...current, supporterNote:$('#supporterNote').value, text:{...(current.text || {})}}; toggles.forEach(t => s[t] = $('#'+t).checked); fields.forEach(f => s[f] = +$('#'+f).value); return s; };
 $('#form').onsubmit = async e => { e.preventDefault(); const m = $('#smsg'); m.className = 'msg'; m.textContent = 'Saving…';
   try { const j = await api({action:'save', settings:collect()}); fill(j.settings); m.className = 'msg ok'; m.textContent = 'Saved. Visitors see it within about a minute.'; }
   catch (err) { m.className = 'msg err'; m.textContent = err.message; } };
@@ -165,6 +181,35 @@ async function saveLogo(b, original){
 $('#logoForm').onsubmit = e => { e.preventDefault(); saveLogo(brand(), false); };
 $('#logoReset').onclick = () => { fillBrand(BRAND); saveLogo({...BRAND}, true); };
 fillBrand(BRAND);
+/* ---- words on the site ---- */
+const WT = window.DayWonText || {groups:[]};
+const hideable = k => /^(tip\.|dist\.)/.test(k);
+function renderWords(text){
+  const open = new Set([...document.querySelectorAll('#wList details[open]')].map(d => d.dataset.g));
+  $('#wList').innerHTML = WT.groups.map((g, gi) => {
+    const changed = g.items.filter(i => typeof text[i.k] === 'string' && text[i.k] !== i.d).length;
+    return `<details data-g="${gi}" ${open.has(String(gi)) ? 'open' : ''}><summary>${esc(g.name)} <em>${g.items.length} lines${changed ? ` · ${changed} changed` : ''}</em></summary>${g.items.map(i => {
+      const v = typeof text[i.k] === 'string' ? text[i.k] : i.d, rows = Math.min(8, Math.max(1, Math.ceil(v.length / 52) + (v.match(/\n/g) || []).length));
+      return `<div class="tx${v !== i.d ? ' chg' : ''}" data-s="${esc((g.name + ' ' + i.k + ' ' + i.d + ' ' + v).toLowerCase())}"><div class="k"><span>${esc(i.k)}</span><button type="button" data-orig>Original</button></div><textarea data-k="${esc(i.k)}" rows="${rows}">${esc(v)}</textarea></div>`; }).join('')}</details>`; }).join('');
+  $$('#wList textarea').forEach(t => t.oninput = () => { const d = item(t.dataset.k).d; t.parentNode.classList.toggle('chg', t.value !== d); });
+  $$('#wList [data-orig]').forEach(b => b.onclick = () => { const t = b.closest('.tx').querySelector('textarea'); t.value = item(t.dataset.k).d; t.oninput(); });
+  search();
+}
+const $$ = s => [...document.querySelectorAll(s)];
+const item = k => { for (const g of WT.groups) for (const i of g.items) if (i.k === k) return i; return {d:''}; };
+function search(){
+  const q = $('#wSearch').value.trim().toLowerCase();
+  $$('#wList details').forEach(d => { let any = false;
+    d.querySelectorAll('.tx').forEach(x => { const hit = !q || x.dataset.s.includes(q); x.hidden = !hit; any ||= hit; });
+    d.hidden = !any; if (q && any) d.open = true; });
+}
+$('#wSearch').oninput = search;
+$('#words').onsubmit = async e => { e.preventDefault(); const m = $('#wmsg'); m.className = 'msg'; m.textContent = 'Saving…';
+  const text = {};
+  $$('#wList textarea').forEach(t => { const k = t.dataset.k, d = item(k).d, v = t.value.replace(/\r/g, '');
+    if (v === d) return; if (!v.trim() && !hideable(k)) return; text[k] = v; });
+  try { const j = await api({action:'save', settings:{...collect(), text}}); fill(j.settings); m.className = 'msg ok'; m.textContent = `Saved${Object.keys(text).length ? ` (${Object.keys(text).length} changed)` : ''}. Live within about a minute.`; }
+  catch (err) { m.className = 'msg err'; m.textContent = err.message; } };
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function loadTricks(){
   const box = $('#tricks');

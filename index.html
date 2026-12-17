@@ -392,7 +392,8 @@ body{top:0!important}
 .xl small{font:500 12px/1.4 var(--font-raleway);color:#525252}
 .day textarea{min-height:150px}
 /* urge button in the header */
-#slipBtn{position:relative;color:#c2410c}
+#slipBtn{position:relative;color:#c2410c}#slipBtn svg{stroke-width:2.1;width:22px;height:22px}
+header nav a[data-go=help],header nav a[data-go=help].on{color:#dc2626!important;font-weight:600}header nav a[data-go=help]::after{background:#dc2626!important}
 #slipBtn::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#f97316;box-shadow:0 0 0 2px #fff}
 @media(max-width:767px){#openDrawer{display:none}#tipsBox .ptabs{display:grid;grid-template-columns:1fr 1fr;border-radius:22px}#tipsBox .ptabs button{white-space:nowrap}}
 
@@ -562,14 +563,14 @@ body{top:0!important}
 <header>
   <a class="mark" href="#top" data-go="s1" aria-label="Day Won" translate="no">DAY W<span class="o" aria-hidden="true"><b>1</b></span>N</a>
   <nav>
-    <a href="#story" data-go="s2">Your story</a>
-    <a href="#plan" data-go="s3">Your plan</a>
-    <a href="#chips" data-go="s4">Chips</a>
-    <a href="#tips" data-go="tips">Tips</a>
-    <a href="#help" data-go="help">Get help now</a>
+    <a href="#story" data-go="s2" data-tx="nav.story">Your story</a>
+    <a href="#plan" data-go="s3" data-tx="nav.plan">Your plan</a>
+    <a href="#chips" data-go="s4" data-tx="nav.chips">Chips</a>
+    <a href="#tips" data-go="tips" data-tx="nav.tips">Tips</a>
+    <a href="#help" data-go="help" data-tx="nav.help">Get help now</a>
   </nav>
   <div class="hr">
-    <button class="gbtn" id="slipBtn" aria-label="Having an urge? Tips and tricks" title="Having an urge? Tips and tricks"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/></svg></button>
+    <button class="gbtn" id="slipBtn" aria-label="Slipping? Tips and tricks" title="Slipping? Tips and tricks"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="6.5" r="2"/><path d="M7.5 9 11 15"/><path d="M8.5 10.5 13 7"/><path d="M9 11.5 4.5 14"/><path d="M11 15l5-4 3-.5"/><path d="M11 15l4 3"/><path d="M3 21h18"/><path d="M14 20c1.4-.8 3.2-.8 4.6 0"/></svg></button>
     <button class="gbtn" id="langBtn" aria-label="Language" translate="no"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><b id="langCode" hidden></b></button>
     <button class="gbtn" id="openDrawer" aria-label="Studio controls">
       <svg class="i" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
@@ -581,12 +582,12 @@ body{top:0!important}
 <div id="onb" aria-label="Start here">
   <div class="onbIn">
     <div class="onbHead">
-      <button class="startBtn" id="onbStart" type="button">[ Start here ]<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button>
+      <button class="startBtn" id="onbStart" type="button"><span data-tx="onb.start">[ Start here ]</span><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button>
       <h2 class="h2" id="onbH">Get your steps<br>right now.</h2>
-      <p class="p">Answer a few questions and your plan appears right away: meetings and helplines near you, and one step for each day. Nothing leaves this device. You can save it with a private account at the end.</p>
-      <span class="onbTime"><i></i>Takes 3–5 minutes</span>
-      <button class="onbRes" id="onbSkip" type="button">I just want to check out resources<svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
-      <div class="onbLinks"><button class="link" id="onbSign" type="button">I already have an account</button><button class="link" id="onbLang" type="button">Language</button><span id="onbJoined"></span></div>
+      <p class="p" data-tx="onb.intro">Answer a few questions and your plan appears right away: meetings and helplines near you, and one step for each day. Nothing leaves this device. You can save it with a private account at the end.</p>
+      <span class="onbTime"><i></i><span data-tx="onb.time">Takes 3–5 minutes</span></span>
+      <button class="onbRes" id="onbSkip" type="button"><span data-tx="onb.skip">I just want to check out resources</span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+      <div class="onbLinks"><button class="link" id="onbSign" type="button">I already have an account</button><button class="link" id="onbLang" type="button" data-tx="onb.lang">Language</button><span id="onbJoined"></span></div>
       <div class="sos sosBox" style="margin-top:22px"></div>
     </div>
     <div id="onbSlot"></div>
@@ -602,11 +603,11 @@ body{top:0!important}
     <div class="heroL live">
       <div class="slogan rise d1">
         <canvas id="miniChip" aria-hidden="true"></canvas>
-        <p>Earn a chip for each day you're sober.<small>One day at a time</small></p>
+        <p><span data-tx="hero.slogan">Earn a chip for each day you're sober.</span><small data-tx="hero.slogan2">One day at a time</small></p>
       </div>
-      <div class="eyebrow rise d1">[ Private recovery plan ]</div>
-      <h1 class="h1 rise d2">One day. One chip.</h1>
-      <p class="heroP rise d3">A 30-day to one-year plan built around where you live, what you're stepping away from and the hours that are hardest. It stays on this device.</p>
+      <div class="eyebrow rise d1" data-tx="hero.eyebrow">[ Private recovery plan ]</div>
+      <h1 class="h1 rise d2" data-tx="hero.title">One day. One chip.</h1>
+      <p class="heroP rise d3" data-tx="hero.intro">A 30-day to one-year plan built around where you live, what you're stepping away from and the hours that are hardest. It stays on this device.</p>
       <div class="sos sosBox rise d3" id="sos"></div>
       <div class="cue rise d3"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>Scroll</div>
     </div>
@@ -617,13 +618,13 @@ body{top:0!important}
 <section id="s2">
   <div class="grid12">
     <div class="c5 live">
-      <div class="label reveal">[ 02 — Your story ]</div>
-      <h2 class="h2 reveal" data-d=".1">Tell it straight.<br>We'll keep it quiet.</h2>
-      <p class="p reveal" data-d=".2">A few questions about where you are and what you're carrying. Your answers shape every day of the plan: local meetings, the right helplines, your risky hours and the days to watch.</p>
+      <div class="label reveal" data-tx="story.label">[ 02 — Your story ]</div>
+      <h2 class="h2 reveal" data-d=".1" data-tx="story.title">Tell it straight.<br>We'll keep it quiet.</h2>
+      <p class="p reveal" data-d=".2" data-tx="story.intro">A few questions about where you are and what you're carrying. Your answers shape every day of the plan: local meetings, the right helplines, your risky hours and the days to watch.</p>
       <div class="stats reveal" data-d=".25">
-        <div class="stat"><div><div class="sh">01 · Storage<i></i></div><b>This browser only</b><p>Encrypted with your password. No email, no real name.</p></div></div>
-        <div class="stat"><div><div class="sh">02 · Location<i></i></div><b>ZIP, state, country</b><p>Finds meetings, clinics and helplines near you.</p></div></div>
-        <div class="stat"><div><div class="sh">03 · Plan<i></i></div><b>30 days to a year</b><p>One step a day, built from your answers. Edit them any time.</p></div></div>
+        <div class="stat"><div><div class="sh"><span data-tx="story.card1.tag">01 · Storage</span><i></i></div><b data-tx="story.card1.title">This browser only</b><p data-tx="story.card1.text">Encrypted with your password. No email, no real name.</p></div></div>
+        <div class="stat"><div><div class="sh"><span data-tx="story.card2.tag">02 · Location</span><i></i></div><b data-tx="story.card2.title">ZIP, state, country</b><p data-tx="story.card2.text">Finds meetings, clinics and helplines near you.</p></div></div>
+        <div class="stat"><div><div class="sh"><span data-tx="story.card3.tag">03 · Plan</span><i></i></div><b data-tx="story.card3.title">30 days to a year</b><p data-tx="story.card3.text">One step a day, built from your answers. Edit them any time.</p></div></div>
       </div>
     </div>
     <div class="c7 live">
@@ -635,20 +636,20 @@ body{top:0!important}
 <!-- 03 PLAN -->
 <section id="s3">
   <div class="live">
-    <div class="label reveal">[ 03 — Your plan ]</div>
+    <div class="label reveal" data-tx="plan.label">[ 03 — Your plan ]</div>
     <h2 class="h2 reveal" data-d=".1" id="planTitle">Chaos, then form.</h2>
   </div>
   <div class="planGrid">
     <div class="glass planL live reveal" data-d=".15" id="planL"></div>
     <div class="glass planR live reveal" data-d=".25">
       <div class="ptabs" role="tablist">
-        <button class="on" data-t="safety" title="Safety and routine">Safety</button>
-        <button data-t="numbers" title="Numbers and websites">Numbers</button>
-        <button data-t="relapse" title="Relapse prevention">Relapse</button>
-        <button data-t="apps" title="Block your apps">Apps</button>
+        <button class="on" data-t="safety" title="Safety and routine" data-tx="plan.tab.safety">Safety</button>
+        <button data-t="numbers" title="Numbers and websites" data-tx="plan.tab.numbers">Numbers</button>
+        <button data-t="relapse" title="Relapse prevention" data-tx="plan.tab.relapse">Relapse</button>
+        <button data-t="apps" title="Block your apps" data-tx="plan.tab.apps">Apps</button>
       </div>
       <div class="pbody native" id="pbody"></div>
-      <div class="xl" id="xlRow" hidden><button class="ghost" id="xlBtn" type="button">Download my plan (.xlsx)</button><small>Open it in Excel, or upload it to Google Sheets.</small></div>
+      <div class="xl" id="xlRow" hidden><button class="ghost" id="xlBtn" type="button" data-tx="plan.xlsx">Download my plan (.xlsx)</button><small data-tx="plan.xlsx.note">Open it in Excel, or upload it to Google Sheets.</small></div>
     </div>
   </div>
 </section>
@@ -656,9 +657,9 @@ body{top:0!important}
 <!-- 04 CHIPS -->
 <section id="s4">
   <div class="wrap live">
-    <div class="label reveal">[ 04 — Your chips ]</div>
-    <h2 class="h2 reveal" data-d=".12">And then,<br>weightless.</h2>
-    <p class="p reveal" data-d=".24">Every sober day lands in your case as a chip and joins the ones floating behind this page. A slip starts the count over, and your plan starts over with it.</p>
+    <div class="label reveal" data-tx="chips.label">[ 04 — Your chips ]</div>
+    <h2 class="h2 reveal" data-d=".12" data-tx="chips.title">And then,<br>weightless.</h2>
+    <p class="p reveal" data-d=".24" data-tx="chips.intro">Every sober day lands in your case as a chip and joins the ones floating behind this page. A slip starts the count over, and your plan starts over with it.</p>
     <div class="big reveal" data-d=".3" id="big"></div>
     <div class="glass calc reveal" data-d=".32" id="calc" hidden></div>
     <div class="case reveal" data-d=".35" id="case"></div>
@@ -669,9 +670,9 @@ body{top:0!important}
 <!-- 05 TIPS AND TRICKS -->
 <section id="tips">
   <div class="wrap live">
-    <div class="label reveal">[ 05 — Tips and tricks ]</div>
-    <h2 class="h2 reveal" data-d=".1">Ride it out.<br>It passes.</h2>
-    <p class="p reveal" data-d=".2">An urge feels like it will last forever. Most rise, peak and fade within about 30 minutes if you don't feed them. Here's how to get through the next one.</p>
+    <div class="label reveal" data-tx="tips.label">[ 05 — Tips and tricks ]</div>
+    <h2 class="h2 reveal" data-d=".1" data-tx="tips.title">Ride it out.<br>It passes.</h2>
+    <p class="p reveal" data-d=".2" data-tx="tips.intro">An urge feels like it will last forever. Most rise, peak and fade within about 30 minutes if you don't feed them. Here's how to get through the next one.</p>
     <div class="tools reveal" data-d=".25" id="tools"></div>
     <div class="glass tipsBox reveal" data-d=".3" id="tipsBox"></div>
   </div>
@@ -680,8 +681,8 @@ body{top:0!important}
 <!-- 06 FUN FACTS -->
 <section id="facts">
   <div class="wrap live">
-    <div class="label reveal">[ 06 — Fun facts ]</div>
-    <h2 class="h2 reveal" data-d=".1">What every<br>milestone means.</h2>
+    <div class="label reveal" data-tx="facts.label">[ 06 — Fun facts ]</div>
+    <h2 class="h2 reveal" data-d=".1" data-tx="facts.title">What every<br>milestone means.</h2>
     <ol class="miles reveal" data-d=".2" id="miles"></ol>
     <div class="glass factCard reveal" data-d=".25" id="factCard"></div>
   </div>
@@ -691,9 +692,9 @@ body{top:0!important}
 <section id="s5">
   <div class="grid12">
     <div class="c5 live">
-      <div class="label reveal">[ 07 — Keep it ]</div>
-      <h2 class="h2 reveal" data-d=".1">Make it yours.<br>Keep it quiet.</h2>
-      <p class="p reveal" data-d=".2">An account is optional. It locks your plan, chips and notes on this device with a password, under any username you like. No email, no real name.</p>
+      <div class="label reveal" data-tx="keep.label">[ 07 — Keep it ]</div>
+      <h2 class="h2 reveal" data-d=".1" data-tx="keep.title">Make it yours.<br>Keep it quiet.</h2>
+      <p class="p reveal" data-d=".2" data-tx="keep.intro">An account is optional. It locks your plan, chips and notes on this device with a password, under any username you like. No email, no real name.</p>
     </div>
     <div class="c7 live"><div class="glass reveal" data-d=".2" id="auth"></div></div>
   </div>
@@ -707,14 +708,14 @@ body{top:0!important}
   <div class="fbody">
     <div class="fgrid">
       <div class="reveal">
-        <div class="flab">[ Need help now ]</div>
-        <h2 class="fh">You don't have to<br>wait for day one.</h2>
+        <div class="flab" data-tx="help.label">[ Need help now ]</div>
+        <h2 class="fh" data-tx="help.title">You don't have to<br>wait for day one.</h2>
         <div class="help" id="helpLines"></div>
       </div>
       <div class="fcols" id="fcols"></div>
     </div>
     <div class="fbar">
-      <p><span class="mark" aria-label="Day Won">DAY W<span class="o" aria-hidden="true"><b>1</b></span>N</span><span class="dot"></span>© 2026 Day Won. Not medical advice. Your plan never leaves this browser. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+      <p><span class="mark" aria-label="Day Won">DAY W<span class="o" aria-hidden="true"><b>1</b></span>N</span><span class="dot"></span><span data-tx="help.note">© 2026 Day Won. Not medical advice. Your plan never leaves this browser.</span> <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
     </div>
   </div>
 </footer>
@@ -738,7 +739,7 @@ body{top:0!important}
     <p class="src" id="cmSrc"></p>
     <p class="money" id="cmMoney"></p>
     <div class="share" id="cmShare"></div>
-    <button class="cta" id="cmClose">Keep going<span class="orb"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></button>
+    <button class="cta" id="cmClose"><span data-tx="chip.keepgoing">Keep going</span><span class="orb"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></button>
   </div>
 </div>
 
@@ -762,6 +763,17 @@ const DEFAULTS = { enabled:true, visitorChips:11, userMaxChips:30, chipSize:1, f
   supporterNote:"It's strongly recommended to do this with a peer mentor, sponsor, partner or someone who supports you. Sit down together for these questions if you can.",
   brand:BRAND0, iconV:0 };
 let CFG = {...DEFAULTS};
+/* Words the admin can change (Admin, "Words on the site"). Each T() call holds the original wording.
+   After editing T() keys or data-tx elements, rebuild text.js with tools/build-text.mjs. */
+const T = (k, fb) => { const v = CFG.text?.[k]; return typeof v === 'string' ? v : fb; };
+const Th = (k, fb) => esc(T(k, fb)).replace(/\n/g, '<br>');
+const Tf = (k, fb, o) => T(k, fb).replace(/\{(\w+)\}/g, (m, x) => x in o ? o[x] : m);
+function applyText(){
+  $$('[data-tx]').forEach(el => { if (el.dataset.tx0 == null) el.dataset.tx0 = el.innerHTML;
+    const v = CFG.text?.[el.dataset.tx]; el.innerHTML = typeof v === 'string' ? esc(v).replace(/\n/g, '<br>') : el.dataset.tx0; });
+  Object.entries(ADD).forEach(([k, v]) => { v.l0 ??= v.l; v.l = T('add.' + k, v.l0); });
+  Object.entries(TRIG).forEach(([k, v]) => { v.l0 ??= v[0]; v[0] = T('trig.' + k, v.l0); });
+}
 const CHIP_FACES = [['1','DAY'],['24','HOURS'],['30','DAYS'],['60','DAYS'],['90','DAYS'],['6','MONTHS'],['9','MONTHS'],['1','YEAR'],['2','YEARS'],['5','YEARS'],['10+','YEARS']];
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -929,8 +941,9 @@ const derive = async (pw,salt) => crypto.subtle.deriveKey({name:'PBKDF2',salt,it
 const seal = async obj => { const iv = crypto.getRandomValues(new Uint8Array(12)); const ct = await crypto.subtle.encrypt({name:'AES-GCM',iv},S.key,enc.encode(JSON.stringify(obj))); return {v:1,salt:b64(S.salt),iv:b64(iv),ct:b64(ct)}; };
 const unseal = async (key,rec) => JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(rec.iv)},key,unb64(rec.ct))));
 let saveT = 0;
+const isGoogle = () => { try { return !!JSON.parse(store.get(S.user) || '{}').g; } catch { return false; } };
 const save = () => { if (!S.key || !S.user) return; clearTimeout(saveT); saveT = setTimeout(async () => {
-  const rec = await seal({profile:S.profile, log:S.log, history:S.history, meta:S.meta, theme:S.theme});
+  const rec = await seal({profile:S.profile, log:S.log, history:S.history, meta:S.meta, theme:S.theme}); if (isGoogle()) rec.g = 1;
   if (!store.set(S.user, JSON.stringify(rec))) toast('This browser blocked saving. Copy a backup code from the Chips section.');
   queueShare();
 }, 300); };
@@ -972,7 +985,7 @@ function renderAuth(){
   el.innerHTML = `
     ${S.profile && c ? `<div class="saveHead"><h3>Save your plan</h3><p class="fine" style="margin:0 0 14px">Your plan is ready but not saved yet. Lock it on this device so it's here next time.</p></div>` : !c ? `<div class="saveHead"><h3>Welcome back</h3><p class="fine" style="margin:0 0 14px">Unlock the plan you saved on this device.</p></div>` : ''}
     <div class="tabs"><button class="${c?'on':''}" data-m="create">Create account</button><button class="${c?'':'on'}" data-m="signin">Sign in</button></div>
-    ${gPending ? `<div class="gTag">${IC.lock}<span>Signed in with Google. ${c ? 'Now make a password' : 'Now enter your password'} to ${c?'lock':'unlock'} your plan on this device.</span></div>` : gReady ? `<div id="gWrap"></div>` : `<button class="google" id="gBtn" type="button"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>`}
+    ${gPending ? `<div class="gTag">${IC.lock}<span>Signed in with Google. Enter the password you made before, one last time. After this, Google is all you need.</span></div>` : gReady ? `<div id="gWrap"></div>` : `<button class="google" id="gBtn" type="button"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>`}
     <div class="or">or stay anonymous</div>
     <form id="authForm" novalidate>
       ${gPending ? `<input type="hidden" name="u" value="${esc(gPending.uname)}">` : `<label class="f"><span>Username (any name, not your real one)</span><input name="u" autocomplete="username" required minlength="3" maxlength="40"></label>`}
@@ -982,7 +995,7 @@ function renderAuth(){
       <p class="msg" id="authMsg"></p>
       <button class="cta" type="submit">${c?'Create private account':'Unlock my plan'}<span class="orb">${IC.chev}</span></button>
     </form>
-    <p class="fine">Saved only in this browser, locked with your password. No email, no real name. If you forget the password, the plan can't be recovered. "Keep me signed in" is for a phone or computer that's only yours: Lock or Quick exit turns it off.</p>`;
+    <p class="fine">${GOOGLE_CLIENT_ID ? 'With Google, there\'s no username or password: Google tells this browser it\'s you, and nothing else. ' : ''}Saved only in this browser, locked with your password. No email, no real name. If you forget the password, the plan can't be recovered. "Keep me signed in" is for a phone or computer that's only yours: Lock or Quick exit turns it off.</p>`;
   el.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { authMode = b.dataset.m; renderAuth(); });
   el.querySelector('#gBtn')?.addEventListener('click', google);
   const gw = el.querySelector('#gWrap'); if (gw) try { window.google.accounts.id.renderButton(gw, {theme:'outline', size:'large', shape:'pill', text:'continue_with', width:Math.min(336, el.clientWidth - 44)}); } catch {}
@@ -1008,7 +1021,9 @@ function renderAuth(){
         Object.assign(S, {user:id, key, salt, profile:data.profile, log:data.log||{}, history:data.history||[], meta:{...freshMeta(), ...(data.meta||{})}});
         if (data.theme && data.theme !== S.theme) setTheme(data.theme, false);
       }
-      S.guest = false; gPending = null;
+      S.guest = false;
+      if (gPending?.migrate) { await googleKey(); gPending = null; remember(); return afterAuth(); }
+      gPending = null;
       if (f.get('remember')) remember(); else forget();
       afterAuth();
     } catch (err) { msg.className = 'msg'; msg.textContent = err.message; btn.disabled = false; }
@@ -1025,10 +1040,30 @@ function initGoogle(){
   document.head.appendChild(s);
 }
 async function onGoogle(r){
-  try { const pl = JSON.parse(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-    const uname = 'google-' + pl.sub; const exists = !!store.get(await userId(uname));
-    gPending = {uname}; authMode = exists ? 'signin' : 'create'; renderAuth(); $('#authForm input[name=p]')?.focus();
-  } catch { toast('Google sign-in failed. Use a private username instead.'); }
+  let pl; try { pl = JSON.parse(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); } catch { return toast('Google sign-in failed. Try again, or use a private username.'); }
+  if (pl.aud !== GOOGLE_CLIENT_ID || !pl.sub) return toast('Google sign-in failed. Try again, or use a private username.');
+  const uname = 'google-' + pl.sub, id = await userId(uname), raw = store.get(id);
+  const gk = await Promise.race([idb.get('g:' + id), new Promise(r => setTimeout(() => r(null), 1500))]).catch(() => null);
+  try {
+    const rec = raw ? JSON.parse(raw) : null; const data = rec && gk?.key ? await unseal(gk.key, rec).catch(() => null) : null;
+    if (data) {                         // returning: straight into the plan
+      Object.assign(S, {user:id, key:gk.key, salt:unb64(rec.salt), profile:data.profile, log:data.log||{}, history:data.history||[], meta:{...freshMeta(), ...(data.meta||{})}});
+      if (data.theme && data.theme !== S.theme) setTheme(data.theme, false);
+    } else if (raw) {                   // made before Google sign-in skipped the password: ask for it once
+      gPending = {uname, migrate:true}; authMode = 'signin'; renderAuth(); go('s5'); $('#authForm input[name=p]')?.focus(); return;
+    } else {                            // new: keep whatever they already answered
+      S.user = id; S.salt = crypto.getRandomValues(new Uint8Array(16)); if (!S.profile) { S.log = {}; S.history = []; S.meta = freshMeta(); }
+      await googleKey();
+    }
+    S.guest = false; gPending = null; remember(); afterAuth(); toast(T('auth.google.in', "You're in with Google."));
+  } catch { toast('Google sign-in failed on this device. Try again, or use a private username.'); }
+}
+// Gives a Google account its own random key, which never leaves this browser, and re-locks the plan with it.
+async function googleKey(){
+  S.key = await crypto.subtle.generateKey({name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+  await idb.set('g:' + S.user, {key:S.key});
+  const rec = await seal({profile:S.profile, log:S.log, history:S.history, meta:S.meta, theme:S.theme}); rec.g = 1;
+  if (!store.set(S.user, JSON.stringify(rec))) toast('This browser blocks saving. Your plan lasts until you close the page.');
 }
 function afterAuth(){ closeOnb(); renderAll(); if (S.user) { recordVisit(); pullPartnerMsgs(); }
   if (S.user && S.profile && CFG.dailyCheckin && S.meta.checkin !== today()) showToday(); else go(S.profile ? 's3' : 's2'); }
@@ -1043,57 +1078,57 @@ addEventListener('keydown', e => { if (e.key !== 'Escape') return; const n = per
   if (n - lastEsc < 600) quickExit(); else { closeModal(); closeDlg(); closeDrawer(); } lastEsc = n; });
 
 /* ============ questionnaire ============ */
-const OPT = (name, list, multi) => `<div class="opts" data-name="${name}" ${multi?'data-multi':''}>${list.map(([v,l])=>`<button type="button" data-v="${v}">${l}</button>`).join('')}</div>`;
+const OPT = (name, list, multi) => `<div class="opts" data-name="${name}" ${multi?'data-multi':''}>${list.map(([v,l])=>`<button type="button" data-v="${v}">${esc(['addictions','triggers','apps'].includes(name) ? l : T(`q.${name}.${v}`, l))}</button>`).join('')}</div>`;
 const STEPS = 4; let qStep = 0;
 function renderQuiz(){
   const el = $('#quiz');
   const C = Object.entries(COUNTRIES).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('');
   el.innerHTML = `
-    <div class="qtop"><span id="qCount">Step 1 of 4</span><span>${S.profile ? 'Editing your answers' : '3–5 minutes'}</span></div>
+    <div class="qtop"><span id="qCount">Step 1 of 4</span><span>${S.profile ? Th('q.editing', 'Editing your answers') : Th('q.time', '3–5 minutes')}</span></div>
     <div class="qbar"><i id="qBar"></i></div>
     <form id="qForm" novalidate>
     <div class="qstep on">
       ${CFG.supporterNote ? `<div class="mentor"><span class="orb">${IC.users}</span><span>${esc(CFG.supporterNote)}</span></div>` : ''}
-      <h3>Where you are</h3><p>So the plan points to meetings, clinics and helplines you can actually reach.</p>
-      <label class="f"><span>What should we call you? (optional, a nickname is fine)</span><input name="nick" maxlength="30" autocomplete="off"></label>
+      <h3>${Th('q.step1.title', 'Where you are')}</h3><p>${Th('q.step1.intro', 'So the plan points to meetings, clinics and helplines you can actually reach.')}</p>
+      <label class="f"><span>${Th('q.nick.label', 'What should we call you? (optional, a nickname is fine)')}</span><input name="nick" maxlength="30" autocomplete="off"></label>
       <div class="two">
-        <label class="f"><span>Country</span><select name="country">${C}</select></label>
+        <label class="f"><span>${Th('q.country.label', 'Country')}</span><select name="country">${C}</select></label>
         <label class="f"><span id="postalL">ZIP code</span><input name="postal" maxlength="12" autocomplete="off"></label>
         <label class="f"><span id="regionL">State</span><input name="region" maxlength="40" autocomplete="off"></label>
-        <label class="f"><span>City or town (optional)</span><input name="city" maxlength="50" autocomplete="off"></label>
+        <label class="f"><span>${Th('q.city.label', 'City or town (optional)')}</span><input name="city" maxlength="50" autocomplete="off"></label>
       </div>
-      <div class="q"><span>Your age</span>${OPT('age',[['u18','Under 18'],['18','18–25'],['26','26–40'],['41','41–60'],['60','Over 60']])}</div>
+      <div class="q"><span>${Th('q.age.q', 'Your age')}</span>${OPT('age',[['u18','Under 18'],['18','18–25'],['26','26–40'],['41','41–60'],['60','Over 60']])}</div>
     </div>
     <div class="qstep">
-      <h3>What you're stepping away from</h3><p>Choose one or several. The plan covers all of them.</p>
-      <div class="q"><span>Addictions <em>(pick all that apply)</em></span>${OPT('addictions',Object.entries(ADD).map(([k,v])=>[k,v.l]),true)}</div>
-      <div class="q"><span>How long has it been a problem?</span>${OPT('years',[['lt1','Under a year'],['1to3','1–3 years'],['3to10','3–10 years'],['10p','Over 10 years']])}</div>
-      <div class="q"><span>How often, lately?</span>${OPT('freq',[['daily','Every day'],['most','Most days'],['weekends','Weekends'],['binges','In binges']])}</div>
-      <div class="q"><span>On a day you use, how many hours does it take, using and getting over it?</span>${OPT('hours',[['1','About 1'],['2','2–3'],['5','4–6'],['8','Most of the day']])}</div>
-      <div class="q" id="qDrinks"><span>Drinks in a typical week <em>(one drink = a beer, a glass of wine or a shot)</em></span>${OPT('drinks',[['lt7','Under 7'],['7','7–14'],['15','15–25'],['25','More than 25']])}</div>
-      <label class="f"><span>Day 1 of your plan (your sober date). Already sober? Pick the day you stopped and you'll get a chip for every day since.</span><input type="date" name="start"></label>
-      <div class="q"><span>How long a plan?</span>${OPT('length',LENGTHS)}</div>
+      <h3>${Th('q.step2.title', 'What you\'re stepping away from')}</h3><p>${Th('q.step2.intro', 'Choose one or several. The plan covers all of them.')}</p>
+      <div class="q"><span>${Th('q.addictions.q', 'Addictions')} <em>${Th('q.addictions.hint', '(pick all that apply)')}</em></span>${OPT('addictions',Object.entries(ADD).map(([k,v])=>[k,v.l]),true)}</div>
+      <div class="q"><span>${Th('q.years.q', 'How long has it been a problem?')}</span>${OPT('years',[['lt1','Under a year'],['1to3','1–3 years'],['3to10','3–10 years'],['10p','Over 10 years']])}</div>
+      <div class="q"><span>${Th('q.freq.q', 'How often, lately?')}</span>${OPT('freq',[['daily','Every day'],['most','Most days'],['weekends','Weekends'],['binges','In binges']])}</div>
+      <div class="q"><span>${Th('q.hours.q', 'On a day you use, how many hours does it take up?')} <em>${Th('q.hours.hint', '(count the time using plus the time it takes to feel like yourself again)')}</em></span>${OPT('hours',[['1','About 1'],['2','2–3'],['5','4–6'],['8','Most of the day']])}</div>
+      <div class="q" id="qDrinks"><span>${Th('q.drinks.q', 'Drinks in a typical week')} <em>${Th('q.drinks.hint', '(one drink = a beer, a glass of wine or a shot)')}</em></span>${OPT('drinks',[['lt7','Under 7'],['7','7–14'],['15','15–25'],['25','More than 25']])}</div>
+      <label class="f"><span>${Th('q.start.label', 'Day 1 of your plan (your sober date). Already sober? Pick the day you stopped and you\'ll get a chip for every day since.')}</span><input type="date" name="start"></label>
+      <div class="q"><span>${Th('q.length.q', 'How long a plan?')}</span>${OPT('length',LENGTHS)}</div>
     </div>
     <div class="qstep">
-      <h3>Your life right now</h3><p>Nobody sees this but you.</p>
-      <div class="q"><span>Who's in your corner? <em>(pick all that apply)</em></span>${OPT('support',[['partner','A partner'],['family','Family'],['friend','A friend'],['sponsor','A sponsor or coach'],['none','Nobody yet']],true)}</div>
-      <label class="f"><span>Their first name (optional)</span><input name="supportName" maxlength="30" autocomplete="off"></label>
-      <div class="q"><span>Treatment</span>${OPT('treatment',[['now','In treatment now'],['past','Used to be'],['never','Never']])}</div>
-      <div class="q"><span>Have you tried to quit before?</span>${OPT('attempts',[['first','This is my first try'],['few','Once or twice'],['many','Many times']])}</div>
-      <div class="q"><span>Anything else you're dealing with? <em>(optional)</em></span>${OPT('mental',[['depression','Depression'],['anxiety','Anxiety'],['trauma','Trauma'],['sleep','Trouble sleeping'],['pain','Chronic pain']],true)}</div>
-      <label class="f"><span>Roughly what did it cost you a week? (optional, for your savings)</span><input name="spend" type="number" min="0" step="1" inputmode="numeric"></label>
+      <h3>${Th('q.step3.title', 'Your life right now')}</h3><p>${Th('q.step3.intro', 'Nobody sees this but you.')}</p>
+      <div class="q"><span>${Th('q.support.q', 'Who\'s in your corner?')} <em>${Th('q.support.hint', '(pick all that apply)')}</em></span>${OPT('support',[['partner','A partner'],['family','Family'],['friend','A friend'],['sponsor','A sponsor or coach'],['none','Nobody yet']],true)}</div>
+      <label class="f"><span>${Th('q.supportName.label', 'Their first name (optional)')}</span><input name="supportName" maxlength="30" autocomplete="off"></label>
+      <div class="q"><span>${Th('q.treatment.q', 'Treatment')}</span>${OPT('treatment',[['now','In treatment now'],['past','Used to be'],['never','Never']])}</div>
+      <div class="q"><span>${Th('q.attempts.q', 'Have you tried to quit before?')}</span>${OPT('attempts',[['first','This is my first try'],['few','Once or twice'],['many','Many times']])}</div>
+      <div class="q"><span>${Th('q.mental.q', 'Anything else you\'re dealing with?')} <em>${Th('q.mental.hint', '(optional)')}</em></span>${OPT('mental',[['depression','Depression'],['anxiety','Anxiety'],['trauma','Trauma'],['sleep','Trouble sleeping'],['pain','Chronic pain']],true)}</div>
+      <label class="f"><span>${Th('q.spend.label', 'Roughly what did it cost you a week? (optional, for your savings)')}</span><input name="spend" type="number" min="0" step="1" inputmode="numeric"></label>
     </div>
     <div class="qstep">
-      <h3>Your triggers and style</h3><p>We'll flag the days and hours that need a plan.</p>
-      <div class="q"><span>What usually sets it off? <em>(pick all that apply)</em></span>${OPT('triggers',Object.entries(TRIG).map(([k,v])=>[k,v[0]]),true)}</div>
-      <div class="q"><span>Your riskiest times of day <em>(pick all that apply)</em></span>${OPT('riskTime',[['mornings','Mornings'],['afternoons','Afternoons'],['evenings','Evenings'],['late nights','Late nights']],true)}</div>
-      <div class="q"><span>Meeting style</span>${OPT('style',[['12step','12-step'],['secular','Non-12-step'],['both','Both'],['unsure','Not sure']])}</div>
-      <div class="q"><span>Meetings</span>${OPT('format',[['inperson','In person'],['online','Online'],['both','Both']])}</div>
-      ${CFG.appBlocker ? `<div class="q"><span>Apps you use for it <em>(we'll show you how to block them)</em></span>${OPT('apps',APPS.map(a=>[a.k,a.n]),true)}</div>
-      <label class="f"><span>Other apps or sites (optional, separate with commas)</span><input name="otherApps" maxlength="200" autocomplete="off"></label>` : ''}
+      <h3>${Th('q.step4.title', 'Your triggers and style')}</h3><p>${Th('q.step4.intro', 'We\'ll flag the days and hours that need a plan.')}</p>
+      <div class="q"><span>${Th('q.triggers.q', 'What usually sets it off?')} <em>${Th('q.triggers.hint', '(pick all that apply)')}</em></span>${OPT('triggers',Object.entries(TRIG).map(([k,v])=>[k,v[0]]),true)}</div>
+      <div class="q"><span>${Th('q.riskTime.q', 'Your riskiest times of day')} <em>${Th('q.riskTime.hint', '(pick all that apply)')}</em></span>${OPT('riskTime',[['mornings','Mornings'],['afternoons','Afternoons'],['evenings','Evenings'],['late nights','Late nights']],true)}</div>
+      <div class="q"><span>${Th('q.style.q', 'Meeting style')}</span>${OPT('style',[['12step','12-step'],['secular','Non-12-step'],['both','Both'],['unsure','Not sure']])}</div>
+      <div class="q"><span>${Th('q.format.q', 'Meetings')}</span>${OPT('format',[['inperson','In person'],['online','Online'],['both','Both']])}</div>
+      ${CFG.appBlocker ? `<div class="q"><span>${Th('q.apps.q', 'Apps you use for it')} <em>${Th('q.apps.hint', '(we\'ll show you how to block them)')}</em></span>${OPT('apps',APPS.map(a=>[a.k,a.n]),true)}</div>
+      <label class="f"><span>${Th('q.otherApps.label', 'Other apps or sites (optional, separate with commas)')}</span><input name="otherApps" maxlength="200" autocomplete="off"></label>` : ''}
     </div>
     <p class="msg" id="qMsg"></p>
-    <div class="qnav"><button type="button" class="ghost" id="qBack">Back</button><button type="submit" class="cta" id="qNext">Next<span class="orb">${IC.chev}</span></button></div>
+    <div class="qnav"><button type="button" class="ghost" id="qBack">${Th('q.back', 'Back')}</button><button type="submit" class="cta" id="qNext">Next<span class="orb">${IC.chev}</span></button></div>
     </form>`;
   const f = el.querySelector('#qForm');
   const p0 = S.profile || {country:'US',age:'26',addictions:[],years:'1to3',freq:'most',start:today(),length:'30',hours:'2',support:[],treatment:'never',attempts:'first',mental:[],triggers:[],riskTime:[],style:'both',format:'both'};
@@ -1114,9 +1149,9 @@ function renderQuiz(){
   f.postal.oninput = () => { if (f.country.value === 'US') { const st = zipState(f.postal.value); if (st && !f.region.dataset.typed) f.region.value = st; } };
   f.region.oninput = () => f.region.dataset.typed = 1;
   const show = () => { el.querySelectorAll('.qstep').forEach((s,i)=>s.classList.toggle('on', i===qStep));
-    el.querySelector('#qCount').textContent = `Step ${qStep+1} of ${STEPS}`; el.querySelector('#qBar').style.width = ((qStep+1)/STEPS*100)+'%';
+    el.querySelector('#qCount').textContent = Tf('q.count', 'Step {n} of {total}', {n: qStep+1, total: STEPS}); el.querySelector('#qBar').style.width = ((qStep+1)/STEPS*100)+'%';
     el.querySelector('#qBack').style.visibility = qStep ? 'visible' : 'hidden';
-    el.querySelector('#qNext').firstChild.textContent = qStep === STEPS-1 ? (S.profile ? 'Rebuild my plan' : 'Build my plan') : 'Next'; el.querySelector('#qMsg').textContent=''; };
+    el.querySelector('#qNext').firstChild.textContent = qStep === STEPS-1 ? (S.profile ? T('q.rebuild', 'Rebuild my plan') : T('q.build', 'Build my plan')) : T('q.next', 'Next'); el.querySelector('#qMsg').textContent=''; };
   qStep = 0; show();
   el.querySelector('#qBack').onclick = () => { qStep = Math.max(0,qStep-1); show(); };
   f.onsubmit = e => { e.preventDefault();
@@ -1328,7 +1363,7 @@ let selDay = 0, ptab = 'safety', plan = [], page = 0;
 function renderPlan(){
   const el = $('#planL');
   if (!S.profile) {
-    $('#planTitle').textContent = 'Chaos, then form.';
+    $('#planTitle').innerHTML = Th('plan.title', 'Chaos, then form.');
     el.innerHTML = `<div class="days">${Array.from({length:30},(_,i)=>`<button class="dchip future" disabled><b>${i+1}</b><span>Day</span></button>`).join('')}</div>
       <p class="empty">Answer the questions in Your story and every one of these chips becomes a day of your plan.</p>`;
     $('#pbody').innerHTML = `<p class="empty">Your safety steps, local numbers and relapse plan show up here.</p>`;
@@ -1416,12 +1451,19 @@ function renderChips(){
   bindShare(r, () => st.chips);
   r.querySelector('#cpPlan')?.addEventListener('click', () => copyText(planText()));
   r.querySelector('#xlBtn2')?.addEventListener('click', downloadXlsx);
-  r.querySelector('#cpBackup')?.addEventListener('click', () => { const raw = store.get(S.user); if (!raw) return toast('Nothing saved yet'); copyText('GRD1.' + btoa(JSON.stringify({id:S.user, rec:JSON.parse(raw)}))); });
+  r.querySelector('#cpBackup')?.addEventListener('click', () => { const raw = store.get(S.user); if (!raw) return toast('Nothing saved yet');
+    if (!isGoogle()) return copyText('GRD1.' + btoa(JSON.stringify({id:S.user, rec:JSON.parse(raw)})));
+    dialog(`<h3>Pick a password for this backup</h3><p>You sign in with Google, so the backup code needs its own password. You'll type it if you ever restore the code on another device.</p><label class="f"><span>Password</span><input id="bp" type="password" minlength="6"></label><p class="msg" id="bm"></p><div class="row2"><button class="ghost dark" data-y>Copy backup code</button><button class="ghost" data-n>Cancel</button></div>`, c => {
+      c.querySelector('[data-n]').onclick = closeDlg;
+      c.querySelector('[data-y]').onclick = async () => { const pw = c.querySelector('#bp').value; if (pw.length < 6) return c.querySelector('#bm').textContent = 'Use at least 6 characters.';
+        const salt = crypto.getRandomValues(new Uint8Array(16)), key = await derive(pw, salt), iv = crypto.getRandomValues(new Uint8Array(12));
+        const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, enc.encode(JSON.stringify({profile:S.profile, log:S.log, history:S.history, meta:S.meta, theme:S.theme})));
+        closeDlg(); copyText('GRD1.' + btoa(JSON.stringify({id:S.user, rec:{v:1, salt:b64(salt), iv:b64(iv), ct:b64(ct)}}))); }; }); });
   r.querySelector('#restore')?.addEventListener('click', restoreDlg);
   r.querySelector('#remind')?.addEventListener('click', reminderDlg);
   r.querySelector('#lock2')?.addEventListener('click', lock);
   r.querySelector('#wipe')?.addEventListener('click', () => dialog(`<h3>Delete everything?</h3><p>This erases your account, answers, notes and chips from this browser. It can't be undone.</p><div class="row2"><button class="ghost warn" data-y>${IC.trash}Delete</button><button class="ghost" data-n>Keep it</button></div>`, c => {
-    c.querySelector('[data-y]').onclick = () => { store.del(S.user); closeDlg(); lock(); toast('Deleted'); }; c.querySelector('[data-n]').onclick = closeDlg; }));
+    c.querySelector('[data-y]').onclick = () => { store.del(S.user); idb.del('g:' + S.user).catch(() => {}); closeDlg(); lock(); toast('Deleted'); }; c.querySelector('[data-n]').onclick = closeDlg; }));
 }
 function planText(){
   const p = S.profile; return `My ${plan.length}-day plan${p.nick?' ('+p.nick+')':''}\n\n` + plan.map((d,i)=>`Day ${i+1}, ${fmtDate(d.date)}: ${d.step}\n   Support: ${d.sup}${d.url?' '+d.url:''}`).join('\n') +
@@ -1509,6 +1551,8 @@ const shareRow = () => `<span>Share a story (photo)</span><div class="row2">${PL
   (canReel() ? `<span style="margin-top:14px">Post a reel (video: your chip flips)</span><div class="row2">${PLATS.map(([k,l])=>`<button type="button" data-reel="${k}">${l}</button>`).join('')}</div>` : '');
 const bindShare = (root, getN) => { root.querySelectorAll('[data-share]').forEach(b => b.onclick = () => shareStory(getN(), b.dataset.share));
   root.querySelectorAll('[data-reel]').forEach(b => b.onclick = () => shareReel(getN(), b.dataset.reel)); };
+const shareLine = n => n === 1 ? T('share.first', 'The first one is won.') : T('share.more', 'Another day won.');
+const shareText = n => Tf('share.text', '{day} {line}', {day: Tf('share.day', 'Day {n}.', {n}), line: shareLine(n)});
 function storyImage(n){
   const P = getDynamicColors(theme().b), hx = c => '#' + c.getHexString();
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const g = c.getContext('2d');
@@ -1520,12 +1564,12 @@ function storyImage(n){
   g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 22; g.beginPath(); g.arc(cx,cy,R0-24,0,7); g.stroke();
   g.lineWidth = 4; [R0-70,R0-150].forEach(r=>{ g.beginPath(); g.arc(cx,cy,r,0,7); g.stroke(); });
   g.fillStyle = 'rgba(255,255,255,.85)'; g.font = '700 30px Raleway, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  const txt = 'ONE DAY AT A TIME  •  ONE DAY AT A TIME  •  '; for (let i=0;i<txt.length;i++){ const a = i/txt.length*Math.PI*2 - Math.PI/2; g.save(); g.translate(cx+Math.cos(a)*(R0-110), cy+Math.sin(a)*(R0-110)); g.rotate(a+Math.PI/2); g.fillText(txt[i],0,0); g.restore(); }
+  const txt = (T('share.tagline', 'ONE DAY AT A TIME') + '  •  ').repeat(2); for (let i=0;i<txt.length;i++){ const a = i/txt.length*Math.PI*2 - Math.PI/2; g.save(); g.translate(cx+Math.cos(a)*(R0-110), cy+Math.sin(a)*(R0-110)); g.rotate(a+Math.PI/2); g.fillText(txt[i],0,0); g.restore(); }
   g.fillStyle = '#fff'; g.font = `700 ${String(n).length>2?150:190}px Raleway, sans-serif`; g.fillText(String(n), cx, cy-14);
   g.font = '700 44px "JetBrains Mono", monospace'; g.fillText(n===1?'DAY':'DAYS', cx, cy+110);
-  g.fillStyle = '#0a0a0a'; g.font = '500 150px Raleway, sans-serif'; g.fillText(`Day ${n}.`, cx, 1330);
-  g.font = '500 76px Raleway, sans-serif'; g.fillStyle = '#262626'; g.fillText(n===1 ? 'The first one is won.' : 'Another day won.', cx, 1450);
-  g.font = '500 34px "JetBrains Mono", monospace'; g.fillStyle = '#525252'; g.fillText('ONE DAY AT A TIME', cx, 1540);
+  g.fillStyle = '#0a0a0a'; g.font = '500 150px Raleway, sans-serif'; g.fillText(Tf('share.day', 'Day {n}.', {n}), cx, 1330);
+  g.font = '500 76px Raleway, sans-serif'; g.fillStyle = '#262626'; g.fillText(shareLine(n), cx, 1450);
+  g.font = '500 34px "JetBrains Mono", monospace'; g.fillStyle = '#525252'; g.fillText(T('share.tagline', 'ONE DAY AT A TIME'), cx, 1540);
   g.font = '900 52px "Space Grotesk", sans-serif'; g.fillStyle = '#0a0a0a'; g.fillText('DAY WON', cx, 1760);
   if (location.protocol.startsWith('http')) { g.font = '500 30px "JetBrains Mono", monospace'; g.fillStyle = '#737373'; g.fillText(location.host, cx, 1820); }
   return new Promise(r => c.toBlob(r, 'image/png'));
@@ -1534,7 +1578,7 @@ async function shareStory(n, plat){
   if (!n) return;
   const blob = await storyImage(n); const file = new File([blob], `day-won-${n}.png`, {type:'image/png'});
   const name = (PLATS.find(x=>x[0]===plat)||[])[1] || 'your app';
-  const text = `Day ${n}. ${n===1?'The first one is won.':'Another day won.'}`;
+  const text = shareText(n);
   if (navigator.canShare?.({files:[file]})) {
     try { await navigator.share({files:[file], text}); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
@@ -1570,8 +1614,8 @@ function hasAccountHere(){ try { return Object.keys(localStorage).some(k => k.st
 function openOnb(){
   if (S.user || S.profile) return;
   $('#onbSlot').appendChild($('#quiz')); $('#quiz').classList.add('on');
-  const back = hasAccountHere(); $('#onbH').innerHTML = back ? 'Welcome back.<br>Start here.' : 'Get your steps<br>right now.';
-  $('#onbSign').textContent = back ? 'Sign in to my saved plan' : 'I already have an account';
+  const back = hasAccountHere(); $('#onbH').innerHTML = back ? Th('onb.title.back', 'Welcome back.\nStart here.') : Th('onb.title', 'Get your steps\nright now.');
+  $('#onbSign').textContent = back ? T('onb.signin.back', 'Sign in to my saved plan') : T('onb.signin', 'I already have an account');
   const js = joined(); $('#onbJoined').innerHTML = js.map((j,i) => `<button class="link" type="button" data-j="${i}">Open ${esc(j.name)}'s journey</button>`).join('');
   $$('#onbJoined [data-j]').forEach(b => b.onclick = () => { const j = js[+b.dataset.j]; closeOnb(); openPartner(j.id, j.key); });
   document.documentElement.classList.add('locked'); $('#onb').classList.add('on'); $('#onb').scrollTop = 0; calmCheck();
@@ -1729,7 +1773,7 @@ function coinFace(n, back){
   g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 22; g.beginPath(); g.arc(cx,cy,R0-24,0,7); g.stroke();
   g.lineWidth = 4; [R0-70,R0-150].forEach(r=>{ g.beginPath(); g.arc(cx,cy,r,0,7); g.stroke(); });
   g.fillStyle = 'rgba(255,255,255,.85)'; g.font = '700 30px Raleway, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  const txt = back ? 'DAY WON  •  DAY WON  •  DAY WON  •  ' : 'ONE DAY AT A TIME  •  ONE DAY AT A TIME  •  ';
+  const txt = back ? 'DAY WON  •  DAY WON  •  DAY WON  •  ' : (T('share.tagline', 'ONE DAY AT A TIME') + '  •  ').repeat(2);
   for (let i=0;i<txt.length;i++){ const a = i/txt.length*Math.PI*2 - Math.PI/2; g.save(); g.translate(cx+Math.cos(a)*(R0-110), cy+Math.sin(a)*(R0-110)); g.rotate(a+Math.PI/2); g.fillText(txt[i],0,0); g.restore(); }
   g.fillStyle = '#fff';
   if (back) { g.font = '900 92px "Space Grotesk", sans-serif'; g.fillText('DAY', cx, cy-52); g.fillText('WON', cx, cy+52); }
@@ -1742,7 +1786,7 @@ async function makeReel(n, onProgress){
   const bgc = document.createElement('canvas'); bgc.width = W; bgc.height = H; const bg = bgc.getContext('2d');
   const gr = bg.createRadialGradient(W/2,H*.45,60*k,W/2,H*.45,1300*k); gr.addColorStop(0,'#ffffff'); gr.addColorStop(.45,front.bg[0]); gr.addColorStop(1,front.bg[1]); bg.fillStyle = gr; bg.fillRect(0,0,W,H);
   const ease = x => 1 - Math.pow(1 - x, 3), clamp = x => Math.max(0, Math.min(1, x));
-  const line1 = `Day ${n}.`, line2 = n === 1 ? 'The first one is won.' : 'Another day won.';
+  const line1 = Tf('share.day', 'Day {n}.', {n}), line2 = shareLine(n);
   function frame(ms){
     const t = ms / 1000; g.drawImage(bgc, 0, 0); g.save(); g.scale(k, k);
     const land = 1.9, drop = clamp(t / land), y = -420 + (800 + 420) * ease(drop) + (t > land ? Math.sin((t - land) * 2.2) * 10 * Math.exp(-(t - land) * .6) : 0);
@@ -1759,7 +1803,7 @@ async function makeReel(n, onProgress){
     g.fillStyle = '#0a0a0a'; g.font = '500 150px Raleway, sans-serif'; g.fillText(line1, 540, 1400 + 40 * (1 - a));
     g.fillStyle = '#262626'; g.font = '500 76px Raleway, sans-serif'; g.fillText(line2, 540, 1520 + 40 * (1 - a));
     g.globalAlpha = 1; g.fillStyle = '#0a0a0a'; g.font = '900 52px "Space Grotesk", sans-serif'; g.fillText('DAY WON', 540, 1780);
-    g.font = '500 30px "JetBrains Mono", monospace'; g.fillStyle = '#525252'; g.fillText('ONE DAY AT A TIME', 540, 1840);
+    g.font = '500 30px "JetBrains Mono", monospace'; g.fillStyle = '#525252'; g.fillText(T('share.tagline', 'ONE DAY AT A TIME'), 540, 1840);
     g.restore();
   }
   frame(0);
@@ -1782,7 +1826,7 @@ async function shareReel(n, plat){
   let file;
   try { file = await makeReel(n, x => { const b = $('#rbar'); if (b) b.style.width = Math.min(100, x * 100) + '%'; }); }
   catch { closeDlg(); toast("This browser can't record video. Sharing a photo instead."); return shareStory(n, plat); }
-  const url = URL.createObjectURL(file), text = `Day ${n}. ${n===1?'The first one is won.':'Another day won.'}`;
+  const url = URL.createObjectURL(file), text = shareText(n);
   const where = plat === 'more' ? 'any app' : name, kind = plat === 'snapchat' ? 'Spotlight or Story' : plat === 'more' ? 'post' : 'Reel';
   dialog(`<div class="k">Reel ready</div><h3>Day ${n}, flipped.</h3><video src="${url}" autoplay loop muted playsinline></video>
     <div class="row2"><button class="ghost dark" data-s>Share to ${esc(where)}</button><button class="ghost" data-d>Save video</button></div>
@@ -1986,14 +2030,17 @@ const TIPS_FOR = {
   other:[['Know your pattern','Write down the time, place and feeling before each urge. Patterns show up within a week.'],['Make it harder','Add steps between you and the habit: delete, block, hand over, move it away.']],
 };
 const DISTRACT = [['🚶','Walk outside for 20 minutes'],['🚿','Take a hot or cold shower'],['📞','Call or text a friend'],['🤝','Go to a meeting, online or in person'],['🍳','Cook a real meal'],['💪','20 push-ups or a workout'],['🎧','Put on a playlist and move'],['🧽','Clean one small area'],['🧩','Do a puzzle or a game (no betting)'],['📓','Write down what you feel'],['🎨','Draw, paint or make something'],['📚','Read a few pages'],['🐕','Spend time with a pet'],['🌱','Water the plants or garden'],['🙏','Pray or meditate for 5 minutes'],['🍵','Make tea and sit outside'],['🫶','Help someone with something'],['😴','Take a nap'],['🍬','Chew gum or have a mint'],['🎬','Watch something with someone']];
+const tipsGeneral = () => TIPS_GENERAL.map(([t,d],i) => [T(`tip.general.${i}.t`, t), T(`tip.general.${i}.d`, d)]).filter(x => x[0].trim());
+const tipsFor = k => (TIPS_FOR[k] || []).map(([t,d,w],i) => [T(`tip.${k}.${i}.t`, t), T(`tip.${k}.${i}.d`, d), w]).filter(x => x[0].trim());
+const distract = () => DISTRACT.map(([e,t],i) => [e, T(`dist.${i}`, t)]).filter(x => x[1].trim());
 let tipTab = 'general', tipAdd = null, tricks = null, tricksCat = 'all', distPick = -1;
 const ADD_LABEL = k => (ADD[k]?.l || k).replace(/ or .*/,'');
 function renderTools(){
   const urges = (S.meta.urges || []).filter(u => u.passed).length;
-  $('#tools').innerHTML = `<button class="tool hot" data-tool="timer"><span class="orb">${IC.bell}</span><span>Start an urge timer<small>15 minutes, with breathing</small></span></button>
-    <button class="tool" data-tool="halt"><span class="orb">${IC.users}</span><span>HALT check<small>Hungry, angry, lonely or tired?</small></span></button>
-    <a class="tool" href="tel:988"><span class="orb">${IC.phone}</span><span>Talk to someone now<small>Call or text 988, any hour</small></span></a>
-    ${S.user ? `<div class="tool"><span class="orb">${esc(urges)}</span><span>Urges ridden out<small>Every one you wait out counts.</small></span></div>` : ''}`;
+  $('#tools').innerHTML = `<button class="tool hot" data-tool="timer"><span class="orb">${IC.bell}</span><span>${Th('tips.tool.timer', 'Start an urge timer')}<small>${Th('tips.tool.timer.sub', '15 minutes, with breathing')}</small></span></button>
+    <button class="tool" data-tool="halt"><span class="orb">${IC.users}</span><span>${Th('tips.tool.halt', 'HALT check')}<small>${Th('tips.tool.halt.sub', 'Hungry, angry, lonely or tired?')}</small></span></button>
+    <a class="tool" href="tel:988"><span class="orb">${IC.phone}</span><span>${Th('tips.tool.call', 'Talk to someone now')}<small>${Th('tips.tool.call.sub', 'Call or text 988, any hour')}</small></span></a>
+    ${S.user ? `<div class="tool"><span class="orb">${esc(urges)}</span><span>${Th('tips.tool.urges', 'Urges ridden out')}<small>${Th('tips.tool.urges.sub', 'Every one you wait out counts.')}</small></span></div>` : ''}`;
   $('#tools [data-tool=timer]').onclick = () => urgeTimer();
   $('#tools [data-tool=halt]').onclick = haltDlg;
 }
@@ -2003,35 +2050,35 @@ function renderTips(){
   renderTools();
   const mine = S.profile?.addictions?.length ? S.profile.addictions : ['alcohol'];
   if (!tipAdd || !TIPS_FOR[tipAdd]) tipAdd = mine.find(a => TIPS_FOR[a]) || 'alcohol';
-  const tabs = [['general','General'],['for','For your urge'],['distract','Distractions'],['tricks','User tricks']];
+  const tabs = [['general',T('tips.tab.general','General')],['for',T('tips.tab.for','For your urge')],['distract',T('tips.tab.distract','Distractions')],['tricks',T('tips.tab.tricks','User tricks')]];
   const box = $('#tipsBox');
   let body = '';
-  if (tipTab === 'general') body = `<div class="tipList">${TIPS_GENERAL.map(([t,d]) => `<div><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div>`;
+  if (tipTab === 'general') body = `<div class="tipList">${tipsGeneral().map(([t,d]) => `<div><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div>`;
   if (tipTab === 'for') body = `<div class="addPick">${Object.keys(TIPS_FOR).map(k => `<button data-add="${k}" class="${k===tipAdd?'on':''}">${esc(ADD_LABEL(k))}</button>`).join('')}</div>
-    <div class="tipList">${TIPS_FOR[tipAdd].map(([t,d,w]) => `<div class="${w||''}"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div>`;
-  if (tipTab === 'distract') body = `<p class="fine">The best distractions get you moving, get you outside or get you talking to someone.</p><button class="ghost dark" id="pickOne" style="margin-top:10px">Pick one for me</button>
-    <div class="dist">${DISTRACT.map(([i,t],k) => `<div class="${k===distPick?'pick':''}"><i aria-hidden="true">${i}</i>${esc(t)}</div>`).join('')}</div>`;
+    <div class="tipList">${tipsFor(tipAdd).map(([t,d,w]) => `<div class="${w||''}"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div>`;
+  if (tipTab === 'distract') body = `<p class="fine">${Th('tips.distract.intro', 'The best distractions get you moving, get you outside or get you talking to someone.')}</p><button class="ghost dark" id="pickOne" style="margin-top:10px">${Th('tips.distract.pick', 'Pick one for me')}</button>
+    <div class="dist">${distract().map(([i,t],k) => `<div class="${k===distPick?'pick':''}"><i aria-hidden="true">${i}</i>${esc(t)}</div>`).join('')}</div>`;
   if (tipTab === 'tricks') body = tricksHtml();
-  box.innerHTML = `<div class="ptabs" role="tablist">${tabs.map(([k,l]) => `<button data-tt="${k}" class="${k===tipTab?'on':''}">${l}</button>`).join('')}</div>${body}`;
+  box.innerHTML = `<div class="ptabs" role="tablist">${tabs.map(([k,l]) => `<button data-tt="${k}" class="${k===tipTab?'on':''}">${esc(l)}</button>`).join('')}</div>${body}`;
   box.querySelectorAll('[data-tt]').forEach(b => b.onclick = () => { tipTab = b.dataset.tt; renderTips(); if (tipTab === 'tricks' && !tricks) loadTricks(); });
   box.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { tipAdd = b.dataset.add; renderTips(); });
-  box.querySelector('#pickOne')?.addEventListener('click', () => { distPick = Math.floor(Math.random() * DISTRACT.length); renderTips(); toast(DISTRACT[distPick][1] + '. Go.'); });
+  box.querySelector('#pickOne')?.addEventListener('click', () => { const dl = distract(); distPick = Math.floor(Math.random() * dl.length); renderTips(); toast(dl[distPick][1] + '. Go.'); });
   if (tipTab === 'tricks') bindTricks(box);
 }
 function haltDlg(){
-  dialog(`<div class="k">HALT check</div><h3>Which one is it?</h3>
-    <div class="tipList"><div><b>Hungry</b><p>Eat something real, even small. Low blood sugar makes urges louder.</p></div><div><b>Angry</b><p>Walk it off, write it down, or vent to someone before you decide anything.</p></div>
-    <div><b>Lonely</b><p>Text or call one person now. Or join an online meeting: there's one every hour.</p></div><div><b>Tired</b><p>Rest, shower or lie down for 20 minutes. Everything is harder tired.</p></div></div>
-    <button class="cta" data-x style="margin-top:14px">Got it<span class="orb">${IC.chev}</span></button>`, c => c.querySelector('[data-x]').onclick = closeDlg);
+  dialog(`<div class="k">${Th('halt.k', 'HALT check')}</div><h3>${Th('halt.title', 'Which one is it?')}</h3>
+    <div class="tipList"><div><b>${Th('halt.hungry', 'Hungry')}</b><p>${Th('halt.hungry.d', 'Eat something real, even small. Low blood sugar makes urges louder.')}</p></div><div><b>${Th('halt.angry', 'Angry')}</b><p>${Th('halt.angry.d', 'Walk it off, write it down, or vent to someone before you decide anything.')}</p></div>
+    <div><b>${Th('halt.lonely', 'Lonely')}</b><p>${Th('halt.lonely.d', 'Text or call one person now. Or join an online meeting: there\'s one every hour.')}</p></div><div><b>${Th('halt.tired', 'Tired')}</b><p>${Th('halt.tired.d', 'Rest, shower or lie down for 20 minutes. Everything is harder tired.')}</p></div></div>
+    <button class="cta" data-x style="margin-top:14px">${Th('halt.ok', 'Got it')}<span class="orb">${IC.chev}</span></button>`, c => c.querySelector('[data-x]').onclick = closeDlg);
 }
 function urgeTimer(mins = 15){
   let left = mins * 60, timer = 0, before = 6, k = 0; const total = left, R = 90, C = 2 * Math.PI * R;
-  const prompts = ['Breathe in slowly… and out.', ...TIPS_GENERAL.map(t => t[1].split('. ')[0] + '.'), 'Still here. Still sober. Keep going.'];
-  dialog(`<div class="k">Urge timer</div><h3>Ride it out.</h3>
-    <div class="urgeLvl"><span>How strong?</span><input type="range" min="1" max="10" value="6" id="uBefore"><b id="uBv">6</b></div>
+  const prompts = [T('urge.first', 'Breathe in slowly… and out.'), ...tipsGeneral().map(t => t[1].split('. ')[0] + '.'), T('urge.last', 'Still here. Still sober. Keep going.')];
+  dialog(`<div class="k">${Th('urge.k', 'Urge timer')}</div><h3>${Th('urge.title', 'Ride it out.')}</h3>
+    <div class="urgeLvl"><span>${Th('urge.strong', 'How strong?')}</span><input type="range" min="1" max="10" value="6" id="uBefore"><b id="uBv">6</b></div>
     <div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="${R}" stroke="rgba(14,42,197,.12)"/><circle id="uArc" cx="100" cy="100" r="${R}" stroke="#0e2ac5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><i></i><b id="uT">${mins}:00</b></div>
-    <p class="uprompt" id="uP">${prompts[0]}</p>
-    <div class="row2" style="justify-content:center"><button class="ghost dark" data-pass>It passed</button><button class="ghost" data-call>Still strong</button></div>
+    <p class="uprompt" id="uP">${esc(prompts[0])}</p>
+    <div class="row2" style="justify-content:center"><button class="ghost dark" data-pass>${Th('urge.passed', 'It passed')}</button><button class="ghost" data-call>${Th('urge.still', 'Still strong')}</button></div>
     <div class="row2" style="justify-content:center;margin-top:8px">${[5,15,30].map(m => `<button class="link" data-m="${m}">${m} min</button>`).join('')}<button class="link" data-x>Close</button></div>`, c => {
     const stop = () => clearInterval(timer);
     const tick = () => { left = Math.max(0, left - 1); const m = Math.floor(left / 60), s2 = left % 60;
@@ -2042,7 +2089,7 @@ function urgeTimer(mins = 15){
     timer = setInterval(tick, 1000);
     c.querySelector('#uBefore').oninput = e => { before = +e.target.value; c.querySelector('#uBv').textContent = before; };
     const log = passed => { if (S.user) { S.meta.urges = [...(S.meta.urges || []), {ts:Date.now(), before, mins:Math.round((total - left) / 60), passed}].slice(-500); save(); } };
-    c.querySelector('[data-pass]').onclick = () => { stop(); log(true); closeDlg(); renderTools(); toast('Urge ridden out. That\'s a win.'); };
+    c.querySelector('[data-pass]').onclick = () => { stop(); log(true); closeDlg(); renderTools(); toast(T('urge.done', 'Urge ridden out. That\'s a win.')); };
     c.querySelector('[data-call]').onclick = () => { const C2 = S.profile ? C_(S.profile) : COUNTRIES.US;
       c.querySelector('#uP').innerHTML = `Call or text someone now: your supporter, your sponsor, or <a href="tel:${esc(C2.crisis.p || '988')}">${esc(C2.crisis.n)}</a>. You don't have to do this alone.`; };
     c.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { stop(); urgeTimer(+b.dataset.m); });
@@ -2060,14 +2107,14 @@ async function loadTricks(){
 function tricksHtml(){
   const list = (tricks || []).filter(t => tricksCat === 'all' || t.cat === tricksCat);
   const catName = k => (TRICK_CATS.find(c => c[0] === k) || [0,'General'])[1];
-  return `<p class="fine">Short tricks from people in recovery. No names, no links. Tap "This helped" on the ones that work for you.</p>
+  return `<p class="fine">${Th('tricks.intro', 'Short tricks from people in recovery. No names, no links. Tap "This helped" on the ones that work for you.')}</p>
     <div class="addPick"><button data-tc="all" class="${tricksCat==='all'?'on':''}">All</button>${TRICK_CATS.map(([k,l]) => `<button data-tc="${k}" class="${tricksCat===k?'on':''}">${esc(l.replace(/ or .*/,''))}</button>`).join('')}</div>
     <div class="tipList">${tricks === null ? '<p class="fine">Loading…</p>' : list.length ? list.map(t => `<div class="trick"><p>${esc(t.t)}</p><div class="trickBar"><span>${esc(catName(t.cat))}</span><button data-help="${esc(t.id)}">This helped · ${t.helped||0}</button><button class="rep" data-rep="${esc(t.id)}">Report</button></div></div>`).join('')
       : `<p class="fine">${esc(tricks.err || 'No tricks here yet. Be the first to share one.')}</p>`}</div>
-    <form class="tform" id="tForm"><b style="font:700 15px var(--font-raleway)">Share your trick, anonymously</b>
-      <textarea name="t" maxlength="280" placeholder="What got you through an urge? For example: I keep a cold can of seltzer in the fridge and drink it slowly when a craving hits."></textarea>
+    <form class="tform" id="tForm"><b style="font:700 15px var(--font-raleway)">${Th('tricks.form', 'Share your trick, anonymously')}</b>
+      <textarea name="t" maxlength="280" placeholder="${esc(T('tricks.placeholder', 'What got you through an urge? For example: I keep a cold can of seltzer in the fridge and drink it slowly when a craving hits.'))}"></textarea>
       <div class="row2" style="margin-top:8px;align-items:center"><select name="cat">${TRICK_CATS.map(([k,l]) => `<option value="${k}">${esc(l)}</option>`).join('')}</select><button class="ghost dark">Share</button></div>
-      <p class="msg" id="tMsg"></p><p class="fine">No names, links, usernames or phone numbers. Tricks are checked before they show up.</p></form>`;
+      <p class="msg" id="tMsg"></p><p class="fine">${Th('tricks.note', 'No names, links, usernames or phone numbers. Tricks are checked before they show up.')}</p></form>`;
 }
 function bindTricks(box){
   box.querySelectorAll('[data-tc]').forEach(b => b.onclick = () => { tricksCat = b.dataset.tc; renderTips(); });
@@ -2092,11 +2139,11 @@ let factIx = -1;
 function renderFacts(){
   if (!$('#miles')) return;
   const days = S.profile ? stats().streak : 0;
-  $('#miles').innerHTML = MILES.map(([d,n,u,t,p]) => `<li class="${S.profile && days >= d ? 'got' : ''}"><span class="c">${n}<small>${u}</small></span><span><b>${t}</b><p>${p}</p></span></li>`).join('');
+  $('#miles').innerHTML = MILES.map(([d,n,u,t,p],i) => [d,n,u,esc(T(`mile.${i}.t`, t)),esc(T(`mile.${i}.d`, p))]).map(([d,n,u,t,p]) => `<li class="${S.profile && days >= d ? 'got' : ''}"><span class="c">${n}<small>${u}</small></span><span><b>${t}</b><p>${p}</p></span></li>`).join('');
   const all = [...FACTS.filter(f => !f.fixed), ...MORE_FACTS]; if (factIx < 0) factIx = Math.floor(Math.random() * all.length);
   const f = all[factIx % all.length];
-  $('#factCard').innerHTML = `<div class="k" style="font:10px var(--font-mono);letter-spacing:.22em;text-transform:uppercase;color:var(--blue)">Fun fact ${factIx % all.length + 1} of ${all.length}</div><p>${esc(f.t)}</p><small>Source: ${esc(f.s)}</small>
-    <button class="ghost" id="nextFact" style="margin-top:14px">Another fact</button>`;
+  $('#factCard').innerHTML = `<div class="k" style="font:10px var(--font-mono);letter-spacing:.22em;text-transform:uppercase;color:var(--blue)">${esc(Tf('facts.count', 'Fun fact {n} of {total}', {n: factIx % all.length + 1, total: all.length}))}</div><p>${esc(f.t)}</p><small>Source: ${esc(f.s)}</small>
+    <button class="ghost" id="nextFact" style="margin-top:14px">${Th('facts.next', 'Another fact')}</button>`;
   $('#nextFact').onclick = () => { factIx++; renderFacts(); };
 }
 
@@ -2153,7 +2200,7 @@ function partnerDlg(){
     ${msgs.length ? `<span class="k" style="display:block;margin-top:14px">From your partner</span><div class="msgs">${msgs.map(m => `<div>${esc(m.t)}<small>${esc(new Date(m.ts).toLocaleString('en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}))}</small></div>`).join('')}</div>` : ''}
     <div class="row2" style="margin-top:12px"><button class="ghost warn" data-stop>Stop sharing</button><button class="ghost" data-x>Done</button></div>`, c => {
     c.querySelector('[data-copy]').onclick = () => copyText(link);
-    c.querySelector('[data-send]')?.addEventListener('click', () => navigator.share({text:`I'd like you on my team. Open this to join my journey on Day Won:`, url:link}).catch(() => {}));
+    c.querySelector('[data-send]')?.addEventListener('click', () => navigator.share({text:T('partner.invite', 'I\'d like you on my team. Open this to join my journey on Day Won:'), url:link}).catch(() => {}));
     c.querySelector('[data-x]').onclick = closeDlg;
     c.querySelector('[data-stop]').onclick = async () => { try { await shareApi({op:'del', id:sh.id, token:sh.token}); } catch {} S.meta.share = null; S.partnerMsgs = []; save(); closeDlg(); renderAuth(); toast('Sharing stopped. The old link no longer works.'); };
   });
@@ -2226,7 +2273,7 @@ function appDlg(){
 
 /* ============ footer ============ */
 function renderFooter(){
-  const words = ['Less noise','Day won','One day at a time','Earn your chip'];
+  const words = T('help.marquee', 'Less noise\nDay won\nOne day at a time\nEarn your chip').split('\n').map(w => w.trim()).filter(Boolean);
   const seq = words.map(w=>`<span>${w}</span>`).join('');
   $('#track').innerHTML = seq + seq;
   const p = S.profile, C = p ? C_(p) : COUNTRIES.US;
@@ -2252,7 +2299,7 @@ $('#openDrawer').onclick = openDrawer; $('#closeDrawer').onclick = closeDrawer; 
 $('#resetTheme').onclick = () => setTheme('roseGold');
 
 /* ============ render all ============ */
-function renderAll(){ renderAuth(); renderQuiz(); renderPlan(); renderChips(); renderCalc(); renderSos(); renderTips(); renderFacts(); renderFooter(); observeReveals(); syncChips(); calmCheck(); }
+function renderAll(){ applyText(); renderAuth(); renderQuiz(); renderPlan(); renderChips(); renderCalc(); renderSos(); renderTips(); renderFacts(); renderFooter(); observeReveals(); syncChips(); calmCheck(); }
 
 /* which chips float: visitors see the milestone set; signed-in people see a starter chip plus one per sober day */
 function chipSpecs(){
@@ -2562,7 +2609,7 @@ function loaderTick(now){
   const dt = Math.min(.05, (now-last)/1000); last = now;
   if (!ready) value += (92 - value) * 1.7 * dt; else { value += (100 - value) * 6 * dt; if (value >= 99.4) value = 100; }
   $('#ldFill').style.width = value + '%'; $('#ldCount').textContent = String(Math.floor(value)).padStart(3,'0') + '%';
-  $('#ldStatus').textContent = value < 100 ? 'Every sober day counts' : 'One day at a time';
+  $('#ldStatus').textContent = value < 100 ? T('loader.1', 'Every sober day counts') : T('loader.2', 'One day at a time');
   if (value >= 99.9 && ready && !leaving) { leaving = true;
     setTimeout(() => $('#loader').classList.add('leaving'), 140);
     setTimeout(() => { $('#loader').remove(); control.started = true; document.body.classList.add('in'); computeProgress(); observeReveals(); }, 660);

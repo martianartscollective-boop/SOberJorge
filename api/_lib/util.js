@@ -40,7 +40,17 @@ export const cleanSettings = (o = {}) => ({
     text: typeof o.brand?.text === 'string' && o.brand.text.trim() ? o.brand.text.trim().slice(0, 3) : DEFAULT_BRAND.text,
   },
   iconV: Math.round(num(o.iconV, 0, 1e13, 0)),
+  text: cleanText(o.text),
 });
+// Admin-edited wording: only changed lines are stored. Keys look like "hero.title"; values are plain text.
+function cleanText(t) {
+  const out = {};
+  if (!t || typeof t !== 'object') return out;
+  for (const [k, v] of Object.entries(t).slice(0, 1500)) {
+    if (/^[a-z0-9_.-]{1,64}$/i.test(k) && typeof v === 'string') out[k] = v.replace(/\r/g, '').slice(0, 2000);
+  }
+  return out;
+}
 export async function readSettings() {
   if (!redisReady()) return cleanSettings({});
   try { return cleanSettings(JSON.parse((await redis('GET', 'settings')) || '{}')); } catch { return cleanSettings({}); }
@@ -78,9 +88,13 @@ export const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&
 const LOGO_URL = `${(process.env.SITE_URL || 'https://www.daywon.space').replace(/\/$/, '')}/api/icon?n=192`;
 
 // Plain, discreet email layout: nothing in the subject or preview says what the reminder is about.
-export const layout = (title, bodyHtml) => `<!DOCTYPE html><html><body style="margin:0;background:#eef2ff;font-family:Helvetica,Arial,sans-serif;color:#1a1a1a">
+const BANNER_URL = `${(process.env.SITE_URL || 'https://www.daywon.space').replace(/\/$/, '')}/api/icon?n=og`;
+// opts.preview: the line inboxes show next to the subject. opts.banner: the big Day Won picture on top.
+export const layout = (title, bodyHtml, opts = {}) => `<!DOCTYPE html><html><body style="margin:0;background:#eef2ff;font-family:Helvetica,Arial,sans-serif;color:#1a1a1a">
+${opts.preview ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0">${opts.preview}</div>` : ''}
 <div style="max-width:480px;margin:0 auto;padding:40px 24px">
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin-bottom:28px"><tr><td style="padding-right:10px;vertical-align:middle"><img src="${LOGO_URL}" width="36" height="36" alt="" style="display:block;border:0;border-radius:50%"></td><td style="font-weight:900;letter-spacing:4px;font-size:14px;vertical-align:middle">DAY WON</td></tr></table>
+${opts.banner ? '' : `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-bottom:28px"><tr><td style="padding-right:10px;vertical-align:middle"><img src="${LOGO_URL}" width="36" height="36" alt="" style="display:block;border:0;border-radius:50%"></td><td style="font-weight:900;letter-spacing:4px;font-size:14px;vertical-align:middle">DAY WON</td></tr></table>`}
+${opts.banner ? `<img src="${BANNER_URL}" width="480" alt="Day Won" style="display:block;width:100%;max-width:100%;height:auto;border:0;border-radius:20px;margin:0 0 14px">` : ''}
 <div style="background:#fff;border-radius:20px;padding:28px">
 <h1 style="font-size:22px;font-weight:600;margin:0 0 12px">${title}</h1>${bodyHtml}</div></div></body></html>`;
 
