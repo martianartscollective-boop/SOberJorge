@@ -1,0 +1,6 @@
+{
+  "name": "day-won",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" }
+}
