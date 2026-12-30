@@ -13,7 +13,8 @@ export const DEFAULT_SETTINGS = {
   enabled: true, visitorChips: 11, userMaxChips: 30, chipSize: 1, fallSpeed: 1, hideWhileTyping: true,
   dailyCheckin: true, calculator: true, appBlocker: true, reels: true, tips: true, partner: true, tricksAutoPublish: false,
   supporterNote: "It's strongly recommended to do this with a peer mentor, sponsor, partner or someone who supports you. Sit down together for these questions if you can.",
-  brand: DEFAULT_BRAND, iconV: 0,
+  brand: DEFAULT_BRAND, iconV: 0, socials: {},
+  follow: ["https://www.instagram.com/drsamanthaharte/", "https://www.instagram.com/mocktailsandmarathons/", "https://www.instagram.com/midlife.mentor/", "https://www.instagram.com/campsoberfest/"],
 };
 const num = (v, lo, hi, d) => { const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
 const bool = (v, d) => (v !== undefined ? Boolean(v) : d);
@@ -41,7 +42,21 @@ export const cleanSettings = (o = {}) => ({
   },
   iconV: Math.round(num(o.iconV, 0, 1e13, 0)),
   text: cleanText(o.text),
+  socials: cleanSocials(o.socials),
+  follow: Array.isArray(o.follow) ? [...new Set(o.follow.map(cleanUrl).filter((x) => x && FOLLOW_HOSTS.test(new URL(x).hostname)))].slice(0, 20) : D.follow,
 });
+// Social links: https only, and each one must really be on that network.
+const SOCIAL_HOSTS = { x: /^(www\.)?(x|twitter)\.com$/, instagram: /^(www\.)?instagram\.com$/, facebook: /^(www\.|m\.)?(facebook|fb)\.com$/, linkedin: /^([a-z]{2,3}\.|www\.)?linkedin\.com$/, linktree: /^(www\.)?linktr\.ee$/ };
+const FOLLOW_HOSTS = /^(www\.)?(instagram\.com|tiktok\.com|x\.com|twitter\.com|youtube\.com|threads\.(net|com)|facebook\.com|linktr\.ee)$/;
+function cleanUrl(v) {
+  if (typeof v !== 'string' || v.length > 200) return '';
+  try { const x = new URL(v.trim()); return x.protocol === 'https:' && !x.username && !x.password ? x.href : ''; } catch { return ''; }
+}
+function cleanSocials(o) {
+  const out = {};
+  if (o && typeof o === 'object') for (const [k, re] of Object.entries(SOCIAL_HOSTS)) { const v = cleanUrl(o[k]); if (v && re.test(new URL(v).hostname)) out[k] = v; }
+  return out;
+}
 // Admin-edited wording: only changed lines are stored. Keys look like "hero.title"; values are plain text.
 function cleanText(t) {
   const out = {};
@@ -79,7 +94,8 @@ export async function sendEmail({ to, subject, text, html, unsubscribeUrl }) {
   if (!r.ok) throw new Error(`Resend error ${r.status}: ${await r.text()}`);
 }
 
-export const siteUrl = (req) => (process.env.SITE_URL || `https://${req.headers['x-forwarded-host'] || req.headers.host}`).replace(/\/$/, '');
+// Links in emails always point at the real site, never at a host name taken from the request (stops link spoofing).
+export const siteUrl = () => (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://www.daywon.space')).replace(/\/$/, '');
 export const token = () => crypto.randomUUID().replace(/-/g, '');
 export const validEmail = (e) => typeof e === 'string' && e.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 export const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -131,3 +147,19 @@ export async function limit(key, max, seconds) {
   if (n === 1) await redis('EXPIRE', `rl:${key}`, seconds);
   return n <= max;
 }
+
+// The phone apps (iOS: capacitor://localhost, Android: https://localhost) call the API from another origin.
+// Only those origins get CORS access; browsers on any other site are refused by the browser.
+const APP_ORIGINS = new Set(['capacitor://localhost', 'https://localhost', 'ionic://localhost']);
+export const withCors = (handler) => async (req, res) => {
+  const origin = req.headers.origin;
+  if (origin && APP_ORIGINS.has(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Access-Control-Max-Age', '86400');
+  }
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  return handler(req, res);
+};

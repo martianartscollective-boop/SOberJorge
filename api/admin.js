@@ -1,6 +1,6 @@
 // POST /api/admin {password, action: 'get' | 'save' | 'icons', settings | icons}: used by /admin.html.
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { redis, redisReady, readSettings, cleanSettings, ICON_SIZES } from './_lib/util.js';
+import { redis, redisReady, readSettings, cleanSettings, ICON_SIZES, clientIp } from './_lib/util.js';
 
 const same = (a, b) => timingSafeEqual(createHash('sha256').update(String(a)).digest(), createHash('sha256').update(String(b)).digest());
 
@@ -8,7 +8,14 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST.' });
   const pass = process.env.ADMIN_PASSWORD;
   if (!pass) return res.status(503).json({ error: 'Add an ADMIN_PASSWORD environment variable in Vercel, then redeploy.' });
-  if (!same(req.body?.password || '', pass)) { await new Promise((r) => setTimeout(r, 600)); return res.status(401).json({ error: 'Wrong password.' }); }
+  res.setHeader('Cache-Control', 'no-store');
+  // Guessing protection: 10 wrong passwords from one connection locks it out for 15 minutes.
+  const failKey = `rl:adminfail:${clientIp(req)}`;
+  if (redisReady() && Number(await redis('GET', failKey).catch(() => 0)) >= 10) return res.status(429).json({ error: 'Too many wrong passwords. Wait 15 minutes.' });
+  if (!same(req.body?.password || '', pass)) {
+    if (redisReady()) { try { const n = await redis('INCR', failKey); if (n === 1) await redis('EXPIRE', failKey, 900); } catch {} }
+    await new Promise((r) => setTimeout(r, 600)); return res.status(401).json({ error: 'Wrong password.' });
+  }
   if (!redisReady()) return res.status(503).json({ error: 'Connect Upstash Redis to this project in Vercel (Storage tab), then redeploy.' });
 
   if (req.body.action === 'icons') {

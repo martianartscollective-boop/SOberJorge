@@ -1,15 +1,16 @@
 // POST /api/sms {op:'start', phone, kind} sends a 6-digit code; {op:'verify', phone, code} turns on the daily text.
 // Texts are sent by /api/send-reminders. People stop them by replying STOP (Twilio handles that).
 import { randomInt } from 'node:crypto';
-import { redis, smsReady, sendSms, normPhone, clientIp, limit } from './_lib/util.js';
+import { redis, smsReady, sendSms, normPhone, clientIp, limit, withCors } from './_lib/util.js';
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST.' });
   if (!smsReady()) return res.status(503).json({ error: 'Text reminders are not set up on this site yet.' });
   const phone = normPhone(req.body?.phone);
   if (!phone) return res.status(400).json({ error: 'Enter a mobile number, like 512 555 0123 or +44 7700 900123.' });
   try {
     if (req.body.op === 'start') {
+      if (!(await limit(`smsall:${new Date().toISOString().slice(0, 10)}`, 300, 86400))) return res.status(429).json({ error: 'Text sign-ups are paused for today. Try email, or try again tomorrow.' });
       if (!(await limit(`sms:${phone}`, 3, 86400)) || !(await limit(`smsip:${clientIp(req)}`, 10, 86400)))
         return res.status(429).json({ error: 'Too many tries. Try again tomorrow.' });
       const code = String(randomInt(0, 1e6)).padStart(6, '0');
@@ -37,3 +38,4 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: e.code === 21211 || e.code === 21614 ? "That number can't get texts." : 'Something went wrong sending the text. Try again later.' });
   }
 }
+export default withCors(handler);

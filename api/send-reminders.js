@@ -1,6 +1,8 @@
 // Run by Vercel Cron (see vercel.json). Sends one reminder to every confirmed email address and phone number.
 // The wording can be changed on the admin page (Words on the site, "Reminder emails and texts").
 import { configured, smsReady, redis, sendEmail, sendSms, siteUrl, layout, button, readSettings, escapeHtml } from './_lib/util.js';
+import { createHash, timingSafeEqual } from 'node:crypto';
+const same = (a, b) => timingSafeEqual(createHash('sha256').update(String(a)).digest(), createHash('sha256').update(String(b)).digest());
 
 export const REMIND_DEFAULTS = {
   'remind.self.subject': 'Your daily check-in',
@@ -18,9 +20,12 @@ export const REMIND_DEFAULTS = {
 };
 
 export default async function handler(req, res) {
-  if (process.env.CRON_SECRET && req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}`) return res.status(401).end('Unauthorized');
+  if (process.env.CRON_SECRET) { if (!same(req.headers.authorization || '', `Bearer ${process.env.CRON_SECRET}`)) return res.status(401).end('Unauthorized'); }
+  else if (!/^vercel-cron\//.test(req.headers['user-agent'] || '')) return res.status(401).end('Unauthorized');
   if (!configured() && !smsReady()) return res.status(503).json({ error: 'Not configured' });
-  const base = siteUrl(req), text = (await readSettings()).text || {};
+  // Never send twice in one day, whoever calls.
+  if (!(await redis('SET', `cron:${new Date().toISOString().slice(0, 10)}`, '1', 'NX', 'EX', 90000))) return res.json({ ok: true, skipped: 'already sent today' });
+  const base = siteUrl(), text = (await readSettings()).text || {};
   const t = (kind, k) => { const key = `remind.${kind === 'partner' ? 'partner' : 'self'}.${k}`; return typeof text[key] === 'string' ? text[key] : REMIND_DEFAULTS[key]; };
   const paras = (s) => s.split(/\n+/).filter(Boolean).map((l) => `<p style="font-size:16px;line-height:1.55;color:#404040;margin:0 0 12px">${escapeHtml(l)}</p>`).join('');
   let sent = 0, texts = 0, failed = 0;

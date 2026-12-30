@@ -3,7 +3,7 @@
 // GET /api/share?id=ID[&msgs=1]
 // POST {op:'put', id, token, data} | {op:'accept', id} | {op:'msg', id, data} | {op:'del', id, token}
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { redis, redisReady, clientIp, limit } from './_lib/util.js';
+import { redis, redisReady, clientIp, limit, withCors } from './_lib/util.js';
 
 const TTL = 400 * 86400;
 const okId = (v) => typeof v === 'string' && /^[A-Za-z0-9_-]{16,48}$/.test(v);
@@ -11,7 +11,7 @@ const okB64 = (v, max) => typeof v === 'string' && v.length <= max && /^[A-Za-z0
 const hash = (t) => createHash('sha256').update(String(t)).digest('hex');
 const same = (a, b) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (!redisReady()) return res.status(503).json({ error: 'Partner sharing is not set up on this site yet.' });
   res.setHeader('Cache-Control', 'no-store');
   try {
@@ -52,3 +52,4 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Unknown request.' });
   } catch (e) { console.error(e); return res.status(500).json({ error: 'Something went wrong. Try again later.' }); }
 }
+export default withCors(handler);

@@ -1,12 +1,12 @@
 // "User tricks": short anonymous tips people share.
 // GET /api/tricks: the published ones. POST {op:'add', text, cat} | {op:'helped', id} | {op:'report', id}
-import { redis, redisReady, readSettings, token, clientIp, limit } from './_lib/util.js';
+import { redis, redisReady, readSettings, token, clientIp, limit, withCors } from './_lib/util.js';
 
 const CATS = ['general', 'alcohol', 'opioids', 'cocaine', 'meth', 'cannabis', 'benzos', 'nicotine', 'gambling', 'sex', 'gaming', 'other'];
 const bad = (t) => /(https?:|www\.|\.(com|net|org|io|me|ly|gg)\b|@[a-z0-9_]{3,}|\b\d{3}[\s.-]?\d{3}[\s.-]?\d{4}\b|\S+@\S+\.\S+)/i.test(t);
 export const publicTrick = (t) => ({ id: t.id, t: t.t, cat: t.cat, ts: t.ts, helped: t.helped || 0 });
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (!redisReady()) return res.status(503).json({ error: 'User tricks are not set up on this site yet.' });
   try {
     if (req.method === 'GET') {
@@ -43,3 +43,4 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Unknown request.' });
   } catch (e) { console.error(e); return res.status(500).json({ error: 'Something went wrong. Try again later.' }); }
 }
+export default withCors(handler);
